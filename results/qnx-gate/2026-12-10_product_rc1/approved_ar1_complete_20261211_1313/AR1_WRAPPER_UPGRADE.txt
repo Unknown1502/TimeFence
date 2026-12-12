@@ -1,0 +1,13 @@
+AR-1 wrapper correction (after first AR-3 attempt refused to launch the probe)
+timestamp=2026-12-11T13:13+05:30
+cause=QNX shell treated the old parameter-expansion field() result as PROBES instead of -, despite pscan reporting STATUS=OK PROBES=-. No probe sample ran.
+fix=field() now extracts key/value fields using awk (split on /=/), compatible with the QNX shell.
+host_regression=PROBE_REMOTE_TESTS checks=150 failed=0 (dash + gawk)
+host_deployment_tests=AR1_MIN_TESTS checks=154 failed=0; DEPLOY_V2_TESTS checks=270 failed=0
+QNX_AWK_TEST=PASS (PROBES -> -; TF -> 123:timefenced)
+old_guest_wrapper_sha256=be11abb3d2775f53e362286a9d70c36c8e1725736ae634c15c061b4f0dfa3a29
+new_guest_wrapper_sha256=0c21d874df8bccf752fd141a8ae2ff5623c7ef4017bf3898939d96d627397b64
+new_guest_wrapper_cksum=3560225619 9430
+replacement=PASS; staged file hash-verified, prior installed hash-verified before atomic mv
+timer_probe2_sha256=64c8eec2f95780cc8008c50b9568df8dbb7d00877b41dc39a783dee08c3f8b74 (unchanged)
+timefenced=NOT RUN

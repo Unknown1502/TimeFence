@@ -1,0 +1,15 @@
+host_inspection_run1 (2026-12-10, read-only queries only: Get-CimInstance, Get-Volume, Get-Disk, Get-NetAdapter, Get-PnpDevice, VBoxManage --version/list). No setting, disk, VM or BIOS value was changed. Serial numbers, host name and user name are deliberately not recorded.
+
+CPU            : 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz, 4 cores / 8 logical
+                 (VirtualizationFirmwareEnabled=False and SecondLevelAddressTranslation=False are what Windows reports while the Hyper-V hypervisor owns VT-x; they do not mean VT-x is absent)
+RAM            : 19.7 GiB
+System         : ASUSTeK VivoBook X513EA / K513EA laptop; BIOS X513EA.318 (2024-03-28)
+Secure Boot    : not determinable without elevation (query refused: access denied); not changed
+Hypervisor     : present (Windows Hyper-V / VBS stack active; VirtualBox therefore runs on its NEM/WHP backend)
+Volumes        : C: NTFS 237.3 GB, 24.4 GB free (system);  D: NTFS 931.5 GB, 834.6 GB free
+Disks          : #0 931.5 GB GPT (not boot, not system); #1 238.5 GB GPT (boot + system). Both report BusType RAID (Intel RST). No disk was opened for writing.
+Network        : one physical adapter, Intel Wi-Fi 6 AX201 (Up). No wired Ethernet adapter.
+USB            : one Intel USB 3.10 xHCI host controller listed
+VirtualBox     : 7.2.22r175245
+VMs            : SIFT-Workstation (not ours; untouched), timefence-qnx (RUNNING; the validated 1-vCPU baseline guest), timefence-qnx-baseline-1vcpu (powered off), timefence-qnx-2vcpu-diag (powered off; the throw-away 2-vCPU clone of the earlier diagnostic), timefence-qnx-diag-recovery-20261210 (powered off)
+Running VMs    : timefence-qnx only

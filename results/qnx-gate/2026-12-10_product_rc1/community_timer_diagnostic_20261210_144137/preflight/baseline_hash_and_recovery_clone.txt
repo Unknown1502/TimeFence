@@ -1,0 +1,4 @@
+﻿baseline flat disk sha256 (re-hashed after recovery clone): 8D4A247747CE2E2913C91B55B8B166A4D2898CA5E27C55138832808508AC3C2A
+recorded at poweroff (2026-12-10_baseline_manifest/disk-vbox-at-poweroff.txt): 8D4A247747CE2E2913C91B55B8B166A4D2898CA5E27C55138832808508AC3C2A
+match: True
+recovery clone: timefence-qnx-diag-recovery-20261210 (cold clone of the baseline, never started; do not start it while timefence-qnx runs: same ssh forward 2222)

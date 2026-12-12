@@ -1,0 +1,3 @@
+host_start_utc=2026-12-11T07:46:09Z host_end_utc=2026-12-11T07:46:09Z ssh_rc=4 tool=timer_probe2 args=--probe cpu-xproc --load spin
+scp_rc=0
+verdict=ANOMALY(no raw file)

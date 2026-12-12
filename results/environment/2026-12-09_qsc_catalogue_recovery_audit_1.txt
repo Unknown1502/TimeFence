@@ -1,0 +1,104 @@
+now: 2026-12-09T10:47:14Z
+== GUI process
+your 131072x1 screen size is bogus. expect trouble
+  12241       56:01 /home/kinwise/qnx/qnxsoftwarecenter//fea
+== QSC log: size/mtime and recent sync activity
+2479588 bytes, modified 2026-12-09 10:46:21.534077930 +0000
+2026-12-09 10:04:04 INFO com.qnx.swupdate.common.util.StopWatchTracerCommon - starting mirror-publish
+2026-12-09 10:04:04 INFO com.qnx.swupdate.common.util.StopWatchTracerCommon - starting mirror-publish.serversync
+2026-12-09 10:04:04 FINE com.qnx.swupdate.common.http.SwDeploy - starting package sync qnx800
+2026-12-09 10:04:10 FINE com.qnx.swupdate.common.http.SwDeploy - done processing packages
+2026-12-09 10:04:10 INFO com.qnx.swupdate.common.util.StopWatchTracerCommon - timing mirror-publish.serversync took 6297 ms;  heap 113Mb
+2026-12-09 10:04:10 INFO com.qnx.swupdate.common.util.StopWatchTracerCommon - starting mirror-publish.genp2
+2026-12-09 10:04:11 INFO com.qnx.swupdate.core.p2.QnxPackageAction - Synced 1318 packages
+2026-12-09 10:04:11 INFO com.qnx.swupdate.common.util.StopWatchTracerCommon - timing mirror-publish.genp2 took 514 ms;  heap 226Mb
+2026-12-09 10:04:11 INFO com.qnx.swupdate.common.util.StopWatchTracerCommon - starting mirror-publish.savefile
+2026-12-09 10:04:12 INFO com.qnx.swupdate.common.util.StopWatchTracerCommon - timing mirror-publish.savefile took 787 ms;  heap 226Mb
+2026-12-09 10:04:12 INFO com.qnx.swupdate.common.util.StopWatchTracerCommon - timing mirror-publish took 7765 ms;  heap 226Mb
+2026-12-09 10:04:12 INFO com.qnx.swupdate.common.util.StopWatchTracerCommon - starting mirror-repo.rename
+2026-12-09 10:04:12 INFO com.qnx.swupdate.common.util.StopWatchTracerCommon - timing mirror-publish.total took 7801 ms;  heap 176Mb
+2026-12-09 10:04:12 INFO com.qnx.swupdate.core.p2.CoreP2Activator - Loaded qnx800-q2-repo-<acct>-www_qnx_com_80_swcenter URL file:/home/kinwise/.qnx/swupdate/server-cache/qnx800-q2-repo-<acct>-www_qnx
+== SEVERE/WARNING since 10:20
+2026-12-09 10:46:18 SEVERE com.qnx.swupdate.app - No more handles because there is no underlying browser available.
+== metadata repo prefs: enabled flags
+repositories/file\:_home_kinwise_.qnx_swupdate_dropins-repo/enabled=true
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_qnx800-q2-repo-<acct>/enabled=true
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_seeds-q2-repo-<acct>/enabled=true
+== stale -temp- entries in artifact prefs: 18
+_home_kinwise_.qnx_swupdate_dropins-repo-temp-69536
+_home_kinwise_.qnx_swupdate_server-cache_qnx800-q2-repo-<acct>-temp-97940
+_home_kinwise_.qnx_swupdate_server-cache_seeds-q2-repo-<acct>-temp-78340
+dropins-repo-temp-69536
+qnx800-q2-repo-<acct>-temp-97940
+seeds-q2-repo-<acct>-temp-78340
+== prefs mtimes
+2026-12-09 09:49:42.491403243 ..
+2026-12-09 10:24:03.629786856 org.eclipse.equinox.p2.artifact.repository.prefs
+2026-12-09 10:46:22.648339733 org.eclipse.equinox.p2.metadata.repository.prefs
+== repo data files
+qnx800-q2-repo-<acct>: 2026-12-09 10:04:12 7567558 bytes
+seeds-q2-repo-<acct>: 2026-12-09 09:50:59 1640808 bytes
+== log lines 10:10 -> end, excluding apache/cookie/header noise (condensed by message)
+2026-12-09 10:45:54 INFO com.qnx.swupdate.common.util.StopWatchTracerCommon - starting install-phase.sizing
+2026-12-09 10:45:54 INFO com.qnx.swupdate.common.util.StopWatchTracerCommon - timing install-phase.sizing took 132 ms; total 290ms; count 3; ave 96.66666666666667;  heap 400Mb
+2026-12-09 10:45:55 INFO com.qnx.swupdate.common.util.StopWatchTracerCommon - starting install-phase.sizing
+2026-12-09 10:45:55 INFO com.qnx.swupdate.common.util.StopWatchTracerCommon - timing install-phase.sizing took 9 ms; total 299ms; count 4; ave 74.75;  heap 400Mb
+2026-12-09 10:45:56 INFO com.qnx.swupdate.common.util.StopWatchTracerCommon - starting install-phase.sizing
+2026-12-09 10:45:56 INFO com.qnx.swupdate.common.util.StopWatchTracerCommon - timing install-phase.sizing took 5 ms; total 304ms; count 5; ave 60.8;  heap 400Mb
+2026-12-09 10:45:56 INFO com.qnx.swupdate.common.util.StopWatchTracerCommon - starting install-phase.sizing
+2026-12-09 10:45:56 INFO com.qnx.swupdate.common.util.StopWatchTracerCommon - timing install-phase.sizing took 4 ms; total 308ms; count 6; ave 51.333333333333336;  heap 400Mb
+2026-12-09 10:45:57 INFO com.qnx.swupdate.common.util.StopWatchTracerCommon - starting install-phase.sizing
+2026-12-09 10:45:57 INFO com.qnx.swupdate.common.util.StopWatchTracerCommon - timing install-phase.sizing took 4 ms; total 312ms; count 7; ave 44.57142857142857;  heap 400Mb
+2026-12-09 10:46:09 INFO com.qnx.swupdate.common.util.StopWatchTracerCommon - starting install-phase.sizing
+2026-12-09 10:46:09 INFO com.qnx.swupdate.common.util.StopWatchTracerCommon - timing install-phase.sizing took 3 ms; total 315ms; count 8; ave 39.375;  heap 400Mb
+2026-12-09 10:46:12 FINE com.qnx.swupdate.app.HttpRequestLogger - > GET www.qnx.com /swcenter/api/1/packages/com.qnx.qnx800.target.text.charconv/0.0.1.00135T202311191043L/attachments
+2026-12-09 10:46:15 INFO com.qnx.swupdate.common.http.client4.auth.TwoPhaseAuthenticator - login attempt #1
+2026-12-09 10:46:15 INFO com.qnx.swupdate.common.http.client4.auth.MyQnxAuthClient - myqnx auth: logging in as <email> to https://www.qnx.com/account/plogin.html
+2026-12-09 10:46:15 FINE com.qnx.swupdate.app.HttpRequestLogger - > POST www.qnx.com /account/plogin.html
+2026-12-09 10:46:16 FINE com.qnx.swupdate.app.HttpRequestLogger - < 200 www.qnx.com /account/plogin.html (1365 ms)
+2026-12-09 10:46:16 INFO com.qnx.swupdate.common.http.client4.auth.TwoPhaseAuthenticator - qnx login succeeded
+2026-12-09 10:46:16 FINE com.qnx.swupdate.core.credentials.PersistedCredentialsProvider - caching credentials for <email>
+2026-12-09 10:46:16 FINE com.qnx.swupdate.core.credentials.PersistedCredentialsProvider - saving credentials to disk
+2026-12-09 10:46:16 INFO com.qnx.swupdate.core.activation.QSCHeartbeatClient - Updating license ownership credentials
+2026-12-09 10:46:16 FINE com.qnx.swupdate.common.util.SignedFileWriter - Signing and writing data to file /home/kinwise/.qnx/license/ownership
+2026-12-09 10:46:16 FINE com.qnx.swupdate.common.license.HeartbeatFileSigning - Writing signature data to file /home/kinwise/.qnx/license/ownership.signature
+2026-12-09 10:46:16 FINE com.qnx.swupdate.common.http.client4.auth.SwupdateUserAuthClient - user log in to update server
+2026-12-09 10:46:16 FINE com.qnx.swupdate.app.HttpRequestLogger - > POST www.qnx.com /swcenter/login
+2026-12-09 10:46:17 FINE com.qnx.swupdate.app.HttpRequestLogger - < 200 www.qnx.com /swcenter/login (1182 ms)
+2026-12-09 10:46:17 FINE com.qnx.swupdate.common.http.client4.auth.SwupdateUserAuthClient - user log in to update server succeeded
+2026-12-09 10:46:17 INFO com.qnx.swupdate.common.http.client4.AuthenticationRetryHandler - authentication succeeded on attempt 1
+2026-12-09 10:46:17 FINE com.qnx.swupdate.app.HttpRequestLogger - ... retry /swcenter/api/1/packages/com.qnx.qnx800.target.text.charconv/0.0.1.00135T202311191043L/attachments: www.qnx.com (retryCount=1)
+2026-12-09 10:46:17 FINE com.qnx.swupdate.app.HttpRequestLogger - ... retry /swcenter/api/1/packages/com.qnx.qnx800.target.text.charconv/0.0.1.00135T202311191043L/attachments: www.qnx.com (retryCount=1)
+2026-12-09 10:46:18 SEVERE com.qnx.swupdate.app - No more handles because there is no underlying browser available.
+2026-12-09 10:46:19 INFO com.qnx.swupdate.common.util.StopWatchTracerCommon - starting updateFileMapping
+2026-12-09 10:46:19 FINE com.qnx.swupdate.app.HttpRequestLogger - > GET www.qnx.com /swcenter/api/1/packages/com.qnx.qnx800.target.text.charconv/0.0.1.00135T202311191043L/assetDescriptor
+2026-12-09 10:46:21 FINE com.qnx.swupdate.app.HttpRequestLogger - < 200 www.qnx.com /swcenter/api/1/packages/com.qnx.qnx800.target.text.charconv/0.0.1.00135T202311191043L/assetDescriptor (2401 ms)
+2026-12-09 10:46:21 FINE com.qnx.swupdate.app.HttpRequestLogger - < 200 www.qnx.com /swcenter/api/1/packages/com.qnx.qnx800.target.text.charconv/0.0.1.00135T202311191043L/attachments (8577 ms)
+2026-12-09 10:46:21 INFO com.qnx.swupdate.common.util.StopWatchTracerCommon - timing updateFileMapping took 2445 ms; total 2446ms; count 2; ave 1223.0;  heap 400Mb
+== HTTP request paths since 10:10 (method+path only, deduped counts)
+      1 POST /swcenter/login
+      1 POST /account/plogin.html
+      1 GET /swcenter/api/1/packages/<id>/<ver>/attachments
+      1 GET /swcenter/api/1/packages/<id>/<ver>/assetDescriptor
+now: 2026-12-09T10:47:59Z
+== phantom profile + install dir (must be unchanged)
+549 2026-12-09 10:04:04.343461045 swupdate_profiles/org.eclipse.equinox.p2.engine/profileRegistry/com.qnx.qnx800_1.profile/1796810644345.profile.gz
+qnx800 entries: 0; size 4.0K
+== catalogue data files (read-only inspection)
+qnx800-q2-repo-<acct>: content.xml 7567558 B mtime 2026-12-09 10:04:12; packages.json 2985556 B
+seeds-q2-repo-<acct>: content.xml 1640808 B mtime 2026-12-09 09:50:59; packages.json 863956 B
+package-list file: 86489 bytes, 2026-12-09 10:04:11.190685824 +0000, lines 1317
+== is SDP 8.0.6 still in the catalogue?
+package-list lines naming patchset806 8.0.6.00398T202611040724L: 1
+unit id='com.qnx.qnx800.patchset806' version='8.0.6.00398T202611040724L'>
+unit id='com.qnx.qnx800' version='8.0.0.00141T202311271501L'>
+units in qnx800 repo content.xml: 1319
+== are the 231 plan packages' descriptors still cached?
+package ids with cached descriptors: 703
+== prefs (read only)
+repositories/file\:_home_kinwise_.qnx_swupdate_dropins-repo/enabled=true
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_qnx800-q2-repo-<acct>/enabled=true
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_seeds-q2-repo-<acct>/enabled=true
+stale temp registrations (distinct): dropins-repo-temp-69536 qnx800-q2-repo-<acct>-temp-97940 seeds-q2-repo-<acct>-temp-78340 
+== other QSC instances running (CLI)?
+no CLI instance running

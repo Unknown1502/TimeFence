@@ -1,0 +1,1 @@
+RESULT S1_control_no_governor INFO threshold="no governor; 10ms period/2ms work, 25% hog budget reference" measured="jobs=500 misses=405 miss_permille=810 p99_response_ns=4979259594 max_response_ns=5011139362 hog_util_pct=99.0"

@@ -1,0 +1,33 @@
+# run8: QNX SDP state inspection. READ-ONLY. No install, no download, no sudo.
+# started: 2026-12-08T16:14:18Z
+## 1. known locations
+absent /home/kinwise/qnx800
+absent /home/kinwise/qnx
+absent /home/kinwise/.qnx
+absent /opt/qnx800
+absent /opt/qnx
+absent /usr/local/qnx
+absent /home/kinwise/qnxprojects
+absent /home/kinwise/qnxsoftwarecenter
+absent /home/kinwise/QNX
+qnxsdp-env.sh absent
+QNX_HOST=unset QNX_TARGET=unset QNX_CONFIGURATION_EXCLUSIVE=unset
+## 2. toolchain binaries on PATH
+qcc                       MISSING
+q++                       MISSING
+ntox86_64-gcc             MISSING
+mkqnximage                MISSING
+mkifs                     MISSING
+mkxfs                     MISSING
+mkefs                     MISSING
+qnx-ssh                   MISSING
+qconfig                   MISSING
+qnxsoftwarecenter         MISSING
+qnxsoftwarecenter_clt     MISSING
+## 3. whole-WSL-filesystem search (WSL ext4 side only, bounded depth, excluding /mnt)
+(end WSL search)
+## 4. any QNX-named files under the WSL home
+(end)
+## 5. network reachability of the QNX download/licence host (HEAD only, no login, no download)
+https://www.qnx.com -> 301
+https://qnx.software -> 301

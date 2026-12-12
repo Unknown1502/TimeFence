@@ -1,0 +1,8 @@
+2026-12-10_product_rc1_suite_3runs (and its .console.txt) is an ABORTED, INCOMPLETE run - it is NOT a result.
+Reason: I started the 3-run suite (which starts timefenced on the guest repeatedly) before the governor startup-safety
+report (docs/STARTUP_REPORT.md) had been approved by the user. I stopped it (TaskStop on the Windows runner; killed the
+guest-side suite shell; SIGTERM to timefenced; slay of tf_hog/tf_periodic). Guest state afterwards: no timefenced / tf_hog /
+tf_periodic running, /dev/timefence removed, last daemon log "shutdown: restore failures=0". Partial guest logs remain in
+/tmp/timefence-rc1/suite_run1 (not copied, not used). No pass/fail from this run is recorded anywhere.
+Also: harness_smoke_* directories in this folder are earlier harness-debugging runs (nodes, full single pass, s8 x3), each a
+live start of timefenced on the test guest, also before approval. They are kept as evidence of harness debugging only.

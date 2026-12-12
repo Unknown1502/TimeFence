@@ -1,0 +1,4 @@
+This earlier attempt did not launch timer_probe2 and produced no samples.
+pidin ar parsed successfully: scan_before STATUS=OK PROBES=- TF=- UNIDENT=-.
+The wrapper then falsely reported STALE_PROBE_PROCESS PROBES because QNX shell parameter expansion in field() returned the key text instead of the field value.
+The parser was corrected to use awk, tested under QNX awk, installed with old/new SHA-256 verification, and the successful run used a new label.

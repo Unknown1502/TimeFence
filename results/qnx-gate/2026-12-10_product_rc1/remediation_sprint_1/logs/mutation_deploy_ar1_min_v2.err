@@ -1,0 +1,5 @@
+Unrecognized switch: -o "HostName=$PIN_HOST"   (-h will show valid options).
+Unrecognized switch: -o "Port=$PIN_PORT"   (-h will show valid options).
+Unrecognized switch: -o "User=$PIN_USER"   (-h will show valid options).
+Unrecognized switch: -o "UserKnownHostsFile=$PIN_KNOWN_HOSTS"   (-h will show valid options).
+Unrecognized switch: -o BatchMode=yes  (-h will show valid options).

@@ -1,0 +1,18 @@
+## run1 adaptive
+none   windows=505 mean_len_ms=10.95 frac_len_gt15ms=0.01 mean_consumed_ms=9.83
+pulse  windows=252 mean_len_ms=17.75 frac_len_gt15ms=0.79 mean_consumed_ms=9.41
+## run1 hard
+none   windows=510 mean_len_ms=11.07 frac_len_gt15ms=0.02 mean_consumed_ms=9.95
+pulse  windows=255 mean_len_ms=17.13 frac_len_gt15ms=0.70 mean_consumed_ms=8.31
+## run2 adaptive
+none   windows=527 mean_len_ms=10.99 frac_len_gt15ms=0.01 mean_consumed_ms=9.88
+pulse  windows=235 mean_len_ms=17.91 frac_len_gt15ms=0.81 mean_consumed_ms=9.09
+## run2 hard
+none   windows=536 mean_len_ms=11.10 frac_len_gt15ms=0.02 mean_consumed_ms=9.96
+pulse  windows=232 mean_len_ms=17.47 frac_len_gt15ms=0.76 mean_consumed_ms=8.46
+## run3 adaptive
+none   windows=518 mean_len_ms=10.99 frac_len_gt15ms=0.01 mean_consumed_ms=9.87
+pulse  windows=244 mean_len_ms=17.67 frac_len_gt15ms=0.79 mean_consumed_ms=9.17
+## run3 hard
+none   windows=507 mean_len_ms=11.04 frac_len_gt15ms=0.01 mean_consumed_ms=9.93
+pulse  windows=264 mean_len_ms=16.72 frac_len_gt15ms=0.69 mean_consumed_ms=8.31

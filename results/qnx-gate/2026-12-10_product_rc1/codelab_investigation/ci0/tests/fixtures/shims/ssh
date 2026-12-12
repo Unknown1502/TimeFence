@@ -1,0 +1,21 @@
+#!/bin/sh
+# HOST-TEST SHIM: fake ssh.  Logs the full argument list; never contacts anything.
+# The command is the last argument.  cksum requests are answered from files "copied" by the fake scp.
+for last; do :; done
+echo "ssh $*" >> "$FAKE_STATE/ssh.log"
+case "$last" in
+  *cksum*)
+    for tok in $last; do
+      case "$tok" in /tmp/tf-blocker/ci0/*)
+        f="$FAKE_STATE/guest/${tok##*/}"
+        if [ -f "$f" ]; then
+          h=$(cksum < "$f" | awk '{print $1" "$2}')
+          [ "${FAKE_CORRUPT:-}" = 1 ] && h="1 1"
+          echo "$h $tok"
+        fi ;;
+      esac
+    done
+    exit "${FAKE_SSH_RC:-0}" ;;
+esac
+[ -n "${FAKE_SSH_OUT:-}" ] && echo "$FAKE_SSH_OUT"
+exit "${FAKE_SSH_RC:-0}"

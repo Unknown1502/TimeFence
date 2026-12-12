@@ -1,0 +1,76 @@
+== installed ca-certificates
+ 
+== policy
+ca-certificates:
+  Installed: 20260601~24.04.1
+  Candidate: 20261130ubuntu0.24.04.1
+  Version table:
+     20261130ubuntu0.24.04.1 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+ *** 20260601~24.04.1 100
+        100 /var/lib/dpkg/status
+     20240203 500
+        500 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages
+== ca-certificates-java depends
+ca-certificates-java
+  Depends: ca-certificates
+  Breaks: openjdk-11-jre-headless
+  Breaks: openjdk-17-jre-headless
+  Breaks: <openjdk-18-jre-headless>
+  Breaks: <openjdk-19-jre-headless>
+  Breaks: <openjdk-20-jre-headless>
+  Breaks: openjdk-21-jre-headless
+  Breaks: openjdk-8-jre-headless
+== who requires ca-certificates among the plan (rdepends within plan)
+-- 
+E: No packages found
+-- 
+E: No packages found
+-- 
+E: No packages found
+== simulate ca-certificates-java alone (does it force the upgrade?)
+The following additional packages will be installed:
+The following NEW packages will be installed:
+The following packages will be upgraded:
+1 upgraded, 1 newly installed, 0 to remove and 125 not upgraded.
+Inst ca-certificates [20260601~24.04.1] (20261130ubuntu0.24.04.1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Inst ca-certificates-java (20240118ubuntu0.24.04.2 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+== simulate openjdk-21-jre-headless alone
+1 upgraded, 3 newly installed, 0 to remove and 125 not upgraded.
+Inst ca-certificates [20260601~24.04.1] (20261130ubuntu0.24.04.1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Inst ca-certificates-java (20240118ubuntu0.24.04.2 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+== simulate everything except Java (SWT only)
+0 upgraded, 2 newly installed, 0 to remove and 126 not upgraded.
+== versioned dependency
+Version: 20240118ubuntu0.24.04.2
+Depends: ca-certificates (>= 20260816ubuntu0.24.04.2)
+== installed status
+Status: install ok installed
+Version: 20260601~24.04.1
+Depends: openssl (>= 1.1.1), debconf (>= 0.5) | debconf-2.0
+== is installed version older than required?
+installed >= 20240203 (noble release)
+installed < noble-updates candidate
+== apt-get -s -o Debug::pkgProblemResolver=yes (why)
+NOTE: This is only a simulation!
+      apt-get needs root privileges for real execution.
+      Keep also in mind that locking is deactivated,
+      so don't depend on the relevance to the real current situation!
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Starting pkgProblemResolver with broken count: 0
+Starting 2 pkgProblemResolver with broken count: 0
+Done
+The following additional packages will be installed:
+  ca-certificates
+The following NEW packages will be installed:
+  ca-certificates-java
+The following packages will be upgraded:
+  ca-certificates
+1 upgraded, 1 newly installed, 0 to remove and 125 not upgraded.
+Inst ca-certificates [20260601~24.04.1] (20261130ubuntu0.24.04.1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Inst ca-certificates-java (20240118ubuntu0.24.04.2 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Conf ca-certificates (20261130ubuntu0.24.04.1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Conf ca-certificates-java (20240118ubuntu0.24.04.2 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])

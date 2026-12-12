@@ -1,0 +1,135 @@
+﻿host_ms=132 timeout=False exit=0
+Dec 09 16:08:02.603               pci_server.28676              pci_log*     0  INFO ,1,-10,0 [28676:1]:  
+Dec 09 16:08:02.603               pci_server.28676              pci_log      0  INFO ,1,-10,0 [28676:1]: + PCI Server v3.2 init start +
+Dec 09 16:08:03.398               pci_server.28676              pci_log      0  INFO ,1,-10,0 [28676:1]: + PCI Server v3.2 init complete, OK [(PCI_ERR_OK)] +
+Dec 09 16:08:03.398               pci_server.28676              pci_log      0  INFO ,1,-10,0 [28676:1]:  
+Dec 09 16:08:03.445                devb_eide.90123                 slog*     0  (devb-eide) 1.00A (Nov 20 2023 10:08:10)
+Dec 09 16:08:03.447                devb_eide.90123                 slog      0  (libcam.so) (Nov 20 2023 10:07:55) bver 7020019
+Dec 09 16:08:03.449                devb_eide.90123                 slog      0  PCI WARN [90123]: _pci_attach() - deprecated interface. Switch your code to the new PCI server API's in <pci/pci.h>
+Dec 09 16:08:03.449                devb_eide.90123                 slog      0  PCI WARN [90123]: _pci_present() - deprecated interface. Switch your code to the new PCI server API's in <pci/pci.h>
+Dec 09 16:08:03.452                devb_eide.90123                 slog      0  PCI WARN [90123]: _pci_read_config_bus() - deprecated interface. Switch your code to the new PCI server API's in <pci/pci.h>
+Dec 09 16:08:03.453                devb_eide.90123                 slog      0  PCI WARN [90123]: _pci_attach_device() - deprecated interface. Switch your code to the new PCI server API's in <pci/pci.h>
+Dec 09 16:08:03.463                devb_eide.90123                 slog      0  eide_identify_devices: Intel 82371AB vid 0x8086, did 0x7111, class 0x1018a rev 1, busno 0, dfunc 9
+Dec 09 16:08:03.463                devb_eide.90123                 slog      0  eide_identify_devices: cmd_addr 0x1f0, cntl_addr 0x3f4, irq 0xe, chnl 0, udma 2, mdma 2, sdma 0, pio 4
+Dec 09 16:08:03.463                devb_eide.90123                 slog      0  eide_identify_devices: probing dev 0 status 50, error 0
+Dec 09 16:08:03.463                devb_eide.90123                 slog      0  eide_identify_devices: probing dev 1 status 0, error 0
+Dec 09 16:08:03.564                devb_eide.90123                 slog      0  eide_display_identify: mdl VBOX HARDDISK sn VBa99996eb-38fce0f6  fw 1.0 tid 0, cable 80, max udma 6, cur udma 2, max mdma 2, cur mdma 0, max sdma -1, cur sdma -1, pio 4, mblk 128
+Dec 09 16:08:03.566                devb_eide.90123                 slog      0  PCI WARN [90123]: _pci_write_config_bus() - deprecated interface. Switch your code to the new PCI server API's in <pci/pci.h>
+Dec 09 16:08:03.569                devb_eide.90123                 slog      0  eide_init_devices: VBOX HARDDISK path 0, tid 0, udma 2, mdma 2, sdma -1, pio 4, mblk 128
+Dec 09 16:08:03.569                devb_eide.90123                 slog      0  eide_identify_devices: Intel 82371AB vid 0x8086, did 0x7111, class 0x1018a rev 1, busno 0, dfunc 9
+Dec 09 16:08:03.569                devb_eide.90123                 slog      0  eide_identify_devices: cmd_addr 0x170, cntl_addr 0x374, irq 0xf, chnl 1, udma 2, mdma 2, sdma 0, pio 4
+Dec 09 16:08:03.569                devb_eide.90123                 slog      0  eide_identify_devices: probing dev 0 status 7f, error 7f
+Dec 09 16:08:03.569                devb_eide.90123                 slog      0  eide_identify_devices: probing dev 1 status 7f, error 7f
+Dec 09 16:08:03.569                devb_eide.90123                 slog      0  PCI WARN [90123]: _pci_detach_device() - deprecated interface. Switch your code to the new PCI server API's in <pci/pci.h>
+Dec 09 16:08:03.569                devb_eide.90123                 slog    100  (cam-disk.so) (Nov 20 2023 10:08:01)
+Dec 09 16:08:03.864                  random.155660              qcrypto*     0  qcrypto: default tag: 'random'
+Dec 09 16:08:03.864                  random.155660              qcrypto      0  qcrypto: loading configuration file '/proc/boot/qcrypto.conf'
+Dec 09 16:08:03.865                  random.155660              qcrypto      0  qcrypto: 'openssl-3' plugin loaded
+Dec 09 16:08:03.889                devc_pty.180238                 slog*     0  io-char: Invalid option
+Dec 09 16:08:04.215                  dhcpcd.245778                 slog*     0  <30>Dec 09 16:08:04 dhcpcd[245778-1]: dhcpcd-10.0.1 starting
+Dec 09 16:08:04.226                  dhcpcd.245778                 slog      0  <30>Dec 09 16:08:04 dhcpcd[249876-1]: DUID 00:01:00:01:32:ac:35:4c:52:54:00:78:ee:69
+Dec 09 16:08:04.283                  dhcpcd.245778                 slog      0  <30>Dec 09 16:08:04 dhcpcd[249876-1]: vtnet0: IAID 00:78:ee:69
+Dec 09 16:08:04.463                  dhcpcd.245778                 slog      0  <30>Dec 09 16:08:04 dhcpcd[249876-1]: vtnet0: soliciting an IPv6 router
+Dec 09 16:08:04.626                  dhcpcd.245778                 slog      0  <30>Dec 09 16:08:04 dhcpcd[249876-1]: vtnet0: rebinding lease of 10.0.2.15
+Dec 09 16:08:04.629                  dhcpcd.245778                 slog      0  <30>Dec 09 16:08:04 dhcpcd[249876-1]: vtnet0: probing address 10.0.2.15/24
+Dec 09 16:08:05.790                  dhcpcd.245778                 slog      0  <30>Dec 09 16:08:05 dhcpcd[249876-1]: vtnet0: Router Advertisement from fe80::2
+Dec 09 16:08:05.790                  dhcpcd.245778                 slog      0  <30>Dec 09 16:08:05 dhcpcd[249876-1]: vtnet0: adding address fd17:625c:f037:2:eecd:a9f7:9714:f3ec/64
+Dec 09 16:08:05.790                  dhcpcd.245778                 slog      0  <30>Dec 09 16:08:05 dhcpcd[249876-1]: vtnet0: adding route to fd17:625c:f037:2::/64
+Dec 09 16:08:05.828                  dhcpcd.245778                 slog      0  <30>Dec 09 16:08:05 dhcpcd[249876-1]: vtnet0: adding default route via fe80::2
+Dec 09 16:08:09.679                  dhcpcd.245778                 slog      0  <30>Dec 09 16:08:09 dhcpcd[249876-1]: vtnet0: leased 10.0.2.15 for 86400 seconds
+Dec 09 16:08:09.680                  dhcpcd.245778                 slog      0  <30>Dec 09 16:08:09 dhcpcd[249876-1]: vtnet0: adding route to 10.0.2.0/24
+Dec 09 16:08:09.680                  dhcpcd.245778                 slog      0  <30>Dec 09 16:08:09 dhcpcd[249876-1]: vtnet0: adding default route via 10.0.2.2
+Dec 09 16:09:04.461                 io_sock.188432          main_buffer*    28  device_attach: iousb0 attach returned 6
+Dec 09 16:09:05.467                 io_sock.188432          main_buffer     28  iousb0: <io-usb-otg> on QNX
+Dec 09 16:09:05.467                 io_sock.188432          main_buffer     28  iousb0: IOUSB rw connect failed
+Dec 09 16:09:05.468                 io_sock.188432          main_buffer     28  device_attach: iousb0 attach returned 6
+Dec 09 16:09:06.473                 io_sock.188432          main_buffer     28  iousb0: <io-usb-otg> on QNX
+Dec 09 16:09:06.473                 io_sock.188432          main_buffer     28  iousb0: IOUSB rw connect failed
+Dec 09 16:09:06.473                 io_sock.188432          main_buffer     28  device_attach: iousb0 attach returned 6
+Dec 09 16:09:07.478                 io_sock.188432          main_buffer     28  iousb0: <io-usb-otg> on QNX
+Dec 09 16:09:07.478                 io_sock.188432          main_buffer     28  iousb0: IOUSB rw connect failed
+Dec 09 16:09:07.478                 io_sock.188432          main_buffer     28  device_attach: iousb0 attach returned 6
+Dec 09 16:09:08.486                 io_sock.188432          main_buffer     28  iousb0: <io-usb-otg> on QNX
+Dec 09 16:09:08.486                 io_sock.188432          main_buffer     28  iousb0: IOUSB rw connect failed
+Dec 09 16:09:08.486                 io_sock.188432          main_buffer     28  device_attach: iousb0 attach returned 6
+Dec 09 16:09:09.491                 io_sock.188432          main_buffer     28  iousb0: <io-usb-otg> on QNX
+Dec 09 16:09:09.491                 io_sock.188432          main_buffer     28  iousb0: IOUSB rw connect failed
+Dec 09 16:09:09.491                 io_sock.188432          main_buffer     28  device_attach: iousb0 attach returned 6
+Dec 09 16:09:10.498                 io_sock.188432          main_buffer     28  iousb0: <io-usb-otg> on QNX
+Dec 09 16:09:10.498                 io_sock.188432          main_buffer     28  iousb0: IOUSB rw connect failed
+Dec 09 16:09:10.498                 io_sock.188432          main_buffer     28  device_attach: iousb0 attach returned 6
+Dec 09 16:09:11.503                 io_sock.188432          main_buffer     28  iousb0: <io-usb-otg> on QNX
+Dec 09 16:09:11.504                 io_sock.188432          main_buffer     28  iousb0: IOUSB rw connect failed
+Dec 09 16:09:11.504                 io_sock.188432          main_buffer     28  device_attach: iousb0 attach returned 6
+Dec 09 16:09:12.510                 io_sock.188432          main_buffer     28  iousb0: <io-usb-otg> on QNX
+Dec 09 16:09:12.510                 io_sock.188432          main_buffer     28  iousb0: IOUSB rw connect failed
+Dec 09 16:09:12.510                 io_sock.188432          main_buffer     28  device_attach: iousb0 attach returned 6
+Dec 09 16:09:13.522                 io_sock.188432          main_buffer     28  iousb0: <io-usb-otg> on QNX
+Dec 09 16:09:13.522                 io_sock.188432          main_buffer     28  iousb0: IOUSB rw connect failed
+Dec 09 16:09:13.522                 io_sock.188432          main_buffer     28  device_attach: iousb0 attach returned 6
+Dec 09 16:09:14.528                 io_sock.188432          main_buffer     28  iousb0: <io-usb-otg> on QNX
+Dec 09 16:09:14.529                 io_sock.188432          main_buffer     28  iousb0: IOUSB rw connect failed
+Dec 09 16:09:14.529                 io_sock.188432          main_buffer     28  device_attach: iousb0 attach returned 6
+Dec 09 16:09:15.536                 io_sock.188432          main_buffer     28  iousb0: <io-usb-otg> on QNX
+Dec 09 16:09:15.536                 io_sock.188432          main_buffer     28  iousb0: IOUSB rw connect failed
+Dec 09 16:09:15.536                 io_sock.188432          main_buffer     28  device_attach: iousb0 attach returned 6
+Dec 09 16:09:16.542                 io_sock.188432          main_buffer     28  iousb0: <io-usb-otg> on QNX
+Dec 09 16:09:16.542                 io_sock.188432          main_buffer     28  iousb0: IOUSB rw connect failed
+Dec 09 16:09:16.542                 io_sock.188432          main_buffer     28  device_attach: iousb0 attach returned 6
+Dec 09 16:09:17.549                 io_sock.188432          main_buffer     28  iousb0: <io-usb-otg> on QNX
+Dec 09 16:09:17.549                 io_sock.188432          main_buffer     28  iousb0: IOUSB rw connect failed
+Dec 09 16:09:17.549                 io_sock.188432          main_buffer     28  device_attach: iousb0 attach returned 6
+Dec 09 16:09:18.567                 io_sock.188432          main_buffer     28  iousb0: <io-usb-otg> on QNX
+Dec 09 16:09:18.567                 io_sock.188432          main_buffer     28  iousb0: IOUSB rw connect failed
+Dec 09 16:09:18.567                 io_sock.188432          main_buffer     28  device_attach: iousb0 attach returned 6
+Dec 09 16:09:19.585                 io_sock.188432          main_buffer     28  iousb0: <io-usb-otg> on QNX
+Dec 09 16:09:19.585                 io_sock.188432          main_buffer     28  iousb0: IOUSB rw connect failed
+Dec 09 16:09:19.586                 io_sock.188432          main_buffer     28  device_attach: iousb0 attach returned 6
+Dec 09 16:09:20.596                 io_sock.188432          main_buffer     28  iousb0: <io-usb-otg> on QNX
+Dec 09 16:09:20.596                 io_sock.188432          main_buffer     28  iousb0: IOUSB rw connect failed
+Dec 09 16:09:20.596                 io_sock.188432          main_buffer     28  device_attach: iousb0 attach returned 6
+Dec 09 16:09:21.605                 io_sock.188432          main_buffer     28  iousb0: <io-usb-otg> on QNX
+Dec 09 16:09:21.605                 io_sock.188432          main_buffer     28  iousb0: IOUSB rw connect failed
+Dec 09 16:09:21.605                 io_sock.188432          main_buffer     28  device_attach: iousb0 attach returned 6
+Dec 09 16:09:22.613                 io_sock.188432          main_buffer     28  iousb0: <io-usb-otg> on QNX
+Dec 09 16:09:22.613                 io_sock.188432          main_buffer     28  iousb0: IOUSB rw connect failed
+Dec 09 16:09:22.614                 io_sock.188432          main_buffer     28  device_attach: iousb0 attach returned 6
+Dec 09 16:09:23.622                 io_sock.188432          main_buffer     28  iousb0: <io-usb-otg> on QNX
+Dec 09 16:09:23.622                 io_sock.188432          main_buffer     28  iousb0: IOUSB rw connect failed
+Dec 09 16:09:23.622                 io_sock.188432          main_buffer     28  device_attach: iousb0 attach returned 6
+Dec 09 16:09:24.636                 io_sock.188432          main_buffer     28  iousb0: <io-usb-otg> on QNX
+Dec 09 16:09:24.637                 io_sock.188432          main_buffer     28  iousb0: IOUSB rw connect failed
+Dec 09 16:09:24.637                 io_sock.188432          main_buffer     28  device_attach: iousb0 attach returned 6
+Dec 09 16:09:25.648                 io_sock.188432          main_buffer     28  iousb0: <io-usb-otg> on QNX
+Dec 09 16:09:25.649                 io_sock.188432          main_buffer     28  iousb0: IOUSB rw connect failed
+Dec 09 16:09:25.649                 io_sock.188432          main_buffer     28  device_attach: iousb0 attach returned 6
+Dec 09 16:09:26.656                 io_sock.188432          main_buffer     28  iousb0: <io-usb-otg> on QNX
+Dec 09 16:09:26.656                 io_sock.188432          main_buffer     28  iousb0: IOUSB rw connect failed
+Dec 09 16:09:26.656                 io_sock.188432          main_buffer     28  device_attach: iousb0 attach returned 6
+Dec 09 16:09:27.658                 io_sock.188432          main_buffer     28  iousb0: <io-usb-otg> on QNX
+Dec 09 16:09:27.658                 io_sock.188432          main_buffer     28  iousb0: IOUSB rw connect failed
+Dec 09 16:09:27.659                 io_sock.188432          main_buffer     28  device_attach: iousb0 attach returned 6
+Dec 09 16:09:28.666                 io_sock.188432          main_buffer     28  iousb0: <io-usb-otg> on QNX
+Dec 09 16:09:28.666                 io_sock.188432          main_buffer     28  iousb0: IOUSB rw connect failed
+Dec 09 16:09:28.666                 io_sock.188432          main_buffer     28  device_attach: iousb0 attach returned 6
+Dec 09 16:09:29.681                 io_sock.188432          main_buffer     28  iousb0: <io-usb-otg> on QNX
+Dec 09 16:09:29.681                 io_sock.188432          main_buffer     28  iousb0: IOUSB rw connect failed
+Dec 09 16:09:29.681                 io_sock.188432          main_buffer     28  device_attach: iousb0 attach returned 6
+Dec 09 16:09:30.686                 io_sock.188432          main_buffer     28  iousb0: <io-usb-otg> on QNX
+Dec 09 16:09:30.687                 io_sock.188432          main_buffer     28  iousb0: IOUSB rw connect failed
+Dec 09 16:09:30.687                 io_sock.188432          main_buffer     28  device_attach: iousb0 attach returned 6
+Dec 09 16:09:31.694                 io_sock.188432          main_buffer     28  iousb0: <io-usb-otg> on QNX
+=== uname ===
+QNX timefence-qnx 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+=== pidin info ===
+CPU:X86_64 Release:8.0.0  FreeMem:862MB/1023MB BootTime:Dec 09 16:08:02 UTC 2026
+Processes: 24, Threads: 97
+Processor1: 524974 Intel 686 F6M140S1 2401MHz FPU 
+=== mounts ===
+ifs on / type ifs 
+/dev/hd0t179 on /data type qnx6 
+/dev/hd0t178 on /system type qnx6 
+/dev/hd0t177 on /boot type qnx6 
+/dev/shmem on /dev/shmem type shmem 
+
+

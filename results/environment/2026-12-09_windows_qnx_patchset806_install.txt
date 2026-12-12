@@ -1,0 +1,72 @@
+TimeFence - Windows QNX SDP 8.0.6 patchset install: STATUS = IN PROGRESS (not installed yet), evidence file started 2026-12-09 20:08 IST
+Environment: Windows 11 Home build 26300, Windows PowerShell; Windows QNX Software Center 2.0.4 (C:\qnx\QNX Software Center\qnxsoftwarecenter.exe, pid 3424, started 19:10);
+installation "qnx800" at C:\Users\prajw\qnx800. WSL (kinwise-ubuntu) not used. No credentials, cookies, licence keys, serials or account names recorded.
+
+1. QSC update identified: FAIL for "Updates (1) = patchset" (checked from a user-supplied screenshot, 2026-12-09 ~20:15 IST).
+   Updates (1) lists ONE unrelated package: "QNX SDP 8.0 Networking - io-sock virtual clock drivers for Xilinx targets",
+   com.qnx.qnx800.target.net.devs.clk.xilinx 0.5.1.00018T202609151244L (Stable 8.0 Build 18, 2026-11-27). It is NOT com.qnx.qnx800.patchset806.
+   Decision: do not install it (Xilinx-target driver, irrelevant to the x86_64 target, and it would alter the installation outside the approved scope).
+   The patchset must be installed through Home > "Install Patchset". Details of the earlier state follow.
+   (earlier note) NOT VERIFIED (GUI)
+   - Local catalogue metadata (read-only): cached ResourceDescriptor for com.qnx.qnx800.patchset806 = version 8.0.6.00398T202611040724L, 261 requirements.
+     This confirms the catalogue identity only; it does NOT show which item the QSC "Updates (1)" tab lists.
+   - Caveat recorded: "Updates (1)" may be a newer version of some already-installed package rather than the patchset. The patchset is not installed, so p2 normally
+     offers it through Home > "Install Patchset", not as an update of an installed unit. It must be read in the GUI before anything is approved.
+   - GUI inspection attempt: the stale "Installation Verified" dialog was closed (informational, no change). Clicking the Updates tab failed twice: the user's own mouse was moving at
+     the same time (GetCursorPos differed from the position set), so GUI automation was stopped to avoid a wrong click. Nothing was installed or changed.
+2. User-approved installation: NO (not yet requested in the QSC confirmation dialog)
+3. Patchset 8.0.6 installed in QSC: NOT VERIFIED
+4. Independent local verification (before install, baseline for comparison):
+   - Profile com.qnx.qnx800_1 (1796825108281.profile.gz, 19:35:08): 234 units, com.qnx.qnx800 8.0.0.00141T202311271501L present, com.qnx.qnx800.patchset806 ABSENT.
+5. Windows toolchain recheck (this session, 20:06): qnxsdp-env.bat, qcc.exe, mkqnximage(.bat), SDP bash/make/sed/grep present; qcc -V previously ran (gcc 12.2.0).
+6. Commands used in this step (all read-only): Get-Process/Get-CimInstance (QSC), profile.gz parse of unit ids, ResourceDescriptor.afd read, EnumWindows listing, screenshots of the QSC window only
+   (status-bar account strip masked, all deleted). Exit codes 0 except two aborted helper runs (exit 4 = foreground check, intentional abort).
+Remaining: user opens Home > Install Patchset (or Updates tab), confirms the item is com.qnx.qnx800.patchset806 8.0.6.00398T202611040724L, approves the dialog; then verify the profile contains
+the patchset unit, run Verify Installation, recheck qcc/mkqnximage. Gate stays BLOCKED; no image build, no VM, no spikes in this task.
+
+Update 20:20 IST (user screenshot, no change made): Home > "Install Patchset" opens "Package Import Wizard - Install a patchset", which asks for local file(s) or an inline package list
+(offline import of an exported patch set); it is NOT the online patchset picker. Nothing was entered; the user cancelled / was told to cancel.
+Docs (QSC user guide "Export and import patch sets"; SDP 8.0.2/8.0.3/8.0.4 release notes) say the online patch set is under
+Available > "QNX Software Development Platform - Minor Release" > Patch Set. The 8.0.6 release notes themselves were not retrieved in this check,
+so the 8.0.6 entry must be confirmed in the GUI (expected id com.qnx.qnx800.patchset806 / 8.0.6.00398T202611040724L; the list may show more than one entry, e.g. OS and Tools).
+Still: not installed, not user-approved, gate BLOCKED.
+
+Update 20:24 IST - QSC update IDENTIFIED (user screenshots of the Available tab, no change made):
+  Available > "QNX Software Development Platform - Minor Release (5)" lists: Patch Sets (1): patchset802 / 8.0.2.00304T202506031731L ;
+  Patchset (4): patchset803 / 8.0.3.00351T202508121614L, patchset804 / 8.0.4.00384T202603311511L, patchset805 / 8.0.5.00390T202606231321L,
+  patchset806 / 8.0.6.00398T202611040724L "QNX OS 8.0.6 and QNX Tool Suite", Stable (GA8.0.6), November 12, 2026. All checkboxes were unticked in the screenshots.
+  The 8.0.6 entry id and version match the cached catalogue descriptor exactly (com.qnx.qnx800.patchset806 / 8.0.6.00398T202611040724L).
+  => 1. QSC update identified: PASS (in the Available tab, not in Updates). Not yet installed; user approval pending.
+  Risk noted for the user: ticking the folder checkbox "Patchset (4)" would select all four patchsets; only the 8.0.6 row may be ticked.
+  C: free space before install: 22.9 GB.
+
+Update 20:26 IST - PRE-INSTALL ANALYSIS (read-only; computed from local metadata, plus the user-pasted Review Packages text):
+  The patchset descriptor com.qnx.qnx800.patchset806 8.0.6.00398T202611040724L pins 261 requirements: 27 Linux-host-only (skipped on this Windows host),
+  1 non-package line (prerequisite qnx_software_center 1.7), 233 applicable (205 untagged + 29 win32 minus overlap handling in the script; root-package com.qnx.qnx800 ==8.0.0.00141T202311271501L included).
+  Comparison with the installed profile (1796825108281.profile.gz, 234 units): 233/233 applicable pins are ALREADY installed at the EXACT pinned version;
+  0 installed at a different version; 0 missing. This matches the user's pasted QSC dialog text (a long list of '... will be ignored because it is already installed').
+  Interpretation: the baseline install already pulled the 8.0.6-pinned package versions, so installing the patchset is expected to add only the patchset
+  package itself (version marker/lock), not to download or change SDK content. The part of the dialog that lists what WILL be installed was not in the paste
+  and has not been seen; this prediction is not a substitute for it.
+  Still true: com.qnx.qnx800.patchset806 is NOT in the profile; no user approval yet; gate BLOCKED.
+
+=== Addendum 2026-12-09 (after 20:25 local): Install dialog error read ===
+Method: read-only UI Automation text + QSC Eclipse log (~\.qnx\swupdate\.metadata\.log, last entry 20:25:15).
+- User ticked patchset 8.0.6 in Available tab and opened the Install dialog (user action).
+- Dialog status: "The operation cannot be completed. See the details."  Back/Next/Finish disabled, Cancel enabled, Phantom Install unchecked.
+- Details pane head (verbatim): "Dependency resolution operation status: Error: Cannot complete the request. See the error log for details."
+- Remaining lines (233) all read: '<package> will be ignored because it is already installed.' No other error text, no missing-package/conflict/licence/network message.
+- The log entry matches (org.eclipse.equinox.p2.operations, severity 4, code 10050; 233 sub-entries code 10005 'ignored').
+- Interpretation (inference, not proven): p2 found an empty install plan for the selected set, i.e. the 233 pinned packages are already present at the pinned versions, matching my earlier descriptor analysis. The patchset806 marker IU was not listed in the dialog and did not appear as an item to be installed.
+- Nothing was installed. Profile unchanged by this attempt (to be re-verified). I did not click Cancel/Finish/Remediate; no automation input was sent.
+Status of report items: 1 PASS (identified in Available tab); 2 NOT DONE (dialog offered no approvable install); 3 FAIL/NOT VERIFIED (patchset806 not installed); 4 NOT VERIFIED; 5 PASS (qcc/mkqnximage present, earlier check); 6 PASS (this file); 7 blockers: patchset install blocked by empty-plan error; no QNX target execution; gate stays BLOCKED.
+
+=== Addendum (Run 12): root cause and independent verification ===
+Root cause (evidence-based, one inference marked): the QSC log says "Overall install request is satisfiable", then the p2 plan for patchset806 contains only the 233 applicable pinned packages, each
+"will be ignored because it is already installed", and p2 reports the empty plan as "Cannot complete the request" (code 10050). The patchset806 descriptor is type "patchset" (a pin list naming com.qnx.qnx800 as root);
+it was never listed as an item to install. Why the packages were already at the pinned versions: the profile has qnx.autopatch=true, which delivers current stable package versions with the baseline (inference).
+Independent verification (tools/verify_sdp_windows.py, results/qnx-gate/2026-12-09_win_vbox_run1/package-verification/): 261 requirement lines = 233 PASS (catalogue, on-disk record, profile unit, every asset SHA-512) + 28 N/A (27 Linux-host filter + QSC prerequisite) + 0 FAIL.
+Aggregate marker patchset806: in catalogue = yes, on disk = no, in profile = no. No marker was fabricated and no QSC/p2 data was edited.
+Report items now: 3 patchset installed/registered in QSC: FAIL (not registered; GUI offers nothing to install). 4 local package verification: PASS for the 233 pinned packages (content), not a registration.
+Not done: -installPackage via qnxsoftwarecenter_clt (needs the user's myQNX credentials), Remediate, Phantom Install, Reinstall.
+Note: the earlier compile-evidence line "patchset 8.0.6 NOT installed" refers to the aggregate marker; the package content matches the 8.0.6 pins.

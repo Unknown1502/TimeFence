@@ -1,0 +1,48 @@
+AR-1 MINIMAL deployment v2 plan
+target (pinned, not configurable): alias tf-qnx -> 127.0.0.1:2222 user root
+  ssh config C:/tf-qnx/keys/ssh_config sha256 fa89bf7aeca0a3e5abad4d8349ea3456e4b2a05ede0e896c1eed290679e84959
+  known_hosts C:/tf-qnx/keys/known_hosts sha256 7ab4afbcca3db0057f7b178b4154adca60f178198e26da79db73a3bd2000a1c9
+  binaries: /usr/bin/ssh  /usr/bin/scp  /usr/bin/timeout
+XP-1 evidence: not provided
+host files (sha256 equals the pinned value):
+  64c8eec2f95780cc8008c50b9568df8dbb7d00877b41dc39a783dee08c3f8b74  timer_probe2     (cksum 243745138 56456)   from /c/tf-qnx/build/blocker_prepared
+  0c21d874df8bccf752fd141a8ae2ff5623c7ef4017bf3898939d96d627397b64  probe_remote.sh  (cksum 3560225619 9430)   from /c/Users/prajw/OneDrive/Desktop/QNX GLOBAL/timefence/results/qnx-gate/2026-12-10_product_rc1/remediation_sprint_1/scripts/target/probe_remote.sh
+NOT copied: c4_matrix, s11_apply.  Destination directory on the guest: /tmp/tf-blocker  (files: /tmp/tf-blocker/timer_probe2, /tmp/tf-blocker/probe_remote.sh)
+guest changes, in order (nothing is started or executed from /tmp/tf-blocker):
+  1. /usr/bin/timeout 60 /usr/bin/ssh -F C:/tf-qnx/keys/ssh_config -o HostName=127.0.0.1 -o Port=2222 -o User=root -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=C:/tf-qnx/keys/known_hosts -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=5 -o ServerAliveCountMax=3 tf-qnx \<G1\> 
+     <G1> = guest precheck (needs openssl; refuses symlink / non-directory / non-empty directory; compares uname and
+     BootTime with XP-1) and creates /tmp/tf-blocker with mkdir (no -p):
+       | command -v openssl >/dev/null 2>&1 || { echo AR1_NO_OPENSSL; exit 14; }
+       | command -v chmod >/dev/null 2>&1 && command -v ls >/dev/null 2>&1 && command -v wc >/dev/null 2>&1 || { echo AR1_NO_BASIC_UTILITY; exit 14; }
+       | echo "AR1_UNAME=$(uname -a)"
+       | echo "AR1_BOOT=$(pidin info 2>&1 | sed -n 's/.*BootTime:\(.*\)$/\1/p' | head -1)"
+       | if [ -L /tmp/tf-blocker ]; then echo AR1_DIR_IS_SYMLINK; exit 14; fi
+       | if [ -e /tmp/tf-blocker ]; then
+       |   [ -d /tmp/tf-blocker ] || { echo AR1_DIR_NOT_A_DIRECTORY; exit 14; }
+       |   n=$(ls -A /tmp/tf-blocker | wc -l)
+       |   [ "$n" -eq 0 ] || { echo "AR1_DIR_NOT_EMPTY $n"; exit 14; }
+       |   echo AR1_DIR_EXISTS_EMPTY
+       | else
+       |   mkdir /tmp/tf-blocker || { echo AR1_MKDIR_FAILED; exit 14; }
+       |   echo AR1_MKDIR_OK
+       | fi
+  2. (cd /c/tf-qnx/build/blocker_prepared && /usr/bin/timeout 120 /usr/bin/scp -F C:/tf-qnx/keys/ssh_config -o HostName=127.0.0.1 -o Port=2222 -o User=root -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=C:/tf-qnx/keys/known_hosts -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=5 -o ServerAliveCountMax=3 timer_probe2 tf-qnx:/tmp/tf-blocker/timer_probe2 )
+     (cd /c/Users/prajw/OneDrive/Desktop/QNX GLOBAL/timefence/results/qnx-gate/2026-12-10_product_rc1/remediation_sprint_1/scripts/target && /usr/bin/timeout 120 /usr/bin/scp -F C:/tf-qnx/keys/ssh_config -o HostName=127.0.0.1 -o Port=2222 -o User=root -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=C:/tf-qnx/keys/known_hosts -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=5 -o ServerAliveCountMax=3 probe_remote.sh tf-qnx:/tmp/tf-blocker/probe_remote.sh )
+  3. /usr/bin/timeout 60 /usr/bin/ssh -F C:/tf-qnx/keys/ssh_config -o HostName=127.0.0.1 -o Port=2222 -o User=root -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=C:/tf-qnx/keys/known_hosts -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=5 -o ServerAliveCountMax=3 tf-qnx \<G3\> 
+     <G3> = chmod 755 on exactly the two files, openssl dgst -sha256 on both, ls -A of the directory (must be exactly those two names):
+       | chmod 755 /tmp/tf-blocker/timer_probe2 /tmp/tf-blocker/probe_remote.sh || { echo AR1_CHMOD_FAILED; exit 3; }
+       | echo AR1_SHA_BEGIN
+       | openssl dgst -sha256 /tmp/tf-blocker/timer_probe2 /tmp/tf-blocker/probe_remote.sh || echo AR1_OPENSSL_FAILED
+       | echo AR1_SHA_END
+       | echo AR1_LS_BEGIN
+       | ls -A /tmp/tf-blocker
+       | echo AR1_LS_END
+  4. host: compares both guest sha256 values with the pinned ones and the listing with the two names; prints DEPLOY OK or DEPLOY FAILED
+privileges: the existing ssh login only; no sudo, no new user, no system setting.  No daemon, probe or governor is started.
+host files created in --execute mode: <evidence-dir>/deploy.txt and <evidence-dir>/SHA256SUMS (directory must be new).
+failure behaviour: stop at the first failed step, retry nothing; already-copied files stay on the guest (this script never deletes).
+cleanup (NOT run by this script; owner decision; deletes exactly these two files and the then-empty directory):
+  /usr/bin/ssh -F C:/tf-qnx/keys/ssh_config -o HostName=127.0.0.1 -o Port=2222 -o User=root -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=C:/tf-qnx/keys/known_hosts -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=5 -o ServerAliveCountMax=3 tf-qnx rm\ /tmp/tf-blocker/timer_probe2\ /tmp/tf-blocker/probe_remote.sh\;\ rmdir\ /tmp/tf-blocker 
+DRY RUN COMPLETE: nothing executed. ssh and scp were NOT called. This does not prove the guest accepts these commands.
+NOTE: --execute will additionally require --xp1-evidence DIR (a verified XP-1 record), AR1_APPROVED=AR-1 and --evidence-dir NEWDIR.
+rc=0

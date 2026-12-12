@@ -1,0 +1,1 @@
+RESULT S1_adaptive_victim_miss FAIL threshold="miss_permille <= 10 (25%/10ms)" measured="miss_permille=889 hog_util_pct=74.4 governor_cpu_pct=0.55"

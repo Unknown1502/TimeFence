@@ -1,0 +1,17 @@
+QNX timefence-qnx 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+Wed Dec  9 17:32:17 UTC 2026
+test_budget: 45 checks, 0 failures
+UNITRC budget 0
+test_acct: 232 checks, 0 failures
+UNITRC acct 0
+test_config: 115 checks, 0 failures
+UNITRC config 0
+test_parser_audit: 889 checks, 0 failures
+UNITRC parser_audit 0
+test_spike_criteria: 133 checks, 0 failures
+UNITRC spike_criteria 0
+test_governor: 893 checks, 0 failures
+UNITRC governor 0
+test_properties: 5402453 checks, 0 failures
+UNITRC properties 0
+UNIT_OVERALL 0

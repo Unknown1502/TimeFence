@@ -1,0 +1,36 @@
+﻿spike=A tag=1vcpu-run2
+start_utc=2026-12-09T16:10:05.6692623Z end_utc=2026-12-09T16:10:17.8099903Z
+host_command=ssh.exe -F "C:\tf-qnx\keys\ssh_config" tf-qnx "cd /tmp/timefence; ./spike_hog --threads 1 --seconds 12 > hog-a.out 2>&1 & HP=$!; sleep 1; ./spike_governor $HP --follow-s 30; echo governor_exit=$?; wait $HP; echo hog_exit=$?; cat hog-a.out"
+ssh_exit=0 host_timeout=False timeout_s=240
+----- STDOUT -----
+ENV,spike,spike_governor
+ENV,uname,QNX 8.0.0 2026/10/30-09:10:05EDT x86pc
+ENV,clock_res_ns,1000000
+ENV,ncpu_online,1
+ENV,pid,1187865
+ENV,uid,0
+ENV,euid,0
+RESULT A1 PASS clock_getcpuclockid(1175576) rc=0 errno=0 (No error) clockid=1075314688
+CSV,spike_governor,sample,wall_ns,cpu_ns,cpu_delta_ns
+CSV,spike_governor,0,124786791201,2440513135,0
+CSV,spike_governor,1,124892212848,2540579407,100066272
+CSV,spike_governor,2,124996527260,2641810338,101230931
+CSV,spike_governor,3,125101270572,2744223320,102412982
+CSV,spike_governor,4,125206819079,2846987727,102764407
+CSV,spike_governor,5,125311309485,2948744357,101756630
+CSV,spike_governor,6,125416499236,3051459721,102715364
+CSV,spike_governor,7,125520910208,3150779358,99319637
+CSV,spike_governor,8,125625413576,3252870506,102091148
+CSV,spike_governor,9,125730282479,3353131067,100260561
+CSV,spike_governor,10,125834730570,3454012529,100881462
+CSV,spike_governor,11,125950121055,3567244973,113232444
+RESULT A2 PASS samples=12 wall_span_ns=1163329854 (must be > 1000000000) cpu_delta_ns=1126731838 cpu_clock_tick_ns=1000000 (clock_getres rc=0 errno=0) ratio_permille=968 (needs 800..1000 + 1 tick)
+RESULT A3 PASS invalid pid rejected rc=3 errno=0 (No error)
+RESULT A4 PASS read after target exit fails errno=22 (Invalid argument) last_good_cpu_ns=11626548738
+governor_exit=0
+hog_exit=0
+spike_hog pid=1175576 threads=1 seconds=12 prio=-1
+spike_hog done pid=1175576 self_cpu_ns=11647100341
+
+----- STDERR -----
+

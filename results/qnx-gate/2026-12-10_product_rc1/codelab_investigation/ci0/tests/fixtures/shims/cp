@@ -1,0 +1,4 @@
+#!/bin/sh
+# HOST-TEST SHIM: cp that can corrupt its destination (FAKE_CP_BAD=1) to test copy verification
+if [ "${FAKE_CP_BAD:-}" = 1 ]; then echo CORRUPT > "$2"; exit 0; fi
+exec /bin/cp "$@"

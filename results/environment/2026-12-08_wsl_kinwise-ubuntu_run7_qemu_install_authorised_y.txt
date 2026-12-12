@@ -1,0 +1,303 @@
+# run7: ONE-TIME user authorisation for: sudo apt-get install --no-install-recommends -y qemu-system-x86
+# started: 2026-12-08T15:54:25Z
+## STEP 1: PRE-INSTALL GATE (no installation in this step)
+--- target distro: WSL_DISTRO_NAME=kinwise-ubuntu
+--- apt/dpkg running?
+none
+--- dpkg --audit
+exit=0
+--- sudo apt-get check (as root)
+Reading package lists...
+Building dependency tree...
+Reading state information...
+exit=0
+--- recovered plan from run5 section 3b ('NEW packages will be installed' block)
+count=25
+acl ipxe-qemu libaio1t64 libasound2-data libasound2t64 libbrlapi0.8 libcacard0 libdaxctl1 libfdt1 libibverbs1 libndctl6 libnl-3-200 libnl-route-3-200 libnuma1 libpcsclite1 libpmem1 librdmacm1t64 libslirp0 liburing2 libusb-1.0-0 libusbredirparser1t64 qemu-system-common qemu-system-data qemu-system-x86 seabios 
+--- also from run4 simulation (Inst lines after '--no-install-recommends' header)
+count=25
+--- run4 vs run5 plan
+IDENTICAL
+--- fresh simulation: sudo apt-get --simulate install --no-install-recommends qemu-system-x86
+simulate exit=0
+0 upgraded, 25 newly installed, 0 to remove and 126 not upgraded.
+fresh count=25
+--- fresh vs recorded plan (empty diff = identical)
+GATE: PACKAGE SET IDENTICAL (25)
+--- versions in the fresh simulation
+libnl-3-200 3.7.0-0.3build1.1;libnl-route-3-200 3.7.0-0.3build1.1;libibverbs1 50.0-2ubuntu0.2;libnuma1 2.0.18-1ubuntu0.24.04.1;libusb-1.0-0 2:1.0.27-1;acl 2.3.2-1build1.1;ipxe-qemu 1.21.1+git-20220113.fbbdc3926-0ubuntu2;libaio1t64 0.3.113-6build1.1;libasound2-data 1.2.11-1ubuntu0.6;libasound2t64 1.2.11-1ubuntu0.6;libbrlapi0.8 6.6-4ubuntu5;libpcsclite1 2.0.3-1build1;libcacard0 1:2.8.0-3build4;libdaxctl1 77-2ubuntu2;libndctl6 77-2ubuntu2;libpmem1 1.13.1-1.1ubuntu2;librdmacm1t64 50.0-2ubuntu0.2;libslirp0 4.7.0-1ubuntu3.1;liburing2 2.5-1build1;libusbredirparser1t64 0.13.0-2.1build1;qemu-system-common 1:8.2.2+ds-0ubuntu1.20;qemu-system-data 1:8.2.2+ds-0ubuntu1.20;libfdt1 1.7.0-2build1;seabios 1.16.3-2;qemu-system-x86 1:8.2.2+ds-0ubuntu1.20;
+--- any 'Remv' (removals)?
+0
+
+## STEP 2: sudo apt-get install --no-install-recommends -y qemu-system-x86   (2026-12-08T15:54:52Z)
+## (one-time user authorisation for -y; the user's earlier no -y rule resumes afterwards)
+## packages before: 603
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  acl ipxe-qemu libaio1t64 libasound2-data libasound2t64 libbrlapi0.8
+  libcacard0 libdaxctl1 libfdt1 libibverbs1 libndctl6 libnl-3-200
+  libnl-route-3-200 libnuma1 libpcsclite1 libpmem1 librdmacm1t64 libslirp0
+  liburing2 libusb-1.0-0 libusbredirparser1t64 qemu-system-common
+  qemu-system-data seabios
+Suggested packages:
+  alsa-utils libasound2-plugins pcscd samba vde2
+Recommended packages:
+  alsa-ucm-conf alsa-topology-conf ibverbs-providers qemu-utils
+  ipxe-qemu-256k-compat-efi-roms ovmf qemu-system-gui
+  qemu-system-modules-spice qemu-system-modules-opengl qemu-block-extra
+  cpu-checker
+The following NEW packages will be installed:
+  acl ipxe-qemu libaio1t64 libasound2-data libasound2t64 libbrlapi0.8
+  libcacard0 libdaxctl1 libfdt1 libibverbs1 libndctl6 libnl-3-200
+  libnl-route-3-200 libnuma1 libpcsclite1 libpmem1 librdmacm1t64 libslirp0
+  liburing2 libusb-1.0-0 libusbredirparser1t64 qemu-system-common
+  qemu-system-data qemu-system-x86 seabios
+0 upgraded, 25 newly installed, 0 to remove and 126 not upgraded.
+Need to get 17.3 MB of archives.
+After this operation, 86.8 MB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libnl-3-200 amd64 3.7.0-0.3build1.1 [55.7 kB]
+Get:2 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libnl-route-3-200 amd64 3.7.0-0.3build1.1 [189 kB]
+Get:3 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libibverbs1 amd64 50.0-2ubuntu0.2 [68.0 kB]
+Get:4 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libnuma1 amd64 2.0.18-1ubuntu0.24.04.1 [23.4 kB]
+Get:5 http://archive.ubuntu.com/ubuntu noble/main amd64 libusb-1.0-0 amd64 2:1.0.27-1 [54.0 kB]
+Get:6 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 acl amd64 2.3.2-1build1.1 [39.4 kB]
+Get:7 http://archive.ubuntu.com/ubuntu noble/main amd64 ipxe-qemu all 1.21.1+git-20220113.fbbdc3926-0ubuntu2 [1565 kB]
+Get:8 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libaio1t64 amd64 0.3.113-6build1.1 [7210 B]
+Get:9 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2-data all 1.2.11-1ubuntu0.6 [21.8 kB]
+Get:10 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2t64 amd64 1.2.11-1ubuntu0.6 [397 kB]
+Get:11 http://archive.ubuntu.com/ubuntu noble/main amd64 libbrlapi0.8 amd64 6.6-4ubuntu5 [31.4 kB]
+Get:12 http://archive.ubuntu.com/ubuntu noble/main amd64 libpcsclite1 amd64 2.0.3-1build1 [21.4 kB]
+Get:13 http://archive.ubuntu.com/ubuntu noble/main amd64 libcacard0 amd64 1:2.8.0-3build4 [36.5 kB]
+Get:14 http://archive.ubuntu.com/ubuntu noble/main amd64 libdaxctl1 amd64 77-2ubuntu2 [21.4 kB]
+Get:15 http://archive.ubuntu.com/ubuntu noble/main amd64 libndctl6 amd64 77-2ubuntu2 [62.8 kB]
+Get:16 http://archive.ubuntu.com/ubuntu noble/main amd64 libpmem1 amd64 1.13.1-1.1ubuntu2 [84.8 kB]
+Get:17 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 librdmacm1t64 amd64 50.0-2ubuntu0.2 [70.7 kB]
+Get:18 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libslirp0 amd64 4.7.0-1ubuntu3.1 [63.8 kB]
+Get:19 http://archive.ubuntu.com/ubuntu noble/main amd64 liburing2 amd64 2.5-1build1 [21.1 kB]
+Get:20 http://archive.ubuntu.com/ubuntu noble/main amd64 libusbredirparser1t64 amd64 0.13.0-2.1build1 [16.5 kB]
+Get:21 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 qemu-system-common amd64 1:8.2.2+ds-0ubuntu1.20 [1255 kB]
+Get:22 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 qemu-system-data all 1:8.2.2+ds-0ubuntu1.20 [1797 kB]
+Get:23 http://archive.ubuntu.com/ubuntu noble/main amd64 libfdt1 amd64 1.7.0-2build1 [20.1 kB]
+Get:24 http://archive.ubuntu.com/ubuntu noble/main amd64 seabios all 1.16.3-2 [175 kB]
+Get:25 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 qemu-system-x86 amd64 1:8.2.2+ds-0ubuntu1.20 [11.2 MB]
+debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend requires a screen at least 13 lines tall and 31 columns wide.)
+debconf: falling back to frontend: Readline
+Fetched 17.3 MB in 9min 16s (31.1 kB/s)
+Selecting previously unselected package libnl-3-200:amd64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 52217 files and directories currently installed.)
+Preparing to unpack .../00-libnl-3-200_3.7.0-0.3build1.1_amd64.deb ...
+Unpacking libnl-3-200:amd64 (3.7.0-0.3build1.1) ...
+Selecting previously unselected package libnl-route-3-200:amd64.
+Preparing to unpack .../01-libnl-route-3-200_3.7.0-0.3build1.1_amd64.deb ...
+Unpacking libnl-route-3-200:amd64 (3.7.0-0.3build1.1) ...
+Selecting previously unselected package libibverbs1:amd64.
+Preparing to unpack .../02-libibverbs1_50.0-2ubuntu0.2_amd64.deb ...
+Unpacking libibverbs1:amd64 (50.0-2ubuntu0.2) ...
+Selecting previously unselected package libnuma1:amd64.
+Preparing to unpack .../03-libnuma1_2.0.18-1ubuntu0.24.04.1_amd64.deb ...
+Unpacking libnuma1:amd64 (2.0.18-1ubuntu0.24.04.1) ...
+Selecting previously unselected package libusb-1.0-0:amd64.
+Preparing to unpack .../04-libusb-1.0-0_2%3a1.0.27-1_amd64.deb ...
+Unpacking libusb-1.0-0:amd64 (2:1.0.27-1) ...
+Selecting previously unselected package acl.
+Preparing to unpack .../05-acl_2.3.2-1build1.1_amd64.deb ...
+Unpacking acl (2.3.2-1build1.1) ...
+Selecting previously unselected package ipxe-qemu.
+Preparing to unpack .../06-ipxe-qemu_1.21.1+git-20220113.fbbdc3926-0ubuntu2_all.deb ...
+Unpacking ipxe-qemu (1.21.1+git-20220113.fbbdc3926-0ubuntu2) ...
+Selecting previously unselected package libaio1t64:amd64.
+Preparing to unpack .../07-libaio1t64_0.3.113-6build1.1_amd64.deb ...
+Unpacking libaio1t64:amd64 (0.3.113-6build1.1) ...
+Selecting previously unselected package libasound2-data.
+Preparing to unpack .../08-libasound2-data_1.2.11-1ubuntu0.6_all.deb ...
+Unpacking libasound2-data (1.2.11-1ubuntu0.6) ...
+Selecting previously unselected package libasound2t64:amd64.
+Preparing to unpack .../09-libasound2t64_1.2.11-1ubuntu0.6_amd64.deb ...
+Unpacking libasound2t64:amd64 (1.2.11-1ubuntu0.6) ...
+Selecting previously unselected package libbrlapi0.8:amd64.
+Preparing to unpack .../10-libbrlapi0.8_6.6-4ubuntu5_amd64.deb ...
+Unpacking libbrlapi0.8:amd64 (6.6-4ubuntu5) ...
+Selecting previously unselected package libpcsclite1:amd64.
+Preparing to unpack .../11-libpcsclite1_2.0.3-1build1_amd64.deb ...
+Unpacking libpcsclite1:amd64 (2.0.3-1build1) ...
+Selecting previously unselected package libcacard0:amd64.
+Preparing to unpack .../12-libcacard0_1%3a2.8.0-3build4_amd64.deb ...
+Unpacking libcacard0:amd64 (1:2.8.0-3build4) ...
+Selecting previously unselected package libdaxctl1:amd64.
+Preparing to unpack .../13-libdaxctl1_77-2ubuntu2_amd64.deb ...
+Unpacking libdaxctl1:amd64 (77-2ubuntu2) ...
+Selecting previously unselected package libndctl6:amd64.
+Preparing to unpack .../14-libndctl6_77-2ubuntu2_amd64.deb ...
+Unpacking libndctl6:amd64 (77-2ubuntu2) ...
+Selecting previously unselected package libpmem1:amd64.
+Preparing to unpack .../15-libpmem1_1.13.1-1.1ubuntu2_amd64.deb ...
+Unpacking libpmem1:amd64 (1.13.1-1.1ubuntu2) ...
+Selecting previously unselected package librdmacm1t64:amd64.
+Preparing to unpack .../16-librdmacm1t64_50.0-2ubuntu0.2_amd64.deb ...
+Unpacking librdmacm1t64:amd64 (50.0-2ubuntu0.2) ...
+Selecting previously unselected package libslirp0:amd64.
+Preparing to unpack .../17-libslirp0_4.7.0-1ubuntu3.1_amd64.deb ...
+Unpacking libslirp0:amd64 (4.7.0-1ubuntu3.1) ...
+Selecting previously unselected package liburing2:amd64.
+Preparing to unpack .../18-liburing2_2.5-1build1_amd64.deb ...
+Unpacking liburing2:amd64 (2.5-1build1) ...
+Selecting previously unselected package libusbredirparser1t64:amd64.
+Preparing to unpack .../19-libusbredirparser1t64_0.13.0-2.1build1_amd64.deb ...
+Unpacking libusbredirparser1t64:amd64 (0.13.0-2.1build1) ...
+Selecting previously unselected package qemu-system-common.
+Preparing to unpack .../20-qemu-system-common_1%3a8.2.2+ds-0ubuntu1.20_amd64.deb ...
+Unpacking qemu-system-common (1:8.2.2+ds-0ubuntu1.20) ...
+Selecting previously unselected package qemu-system-data.
+Preparing to unpack .../21-qemu-system-data_1%3a8.2.2+ds-0ubuntu1.20_all.deb ...
+Unpacking qemu-system-data (1:8.2.2+ds-0ubuntu1.20) ...
+Selecting previously unselected package libfdt1:amd64.
+Preparing to unpack .../22-libfdt1_1.7.0-2build1_amd64.deb ...
+Unpacking libfdt1:amd64 (1.7.0-2build1) ...
+Selecting previously unselected package seabios.
+Preparing to unpack .../23-seabios_1.16.3-2_all.deb ...
+Unpacking seabios (1.16.3-2) ...
+Selecting previously unselected package qemu-system-x86.
+Preparing to unpack .../24-qemu-system-x86_1%3a8.2.2+ds-0ubuntu1.20_amd64.deb ...
+Unpacking qemu-system-x86 (1:8.2.2+ds-0ubuntu1.20) ...
+Setting up libfdt1:amd64 (1.7.0-2build1) ...
+Setting up acl (2.3.2-1build1.1) ...
+Setting up libasound2-data (1.2.11-1ubuntu0.6) ...
+Setting up libasound2t64:amd64 (1.2.11-1ubuntu0.6) ...
+Setting up libpcsclite1:amd64 (2.0.3-1build1) ...
+Setting up libdaxctl1:amd64 (77-2ubuntu2) ...
+Setting up qemu-system-data (1:8.2.2+ds-0ubuntu1.20) ...
+Setting up seabios (1.16.3-2) ...
+Setting up libnuma1:amd64 (2.0.18-1ubuntu0.24.04.1) ...
+Setting up libslirp0:amd64 (4.7.0-1ubuntu3.1) ...
+Setting up libaio1t64:amd64 (0.3.113-6build1.1) ...
+Setting up libusbredirparser1t64:amd64 (0.13.0-2.1build1) ...
+Setting up ipxe-qemu (1.21.1+git-20220113.fbbdc3926-0ubuntu2) ...
+Setting up libnl-3-200:amd64 (3.7.0-0.3build1.1) ...
+Setting up libndctl6:amd64 (77-2ubuntu2) ...
+Setting up libbrlapi0.8:amd64 (6.6-4ubuntu5) ...
+Setting up libusb-1.0-0:amd64 (2:1.0.27-1) ...
+Setting up liburing2:amd64 (2.5-1build1) ...
+Setting up libpmem1:amd64 (1.13.1-1.1ubuntu2) ...
+Setting up libcacard0:amd64 (1:2.8.0-3build4) ...
+Setting up libnl-route-3-200:amd64 (3.7.0-0.3build1.1) ...
+Setting up libibverbs1:amd64 (50.0-2ubuntu0.2) ...
+Setting up qemu-system-common (1:8.2.2+ds-0ubuntu1.20) ...
+Created symlink /etc/systemd/system/multi-user.target.wants/qemu-kvm.service → /usr/lib/systemd/system/qemu-kvm.service.
+Setting up librdmacm1t64:amd64 (50.0-2ubuntu0.2) ...
+Setting up qemu-system-x86 (1:8.2.2+ds-0ubuntu1.20) ...
+Processing triggers for hicolor-icon-theme (0.17-2) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.9) ...
+Processing triggers for man-db (2.12.0-4build2) ...
+apt-get install EXIT CODE: 0
+## finished: 2026-12-08T16:06:08Z
+## packages after: 628
+
+## STEP 3: VERIFICATION   (2026-12-08T16:07:02Z)
+--- apt's own exit code, as logged
+apt-get install EXIT CODE: 0
+--- dpkg -s qemu-system-x86
+Package: qemu-system-x86
+Status: install ok installed
+Architecture: amd64
+Version: 1:8.2.2+ds-0ubuntu1.20
+Depends: libaio1t64 (>= 0.3.93), libbpf1 (>= 1:0.0.8), libc6 (>= 2.38), libfdt1 (>= 1.7.0), libfuse3-3 (>= 3.2.3), libglib2.0-0t64 (>= 2.77.3), libgmp10 (>= 2:6.3.0+dfsg), libgnutls30t64 (>= 3.8.2), libhogweed6t64, libibverbs1 (>= 1.1.6), libjpeg8 (>= 8c), libnettle8t64, libnuma1 (>= 2.0.15), libpixman-1-0 (>= 0.19.6), libpmem1 (>= 1.4), libpng16-16t64 (>= 1.6.2), librdmacm1t64 (>= 1.0.15), libsasl2-2 (>= 2.1.28+dfsg1), libseccomp2 (>= 2.1.0), libslirp0 (>= 4.7.0), libudev1 (>= 183), liburing2 (>= 2.3), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.2.0), qemu-system-common (= 1:8.2.2+ds-0ubuntu1.20), qemu-system-data (>> 1:8.2.2+ds~), seabios (>> 1.16.3-1~), ipxe-qemu
+exit=0
+--- command -v qemu-system-x86_64
+/usr/bin/qemu-system-x86_64
+exit=0
+--- qemu-system-x86_64 --version
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
+Copyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers
+exit=0
+--- dpkg --audit
+exit=0
+--- apt/dpkg still running?
+none
+--- KVM
+KVM ACCESS: PASS
+crw-rw---- 1 root kvm 10, 232 Dec  8 16:06 /dev/kvm
+--- qemu-utils / qemu-img (must be absent)
+dpkg-query: package 'qemu-utils' is not installed and no information is available
+qemu-img absent
+--- before/after snapshot (all installed packages)
+snapshots missing in /tmp (WSL restarted?): comparison from dpkg.log instead
+--- dpkg.log installs today (cross-check)
+25
+--- configured state of every added package
+cat: /tmp/tf_plan.txt: No such file or directory
+--- apt warnings in the install log
+--- apt warnings in the install log
+(end)
+## verification finished: 2026-12-08T16:07:06Z
+
+## STEP 3b: PACKAGE-SET COMPARISON, REBUILT FROM DURABLE SOURCES   (2026-12-08T16:07:43Z)
+## LIMITATION: the before/after snapshots were kept in WSL /tmp and are gone (the distro restarted during the install), so a full-system before/after diff was NOT done.
+## Substitutes: (a) the plan recorded in run5, (b) /var/log/dpkg.log for every package action today, (c) the before/after package COUNTS logged by the install script.
+--- (a) recorded plan size: 25
+--- (b) every dpkg action recorded today (install/upgrade/remove/purge), name version
+install acl 2.3.2-1build1.1
+install ipxe-qemu 1.21.1+git-20220113.fbbdc3926-0ubuntu2
+install libaio1t64 0.3.113-6build1.1
+install libasound2-data 1.2.11-1ubuntu0.6
+install libasound2t64 1.2.11-1ubuntu0.6
+install libbrlapi0.8 6.6-4ubuntu5
+install libcacard0 1:2.8.0-3build4
+install libdaxctl1 77-2ubuntu2
+install libfdt1 1.7.0-2build1
+install libibverbs1 50.0-2ubuntu0.2
+install libndctl6 77-2ubuntu2
+install libnl-3-200 3.7.0-0.3build1.1
+install libnl-route-3-200 3.7.0-0.3build1.1
+install libnuma1 2.0.18-1ubuntu0.24.04.1
+install libpcsclite1 2.0.3-1build1
+install libpmem1 1.13.1-1.1ubuntu2
+install librdmacm1t64 50.0-2ubuntu0.2
+install libslirp0 4.7.0-1ubuntu3.1
+install liburing2 2.5-1build1
+install libusb-1.0-0 2:1.0.27-1
+install libusbredirparser1t64 0.13.0-2.1build1
+install qemu-system-common 1:8.2.2+ds-0ubuntu1.20
+install qemu-system-data 1:8.2.2+ds-0ubuntu1.20
+install qemu-system-x86 1:8.2.2+ds-0ubuntu1.20
+install seabios 1.16.3-2
+upgrade git 1:2.43.0-1ubuntu7.4
+upgrade git-man 1:2.43.0-1ubuntu7.4
+upgrade libxtst6 2:1.2.3-1.1ubuntu0.1
+upgrade python3-jwt 2.7.0-1ubuntu0.4
+upgrade tzdata 2026e-0ubuntu0.24.04.1
+actions by type:
+     25 install
+      5 upgrade
+--- diff: recorded plan (<) vs installed today (>)
+PACKAGE-SET COMPARISON: PASS (25 expected = 25 installed, 0 unexpected, 0 missing)
+--- any upgrade/remove/purge today? (must be none)
+5
+--- (c) counts logged by the install script
+## packages before: 603
+## packages after: 628
+--- configured state of the 25 (ii = installed and configured)
+     25 ii
+--- full installed list with versions
+acl 2.3.2-1build1.1;ipxe-qemu 1.21.1+git-20220113.fbbdc3926-0ubuntu2;libaio1t64 0.3.113-6build1.1;libasound2-data 1.2.11-1ubuntu0.6;libasound2t64 1.2.11-1ubuntu0.6;libbrlapi0.8 6.6-4ubuntu5;libcacard0 1:2.8.0-3build4;libdaxctl1 77-2ubuntu2;libfdt1 1.7.0-2build1;libibverbs1 50.0-2ubuntu0.2;libndctl6 77-2ubuntu2;libnl-3-200 3.7.0-0.3build1.1;libnl-route-3-200 3.7.0-0.3build1.1;libnuma1 2.0.18-1ubuntu0.24.04.1;libpcsclite1 2.0.3-1build1;libpmem1 1.13.1-1.1ubuntu2;librdmacm1t64 50.0-2ubuntu0.2;libslirp0 4.7.0-1ubuntu3.1;liburing2 2.5-1build1;libusb-1.0-0 2:1.0.27-1;libusbredirparser1t64 0.13.0-2.1build1;qemu-system-common 1:8.2.2+ds-0ubuntu1.20;qemu-system-data 1:8.2.2+ds-0ubuntu1.20;qemu-system-x86 1:8.2.2+ds-0ubuntu1.20;seabios 1.16.3-2;
+--- warnings/errors in the apt output
+(end)
+--- sanity: qemu binary supports KVM accel and x86 machines (no guest started)
+Accelerators supported in QEMU binary:
+tcg
+kvm
+Supported machines are:
+microvm              microvm (i386)
+pc-i440fx-zesty      Ubuntu 17.04 PC (i440FX + PIIX, 1996)
+pc-i440fx-yakkety    Ubuntu 16.10 PC (i440FX + PIIX, 1996)
+## comparison finished: 2026-12-08T16:07:47Z
+
+## STEP 3c: the 5 "upgrade" lines seen in dpkg.log today (investigated, not caused by this install)   (2026-12-08T16:08Z)
+/var/log/apt/history.log attributes them to `/usr/bin/unattended-upgrade` at 09:29-09:30 UTC (git, git-man, tzdata, libxtst6, python3-jwt),
+about 6.5 h before this install (apt-get install started 16:04:44 UTC) and before the earlier `apt-get update` (13:38 UTC). The install's own history entry
+lists only Install lines (qemu-system-x86 + 24 automatic dependencies) and no Upgrade. The simulation also said "0 upgraded". The unattended-upgrades service is active on this distro.
+Versions note: the package versions differ from the first simulation (qemu 8.2.2 ...ubuntu1.18 then, ...ubuntu1.20 now; libasound2 ...0.3 then, ...0.6 now) because `apt-get update` refreshed the index in between. The package NAMES match exactly.
+## RESULT: INSTALL PASS. qemu-system-x86 1:8.2.2+ds-0ubuntu1.20 installed; 25/25 expected packages, 0 unexpected, 0 missing (package-count 603 -> 628); dpkg --audit clean; KVM ACCESS: PASS; qemu-utils/qemu-img absent.
+## NOT ESTABLISHED: any QNX compatibility, QNX SDP, QNX image, QNX guest boot. No guest was started. The one-time -y authorisation is consumed.

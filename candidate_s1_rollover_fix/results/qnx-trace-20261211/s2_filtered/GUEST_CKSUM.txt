@@ -1,0 +1,9 @@
+2836444348 657340 /tmp/timefence-clock-trace-20261211-2030/s2_filtered/s2_filtered.kev
+3684421481 164 /tmp/timefence-candidate-validation-20261211-r2/suite_trace_s2_filt/results.txt
+3141123419 16 /tmp/timefence-candidate-validation-20261211-r2/suite_trace_s2_filt/s2_hard.create
+944255922 323 /tmp/timefence-candidate-validation-20261211-r2/suite_trace_s2_filt/s2_hard.daemon.log
+3005762448 16922 /tmp/timefence-candidate-validation-20261211-r2/suite_trace_s2_filt/s2_hard.events
+2575333516 109 /tmp/timefence-candidate-validation-20261211-r2/suite_trace_s2_filt/s2_hard.hog
+4213321711 258 /tmp/timefence-candidate-validation-20261211-r2/suite_trace_s2_filt/s2_hard.overshoot
+4283060492 180 /tmp/timefence-candidate-validation-20261211-r2/suite_trace_s2_filt/s2_hard.show
+221671411 420 /tmp/timefence-candidate-validation-20261211-r2/suite_trace_s2_filt/suite.log

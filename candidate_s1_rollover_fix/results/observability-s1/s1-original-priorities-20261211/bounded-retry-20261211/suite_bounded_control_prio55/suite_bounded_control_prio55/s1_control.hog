@@ -1,0 +1,2 @@
+tf_hog pid=868380 threads=1 seconds=5 prio=30
+tf_hog done pid=868380 self_cpu_ns=4950461987

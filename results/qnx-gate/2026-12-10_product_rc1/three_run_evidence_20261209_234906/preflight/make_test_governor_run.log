@@ -1,0 +1,136 @@
+cc -Iinclude -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Werror -Wconversion -Wshadow -Wstrict-prototypes -Wmissing-prototypes -Wno-missing-prototypes -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -o build/host/test_budget tests/host/test_budget.c src/core/budget.c src/core/acct.c src/core/config.c src/core/governor.c src/common/utils.c
+cc -Iinclude -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Werror -Wconversion -Wshadow -Wstrict-prototypes -Wmissing-prototypes -Wno-missing-prototypes -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -o build/host/test_acct tests/host/test_acct.c src/core/budget.c src/core/acct.c src/core/config.c src/core/governor.c src/common/utils.c
+cc -Iinclude -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Werror -Wconversion -Wshadow -Wstrict-prototypes -Wmissing-prototypes -Wno-missing-prototypes -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -o build/host/test_config tests/host/test_config.c src/core/budget.c src/core/acct.c src/core/config.c src/core/governor.c src/common/utils.c
+cc -Iinclude -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Werror -Wconversion -Wshadow -Wstrict-prototypes -Wmissing-prototypes -Wno-missing-prototypes -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -o build/host/test_parser_audit tests/host/test_parser_audit.c src/core/budget.c src/core/acct.c src/core/config.c src/core/governor.c src/common/utils.c
+cc -Iinclude -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Werror -Wconversion -Wshadow -Wstrict-prototypes -Wmissing-prototypes -Wno-missing-prototypes -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -o build/host/test_properties tests/host/test_properties.c src/core/budget.c src/core/acct.c src/core/config.c src/core/governor.c src/common/utils.c
+cc -Iinclude -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Werror -Wconversion -Wshadow -Wstrict-prototypes -Wmissing-prototypes -Wno-missing-prototypes -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -o build/host/test_spike_criteria tests/host/test_spike_criteria.c src/core/budget.c src/core/acct.c src/core/config.c src/core/governor.c src/common/utils.c
+test_budget
+  budget_basic                                     ok
+  budget_rounds_down                               ok
+  budget_extremes_do_not_overflow                  ok
+  budget_rejects_bad_input_without_writing         ok
+  validate_rules                                   ok
+  enforce_threshold                                ok
+  arm_share_splits_remaining                       ok
+  arm_share_floors_at_tick                         ok
+  arm_share_rejects_bad_input                      ok
+  arm_share_never_overcommits                      ok
+test_budget: 45 checks, 0 failures
+test_acct
+  init_validates                                   ok
+  create_derives_budget                            ok
+  create_rejects_invalid                           ok
+  total_never_exceeds_100_percent                  ok
+  partition_table_full                             ok
+  join_rules                                       ok
+  consumption_sums_members                         ok
+  multicore_budget_exceeds_window_length           ok
+  clock_going_backwards_is_flagged                 ok
+  exit_keeps_observed_and_flags                    ok
+  leave_with_final_reading_is_exact                ok
+  window_roll_summarises_and_rebases               ok
+  restart_window_does_not_count_a_window           ok
+  modify_applies_at_next_window                    ok
+  pending_increase_reserves_budget                 ok
+  sums_saturate_instead_of_wrapping                ok
+  get_rejects_bad_ids                              ok
+test_acct: 232 checks, 0 failures
+test_config
+  pct_valid                                        ok
+  pct_invalid                                      ok
+  duration_valid                                   ok
+  duration_invalid                                 ok
+  create_full                                      ok
+  create_defaults_to_adaptive                      ok
+  other_commands                                   ok
+  rejects_with_reason                              ok
+  range_errors                                     ok
+  long_line_rejected_and_err_bounded               ok
+test_config: 115 checks, 0 failures
+test_parser_audit
+  pct_table                                        ok
+  duration_table                                   ok
+  pid_table                                        ok
+  length_boundaries                                ok
+  token_limits                                     ok
+  multi_command_input_rejected                     ok
+  whitespace_variants                              ok
+  f1_embedded_nul_rejected                         ok
+  f1_unterminated_buffer                           ok
+  f2_control_bytes_rejected                        ok
+  f2_error_text_is_printable                       ok
+  f3_failure_clears_output                         ok
+  f4_leading_dash_name                             ok
+  f5_remove_with_members_refused                   ok
+  rejected_operations_change_nothing               ok
+  two_pending_increases_cannot_overcommit          ok
+  pending_decrease_frees_capacity_only_after_roll  ok
+  modify_replaces_pending                          ok
+  zero_ns_budget_rejected                          ok
+  null_arguments_are_rejected                      ok
+  characterise_partition_id_reuse                  ok
+  characterise_sub_tick_budget_is_accepted         ok
+test_parser_audit: 889 checks, 0 failures
+test_properties (seed=1901576414 iters=200000)
+  run_p1                                           ok
+  run_p3                                           ok
+  run_p4                                           ok
+  run_p5                                           ok
+  parser inputs: 600000 (parsed OK 219796, rejected 380204); engine ops: 200008 (rejected 169177)
+test_properties: 58900754 checks, 0 failures
+test_spike_criteria
+  a2_span_must_be_strictly_greater_than_one_second ok
+  a2_accepts_the_documented_cpu_window             ok
+  a2_rejects_a_stuck_or_slow_clock                 ok
+  a2_rejects_a_clock_that_runs_ahead_of_wall_time  ok
+  a2_fails_closed_on_invalid_or_extreme_input      ok
+  a2_run_default_twelve_samples_passes             ok
+  a2_run_of_ten_or_eleven_samples_cannot_pass      ok
+  a2_run_that_is_short_or_interrupted_cannot_pass  ok
+  a2_run_with_a_failed_or_disordered_read_cannot_pass ok
+  a2_run_with_a_stuck_cpu_clock_cannot_pass        ok
+  a2_run_with_a_failed_first_read_cannot_pass      ok
+  a2_run_uses_the_last_sample                      ok
+  a2_run_rejects_bad_arguments                     ok
+  a2_run_sample_cap_is_enforced                    ok
+  a2_run_with_a_different_sample_count_than_requested_cannot_pass ok
+  a2_cpu_window_is_80_to_100_percent_of_the_span_plus_one_tick ok
+  a2_tick_is_only_a_successful_positive_resolution ok
+  a2_run_with_an_unknown_clock_resolution_cannot_pass ok
+  a2_integer_arithmetic_is_exact_at_the_boundaries ok
+  b2_needs_all_of_at_least_twenty_trials           ok
+  c1_requires_exactly_threads_plus_one             ok
+  c1_requires_the_enumeration_to_end_with_esrch    ok
+  c1_fails_closed_on_invalid_input                 ok
+test_spike_criteria: 133 checks, 0 failures
+  init_validation                                  ok
+  create_join_arms_share                           ok
+  budget_exhaustion_enforces_and_window_restores   ok
+  hard_mode_stops_and_continues                    ok
+  mode_change_applies_to_next_enforcement          ok
+  join_refusals                                    ok
+  bad_commands_never_change_state                  ok
+  exit_while_enforced                              ok
+  exit_detected_by_failed_read                     ok
+  remove_restores_first                            ok
+  new_thread_and_priority_escape_are_caught        ok
+  shutdown_restores_and_reports_failures           ok
+  platform_errors_do_not_crash                     ok
+  many_threads_are_bounded                         ok
+  join_into_exhausted_partition_is_enforced        ok
+  multicore_budget_scaling                         ok
+  events_since_and_ring_wrap                       ok
+  partitions_text                                  ok
+  next_deadline_none_when_empty                    ok
+  late_timer_rolls_once                            ok
+  idle_partition_has_no_deadline_and_first_window_is_full ok
+  last_member_death_clears_enforcement             ok
+  restore_is_exact_and_leaves_no_stale_state       ok
+  hard_stop_failure_is_counted_and_retried         ok
+  member_joining_an_enforced_partition_uses_the_enforcement_mode ok
+  failed_demotion_leaves_nothing_to_restore        ok
+  exited_member_releases_its_timer                 ok
+  init_rejects_an_oversized_tick                   ok
+  leak_scan_never_touches_hard_mode_members        ok
+test_governor: 979 checks, 0 failures
+ALL HOST TESTS PASSED

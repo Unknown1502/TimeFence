@@ -1,0 +1,19 @@
+C4 isolation (supplemental observation; docs/GATE.md C4 text and expected value NOT changed)
+Date: 2026-12-09 (guest clock) ; VM timefence-qnx, 1 vCPU, QNX 8.0.0 2026/10/30-09:10:05EDT x86_64 ; VBox 7.2.22 NEM/WHP.
+Program: tests/spike/spike_c4.c (v2 sha256 src 39F1BC12...; bin ccada91d...); v1 (no --assume-*) kept as build/spike_c4.v1 + run1 log.
+Targets: controlled spike_hog (1 thread, SCHED_RR prio 10) started by this script only. Nothing else touched.
+Method: SchedGet/SchedSet(pid,tid=1) called directly, WITHOUT opening /proc/<pid>/ctl first.
+
+Observed (run2, log spike-c4-isolation-run2.log):
+  control  root   -> root hog : SchedGet ok (policy 2, prio 10); SchedSet prio 1 ok; restore ok, verified policy 2 prio 10
+  nonroot uid1000 -> root hog : SchedGet rc=-1 errno=3 (ESRCH); SchedSet rc=-1 errno=3 (ESRCH)
+  nonroot uid1000 -> same-uid hog (uid 1000): SchedGet rc=-1 errno=3 (ESRCH); SchedSet rc=-1 errno=3 (ESRCH)
+
+Conclusions (only what is observed):
+  * An unprivileged uid cannot read or change another process's scheduling attributes via SchedGet/SchedSet, even for a
+    process of the same uid. The control proves the calls themselves work for root.
+  * The error is ESRCH (3), NOT the EPERM (1) that docs/GATE.md C4 expects. C4 is a "recorded" row, so the observation is
+    recorded as-is; the expected value is not edited. The earlier EPERM was for open(/proc/<pid>/ctl) on a root-owned process.
+  * Design consequence: the governor/enforcer needs privilege (run as root or with the process-management abilities); an
+    unprivileged tool cannot enforce. The reason for ESRCH rather than EPERM (QNX hides unreachable processes?) is NOT established.
+  * Not tested: unprivileged with specific PROCMGR_AID_* abilities (that would be a separate, explicit test).

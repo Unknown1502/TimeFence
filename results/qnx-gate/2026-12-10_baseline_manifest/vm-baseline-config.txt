@@ -1,0 +1,7 @@
+﻿memory=1024
+cpus=1
+hwvirtex="on"
+paravirtprovider="kvm"
+VMState="running"
+nic1="nat"
+Forwarding(0)="ssh,tcp,127.0.0.1,2222,,22"

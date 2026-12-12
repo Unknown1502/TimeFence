@@ -1,0 +1,30 @@
+KILLED   R01_approval_gate_removed  (4 failing checks; first: FAIL: C1 no approval (got '0' want '30'))
+KILLED   R02_label_pattern_relaxed  (10 failing checks; first: FAIL: C5 label 'p2a_mono_spin_20261211_090000' refused (R1 only) (got '0' want '9'))
+KILLED   R03_deploy_evidence_not_verified  (42 failing checks; first: FAIL: B1 execute rc (got '1' want '0'))
+KILLED   R04_deploy_not_DEPLOY_OK  (2 failing checks; first: FAIL: C7 deploy evidence 'nodeploy' refused (got '0' want '13'))
+KILLED   R05_deploy_target_identity_not_checked  (2 failing checks; first: FAIL: C7 deploy evidence 'wrongtarget' refused (got '0' want '13'))
+KILLED   R06_deploy_hashes_not_checked  (2 failing checks; first: FAIL: C7 deploy evidence 'wronghash' refused (got '0' want '13'))
+SURVIVED R07_uname_continuity_removed
+KILLED   R08_boottime_continuity_removed  (5 failing checks; first: FAIL: D BootTime differs: verdict ANOMALY (got '0' want '1'))
+KILLED   R09_guest_hashes_not_checked  (5 failing checks; first: FAIL: D guest timer_probe2 hash differs: verdict ANOMALY (got '0' want '1'))
+KILLED   R10_unexpected_files_allowed  (5 failing checks; first: FAIL: D unexpected extra file: verdict ANOMALY (got '0' want '1'))
+KILLED   R11_label_exists_not_checked  (1 failing checks; first: FAIL: D label exists: only precheck (got '3' want '1'))
+KILLED   R12_tool_exit_not_checked  (1 failing checks; first: FAIL: E tool exit status shown (missing 'exit_code=3'))
+SURVIVED R13_ssh_rc_ignored
+SURVIVED R14_scp_rc_ignored
+SURVIVED R15_end_marker_not_required
+KILLED   R16_missed_not_checked  (2 failing checks; first: FAIL: E missed sample: exit 1 (got '0' want '1'))
+SURVIVED R17_summary_lines_not_required
+KILLED   R18_watchdog_tokens_ignored  (4 failing checks; first: FAIL: E WATCHDOG_FIRED reported (missing 'WATCHDOG_FIRED'))
+SURVIVED R19_dest_exists_allowed
+KILLED   R20_env_refusal_removed  (8 failing checks; first: FAIL: C4 TF_GUEST=evil refused (got '0' want '12'))
+KILLED   R21_load_spin_in_command  (5 failing checks; first: FAIL: R1 constants: tool/args are literals (got '1:0' want '1:1'))
+KILLED   R22_strict_host_key_off  (3 failing checks; first: FAIL: B1 call 1 strict (missing 'StrictHostKeyChecking=yes'))
+INVALID  R23_hostname_not_pinned (old text not found exactly once)
+SURVIVED R24_ssh_config_hash_not_checked
+SURVIVED R25_known_hosts_hash_not_checked
+SURVIVED R26_host_timeout_removed
+SURVIVED R27_limit_changed
+KILLED   R28_only_first_anomaly_reported  (5 failing checks; first: FAIL: E tool exit status shown (missing 'exit_code=3'))
+MUTATION_AR3_R1 total=28 killed=17 survived=10 invalid=1
+rc=1

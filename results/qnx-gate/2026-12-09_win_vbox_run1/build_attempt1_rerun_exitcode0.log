@@ -1,0 +1,42 @@
+
+C:\Users\prajw\OneDrive\Desktop\QNX GLOBAL\timefence>cd /d C:\tf-qnx\vbox 
+
+C:\tf-qnx\vbox>echo COMMAND: mkqnximage --type=vbox --arch=x86_64 --cpu=2 --ram=1G --ssh-ident=C:/tf-qnx/keys/tf_ed25519.pub --noprompt --verbose=yes --build 
+COMMAND: mkqnximage --type=vbox --arch=x86_64 --cpu=2 --ram=1G --ssh-ident=C:/tf-qnx/keys/tf_ed25519.pub --noprompt --verbose=yes --build
+
+C:\tf-qnx\vbox>echo START: 09-12-2026 21:18:40.12 
+START: 09-12-2026 21:18:40.12
+
+C:\tf-qnx\vbox>call mkqnximage --type=vbox --arch=x86_64 --cpu=2 --ram=1G --ssh-ident=C:/tf-qnx/keys/tf_ed25519.pub --noprompt --verbose=yes --build 
+Initial search list:
+    /cygdrive/C//Users/prajw/qnx800/host/win64/x86_64/../../common/mkqnximage
+    local
+Final search list:
+    /cygdrive/C//Users/prajw/qnx800/host/win64/x86_64/../../common/mkqnximage
+    /cygdrive/C//Users/prajw/qnx800/host/win64/x86_64/../../common/mkqnximage/vbox
+    local
+Configuring policy . . .
+Configuring standard . . .
+Building disk
+Generating system partition . . .
+Generating data partition . . .
+Generating ifs . . .
+Building boot partition . . .
+Building disk . . .
+Target type: vbox
+Architecture: x86_64
+Security: no
+Repositories:
+    
+    C:/Users/prajw/qnx800/target/qnx
+
+Options with non-default values:
+
+
+For full list of options, run "mkqnximage --options"
+
+C:\tf-qnx\vbox>echo EXIT_CODE: 0 
+EXIT_CODE: 0
+
+C:\tf-qnx\vbox>echo END: 09-12-2026 21:18:46.64 
+END: 09-12-2026 21:18:46.64

@@ -1,0 +1,14 @@
+﻿build_prepared.ps1 at 2026-12-10T13:32:28Z
+flags: -Vgcc_ntox86_64 -std=gnu11 -Wall -Wextra -Werror -O2 -g
+cc: targets available in C:/Users/prajw/qnx800/host/win64/x86_64/etc/qcc:
+	12.2.0,gcc_ntoaarch64le
+	12.2.0,gcc_ntoaarch64le_cxx
+	12.2.0,gcc_ntoaarch64le_gpp
+	12.2.0,gcc_ntox86_64	(default)
+	12.2.0,gcc_ntox86_64_cxx
+	12.2.0,gcc_ntox86_64_gpp
+
+--- compile_c4.log
+--- compile_p2.log
+--- compile_s11.log
+---  C:\tf-qnx\build\blocker_prepared>qcc -V  1>"C:\tf-qnx\build\blocker_prepared\qcc-V.txt" 2>&1   C:\tf-qnx\build\blocker_prepared>qcc -Vgcc_ntox86_64 -std=gnu11 -Wall -Wextra -Werror -O2 -g -o "C:\tf-qnx\build\blocker_prepared\c4_matrix" "C:\tf-qnx\build\blocker_prepared\c4_matrix.c"  1>"C:\tf-qnx\build\blocker_prepared\compile_c4.log" 2>&1   C:\tf-qnx\build\blocker_prepared>echo RC_C4=0  RC_C4=0  C:\tf-qnx\build\blocker_prepared>qcc -Vgcc_ntox86_64 -std=gnu11 -Wall -Wextra -Werror -O2 -g -o "C:\tf-qnx\build\blocker_prepared\timer_probe2" "C:\tf-qnx\build\blocker_prepared\timer_probe2.c"  1>"C:\tf-qnx\build\blocker_prepared\compile_p2.log" 2>&1   C:\tf-qnx\build\blocker_prepared>echo RC_P2=0  RC_P2=0  C:\tf-qnx\build\blocker_prepared>qcc -Vgcc_ntox86_64 -std=gnu11 -Wall -Wextra -Werror -O2 -g -o "C:\tf-qnx\build\blocker_prepared\s11_apply" "C:\tf-qnx\build\blocker_prepared\s11_apply.c"  1>"C:\tf-qnx\build\blocker_prepared\compile_s11.log" 2>&1   C:\tf-qnx\build\blocker_prepared>echo RC_S11=0  RC_S11=0

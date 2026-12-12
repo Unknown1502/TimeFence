@@ -1,0 +1,6 @@
+build/
+__pycache__/
+*.pyc
+.aqg/
+# Raw target logs are kept (never delete failed runs); only scratch files are ignored.
+results/**/*.tmp

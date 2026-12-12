@@ -1,0 +1,1 @@
+﻿tickprobe hung the guest (spinner inherited prio 20, pulse prio 10 => main never ran). Hard reset of timefence-qnx at 2026-12-09T22:39:33.2863235+05:30

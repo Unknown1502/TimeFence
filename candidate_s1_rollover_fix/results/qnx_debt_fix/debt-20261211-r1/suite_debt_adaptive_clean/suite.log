@@ -1,0 +1,7 @@
+== suite run=debt_adaptive_clean start=Fri Dec 11 13:41:02 UTC 2026 ==
+QNX timefence-qnx 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+uid=0(root) gid=0(root) groups=0(root)
+== scenario s1_adaptive ==
+RESULT S1_adaptive_victim_miss FAIL threshold="miss_permille <= 10 (25%/10ms)" measured="miss_permille=106 hog_util_pct=75.0 governor_cpu_pct=0.75"
+== suite run=debt_adaptive_clean end=Fri Dec 11 13:41:18 UTC 2026 ==
+SUITE_DONE

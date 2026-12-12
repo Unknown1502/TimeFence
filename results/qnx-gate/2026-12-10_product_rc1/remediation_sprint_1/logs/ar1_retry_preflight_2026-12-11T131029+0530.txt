@@ -1,0 +1,9 @@
+AR-1 retry preflight
+timestamp=2026-12-11T13:10:29+05:30
+target=127.0.0.1:2222 (tf-qnx)
+tcp_preflight=FAIL (Test-NetConnection returned False)
+ssh_attempted=no
+transfer_attempted=no
+AR-1_result=ABORTED at hard gate 1; no files copied
+AR-3_result=NOT RUN; AR-1 verification gate was not passed
+reason=TCP port was unreachable during the required pre-flight check

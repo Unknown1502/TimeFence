@@ -1,0 +1,3 @@
+﻿VERIFIED  spike_c4  local=1240500bae48bfd1ddfc2e866bbb8badd98aebd58c26cb0ba640d409d8236a9d guest=1240500bae48bfd1ddfc2e866bbb8badd98aebd58c26cb0ba640d409d8236a9d exec=True
+VERIFIED  spike_hog  local=37d251720f5e67e620b4ebc04edafd24a31936e737b0455e0ff0c572490b664a guest=37d251720f5e67e620b4ebc04edafd24a31936e737b0455e0ff0c572490b664a exec=True
+deployed and verified 2 file(s) to tf-qnx:/tmp/timefence-c4

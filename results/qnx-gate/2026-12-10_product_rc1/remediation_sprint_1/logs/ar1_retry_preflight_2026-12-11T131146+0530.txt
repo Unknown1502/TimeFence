@@ -1,0 +1,7 @@
+timestamp=2026-12-11T13:11:46+05:30
+target=127.0.0.1:2222
+Test-NetConnection=FAIL (False)
+SSH_attempted=no
+transfer_attempted=no
+AR-1=ABORTED at hard gate 1
+AR-3=NOT RUN

@@ -1,0 +1,8 @@
+note: patchset com.qnx.qnx800.patchset806 8.0.6.00398T202611040724L pins 231 Linux-host/target packages
+note: profile com.qnx.qnx800_1.profile status=new units=0
+FAIL: /home/kinwise/qnx800 is empty (phantom or failed install)
+FAIL: qnxsdp-env.sh missing
+FAIL: profile records 0 installed units
+RESULT: NOT VERIFIED (SDP 8.0.6 is not installed)
+exit=1  [CORRECTED by the assistant: the original capture printed "exit=0" because of the way the command was chained; re-run directly: exit code 1, pipe status 1]
+py_compile ok

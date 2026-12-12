@@ -1,0 +1,5 @@
+10948634   1 proc/boot/sleep               10r STOPPED                                    
+10948634   1 proc/boot/sleep               10r NANOSLEEP                                  
+posix_spawnattr_init rc=0
+posix_spawnattr_setflags(HOLD) rc=22 (Invalid argument) flag=0x8000
+spawn(SPAWN_HOLD) pid=10948634 errno=0 (No error)

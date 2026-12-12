@@ -1,0 +1,6 @@
+#!/bin/sh
+# HOST-TEST SHIM: fake "on -p PRIO cmd ...": logs the call and runs the command (no priority change)
+[ "$1" = "-p" ] || { echo "fake on: unexpected arguments: $*" >&2; exit 2; }
+echo "$*" >> "$FAKE_STATE/on.log"
+shift 2
+exec "$@"

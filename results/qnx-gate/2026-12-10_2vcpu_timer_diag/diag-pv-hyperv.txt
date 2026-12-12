@@ -1,0 +1,3 @@
+﻿variant=pv-hyperv utc=2026-12-09T16:31:58.6411561Z
+config: cpus=2 hpet="off" x2apic="on" paravirtprovider="hyperv"
+booted=False

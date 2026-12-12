@@ -1,0 +1,19 @@
+TimeFence gate - COMPILE evidence only (NOT a spike run, NOT a gate result)
+Date: 2026-12-09. Host: Windows 11, QNX SDP 8.0 baseline 8.0.0.00141T202311271501L (patchset 8.0.6 NOT installed), qcc 12.2.0.
+Command per spike (cwd = a copy of tests/spike in a space-free scratch dir; repo files untouched):
+  qcc -Vgcc_ntox86_64 -std=gnu11 -Wall -Wextra -O2 -g -o out\<name> src\<name>.c
+  (same flags as scripts/build_qnx.sh; no -Werror)
+Result: 5/5 compiled, rc=0, 0 warnings, 0 errors, empty compiler output.
+  binary          machine      interpreter                 sha256 (first 16)
+  spike_governor  x86_64 ELF64 /usr/lib/ldqnx-64.so.2     FBBA5485ADAFE378
+  spike_hog       x86_64 ELF64 /usr/lib/ldqnx-64.so.2     C83B525AC4895A7F
+  spike_notify    x86_64 ELF64 /usr/lib/ldqnx-64.so.2     60FB14D544175234
+  spike_sched     x86_64 ELF64 /usr/lib/ldqnx-64.so.2     1BD118AEEF70F9F6
+  spike_timer     x86_64 ELF64 /usr/lib/ldqnx-64.so.2     DC9862F2614F3204
+Source hashes (sha256, first 16): spike_common.h B16792C222A896C0 | spike_criteria.h B1D0D5EC1624C4B2 | spike_governor.c 2CD91BF22555BBBA |
+  spike_hog.c 7E002CA039349109 | spike_notify.c F302D1369FB6C841 | spike_sched.c D90B7CE29BAA3FCB | spike_timer.c 18F50534CA86AC79
+First attempt in this session failed only because the path with spaces was passed to cc1 ("Invalid argument"); that was a command-quoting
+error in the assistant's invocation, not a source error; it is recorded here, not hidden.
+What this proves: the 5 spike sources compile and link against the real QNX 8.0 headers/libs for x86_64.
+What this does NOT prove: any QNX runtime behaviour. No QEMU boot, no spike executed. Every GATE.md criterion row stays NOT RUN.
+Gate status: BLOCKED (no QNX target execution).

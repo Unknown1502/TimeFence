@@ -1,0 +1,8 @@
+﻿host_snapshot_utc=2026-12-10T09:14:40.8302081Z
+os=Microsoft Windows 11 Home Single Language 10.0.26300
+hypervisor_present=True
+logical_processors=8
+free_ram_GB=5.3
+timer_resolution_100ns min=156250 max=5000 cur=9765 (cur*100ns = 0.976 ms)
+host_cpu_percent_5s_samples=8.7,8.4,5.9,9.2,10.4
+C_free_GB=19.4

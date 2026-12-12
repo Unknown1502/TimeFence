@@ -1,0 +1,7 @@
+﻿base2	STALL	cpus=2 hpet="off" x2apic="off" paravirtprovider="kvm"
+nested-off	STALL	cpus=2 hpet="off" x2apic="off" paravirtprovider="kvm"
+hpet-on	STALL	cpus=2 hpet="on" x2apic="off" paravirtprovider="kvm"
+x2apic-off	NOBOOT	cpus=2 hpet="off" x2apic="off" paravirtprovider="kvm"
+pv-hyperv	NOBOOT	cpus=2 hpet="off" x2apic="on" paravirtprovider="hyperv"
+pv-legacy	NOBOOT	cpus=2 hpet="off" x2apic="on" paravirtprovider="legacy"
+pv-minimal	NOBOOT	cpus=2 hpet="off" x2apic="on" paravirtprovider="minimal"

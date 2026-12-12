@@ -1,0 +1,2 @@
+daemon_pid=34639895 alive_after_start=yes ctl=yes
+daemon_alive_before_signal=yes

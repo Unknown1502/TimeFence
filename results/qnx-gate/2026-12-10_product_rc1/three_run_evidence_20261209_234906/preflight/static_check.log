@@ -1,0 +1,17 @@
+static_check_core.sh  2026-12-09T18:21:14Z  gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+files: src/core/budget.c src/core/acct.c src/core/config.c src/core/governor.c src/common/utils.c
+d33406373d394641bb86b7c892e0bb9cbd88cce2f65037a490bac8f0cb769186  src/core/budget.c
+bbcb6b8531e7b1967e64863c904bcc548614a4cb46b553167597741647437ddf  src/core/acct.c
+6a5594ed997d93c29f227d937fda66167d761b07cb46798a7528cd4e7b2c399f  src/core/config.c
+71847caa2a92824d16d6998e566b66cad0d51df8aed695e57bbd79b247719639  src/core/governor.c
+a3206bc4c9c2fb22b03f11ebb6010a314ab0327ef8d25b8fa31d39293e0b34c2  src/common/utils.c
+PASS-OR-RECORDED warnings -O0
+PASS-OR-RECORDED warnings -O2
+PASS-OR-RECORDED warnings -O3
+ADVISORY src/core/budget.c warnings=0
+ADVISORY src/core/acct.c warnings=2
+ADVISORY src/core/config.c warnings=11
+ADVISORY src/core/governor.c warnings=5
+ADVISORY src/common/utils.c warnings=0
+ADVISORY total=18 (not gating; classification in the script header comment)
+RESULT static_check_core PASS (rc=0)

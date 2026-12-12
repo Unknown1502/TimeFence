@@ -1,0 +1,2 @@
+QNX timefence-qnx 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+Processor1: 524974 Intel 686 F6M140S1 2416MHz FPU 

@@ -1,0 +1,18 @@
+KILLED    exit no longer flags incomplete
+KILLED    arm share not floored at tick
+KILLED    pending does not reserve
+KILLED    duplicate key accepted
+KILLED    anomaly drops consumption
+KILLED    remaining wraps
+KILLED    budget off by ncpu
+KILLED    roll forgets rebase
+KILLED    pct allows 3 decimals
+KILLED    NUL byte no longer rejected
+KILLED    control bytes no longer rejected
+KILLED    leading '-' name allowed
+KILLED    remove ignores members
+KILLED    failed parse leaves partial out
+KILLED    duplicate pid allowed in join
+KILLED    name length bound off by one
+KILLED    modify ignores other partitions
+KILLED    oversize command accepted

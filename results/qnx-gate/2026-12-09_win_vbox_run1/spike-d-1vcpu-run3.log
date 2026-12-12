@@ -1,0 +1,22 @@
+﻿spike=D tag=1vcpu-run3
+start_utc=2026-12-09T16:11:25.1086576Z end_utc=2026-12-09T16:11:28.1928858Z
+host_command=ssh.exe -F "C:\tf-qnx\keys\ssh_config" tf-qnx "cd /tmp/timefence; ./spike_notify; echo notify_exit=$?"
+ssh_exit=0 host_timeout=False timeout_s=240
+----- STDOUT -----
+ENV,spike,spike_notify
+ENV,uname,QNX 8.0.0 2026/10/30-09:10:05EDT x86pc
+ENV,clock_res_ns,1000000
+ENV,ncpu_online,1
+ENV,pid,1744920
+ENV,uid,0
+ENV,euid,0
+RESULT D1 PASS create_handle=1 death_handle=2
+CSV,spike_notify,event,pid,mono_ns
+CSV,spike_notify,create,1749017,202265849314
+CSV,spike_notify,death,1749017,202368591594
+RESULT D2 PASS child=1749017 create_pulses=1 death_pulses=1 unrelated=0
+RESULT D3 PASS after delete (rc 0,0): child=1753113 pulses create=0 death=0 unrelated=0
+notify_exit=0
+
+----- STDERR -----
+

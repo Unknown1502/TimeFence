@@ -1,0 +1,12 @@
+﻿QNX timefence-qnx 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+CPU:X86_64 Release:8.0.0  FreeMem:861MB/1023MB BootTime:Dec 09 16:08:02 UTC 2026
+Processes: 25, Threads: 99
+Processor1: 524974 Intel 686 F6M140S1 2401MHz FPU 
+	inet6 fe80::5054:ff:fe78:ee69%vtnet0 prefixlen 64 scopeid 0x5
+	inet6 fd17:625c:f037:2:eecd:a9f7:9714:f3ec prefixlen 64 autoconf
+	inet 10.0.2.15 netmask 0xffffff00 broadcast 10.0.2.255
+MATCH     spike_governor  local=56559e85c41923ef48a305ff0879612d8004fc0b0153995535c6d5c746b196dd guest=56559e85c41923ef48a305ff0879612d8004fc0b0153995535c6d5c746b196dd
+MATCH     spike_hog  local=37d251720f5e67e620b4ebc04edafd24a31936e737b0455e0ff0c572490b664a guest=37d251720f5e67e620b4ebc04edafd24a31936e737b0455e0ff0c572490b664a
+MATCH     spike_notify  local=458c05145d213bf9648535d7a2d823045e6fb0bb98299ec35431d217457a4a75 guest=458c05145d213bf9648535d7a2d823045e6fb0bb98299ec35431d217457a4a75
+MATCH     spike_sched  local=76014df4244cd59c9829427aa6ceb69745e3dde46d4a50d13a85b48909a1d75a guest=76014df4244cd59c9829427aa6ceb69745e3dde46d4a50d13a85b48909a1d75a
+MATCH     spike_timer  local=5d178810fa3899faceb58952f306c282c00cde4eae4bd43d283326edf1a99dc7 guest=5d178810fa3899faceb58952f306c282c00cde4eae4bd43d283326edf1a99dc7

@@ -1,0 +1,14 @@
+#!/bin/sh
+# HOST-TEST FAKE instr_query: imitates only the output format of the real probe; never calls TraceEvent.
+echo "$$" >> "$FAKE_STATE/iq.ran"
+case "${FAKE_IQ_MODE:-instr}" in
+  instr)      echo "IQ_RESULT=INSTRUMENTED"; echo "IQ_RC=1 IQ_RC_HEX=0x1"; echo "# EXIT_STATUS=0"; exit 0 ;;
+  noinstr)    echo "IQ_RESULT=NOT_INSTRUMENTED"; echo "IQ_RC=0 IQ_RC_HEX=0x0"; echo "# EXIT_STATUS=10"; exit 10 ;;
+  qfail)      echo "IQ_RESULT=QUERY_FAILED"; echo "IQ_RC=-1 IQ_RC_HEX=0xffffffff"; echo "IQ_ERRNO=1 IQ_ERRNO_NAME=EPERM"; echo "# EXIT_STATUS=11"; echo "fake probe diagnostic" >&2; exit 11 ;;
+  unexpected) echo "IQ_RESULT=UNEXPECTED_RETURN"; echo "IQ_RC=7 IQ_RC_HEX=0x7"; echo "# EXIT_STATUS=12"; exit 12 ;;
+  mismatch)   echo "IQ_RESULT=NOT_INSTRUMENTED"; exit 0 ;;
+  noresult)   echo "nothing useful"; exit 0 ;;
+  other)      echo "IQ_RESULT=INSTRUMENTED"; exit 99 ;;
+  other_noresult) echo "no result line at all"; exit 99 ;;
+  signal)     echo "IQ_RESULT=INSTRUMENTED"; kill -9 $$ ;;
+esac

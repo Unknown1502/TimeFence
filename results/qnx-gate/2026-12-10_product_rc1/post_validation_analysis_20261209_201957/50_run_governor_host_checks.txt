@@ -1,0 +1,6 @@
+governor host checks 2026-12-09T20:47:34Z
+make_test exit=0 test_governor: 979 checks, 0 failures
+static_check_core exit=0
+mutation_check_governor exit=0 SUMMARY mutants=44 killed=42 equivalent=2 survived=0 invalid=0 not_applied=0 equiv_killed=0 expected=44
+OVERALL exit=0
+rc=0

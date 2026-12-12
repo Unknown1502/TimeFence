@@ -1,0 +1,11 @@
+HOST REPLAY ONLY — not a QNX acceptance run.
+Frozen rearm probe: 107/240 late-clock + not-expired cases (44.58%).
+Candidate policy replay: preserve the existing absolute process-CPU deadline when a roll requests a later one.
+Counterfactual branch replay: 107 measured later-deadline moves would be skipped by the candidate invariant;
+  relative rearm would move the requested expiry later by p50=18.538 ms, p95=19.192 ms, max=28.238 ms; candidate preserves the existing deadline.
+Mechanical result: 107 measured deadline postponements avoided; 0/107 candidate deadlines moved later.
+CPU-clock excess past the prior deadline in those trials: p50=8.538 ms, p95=9.192 ms, max=18.238 ms.
+Frozen event ledger: 3101/4579 windows have no PULSE and no ENFORCE (677.2 per-mille of ledger windows).
+Exact recovered ledger windows and official S1 victim-miss permille are NOT identifiable: the frozen ledger has no arm deadline, expiry-status, or timer-generation fields to join against the 107 probe cases.
+Assumption-only illustration (not a replay result): if the probe's 107/240 incidence were representative of all no-pulse windows, about 1383/3101 (302.0 ledger permille) would be eligible; the residual would be 1718/4579 (375.2 ledger permille). This does not predict actual pulse delivery or S1 victim misses.
+Official frozen S1 remains adaptive 884–904 permille and hard 881–897 permille; candidate impact is unmeasured.

@@ -1,0 +1,8 @@
+TF_FUZZ_ITERS=1000000 TF_FUZZ_SEED=20261208 ./build/host/test_properties
+test_properties (seed=20261208 iters=1000000)
+  run_p1                                           ok
+  run_p3                                           ok
+  run_p4                                           ok
+  run_p5                                           ok
+  parser inputs: 3000000 (parsed OK 1098702, rejected 1901298); engine ops: 1000008 (rejected 846119)
+test_properties: 291915262 checks, 0 failures

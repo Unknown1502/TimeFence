@@ -1,0 +1,25 @@
+XP-1 plan: ONE read-only ssh session; target (pinned): tf-qnx -> 127.0.0.1:2222 user root
+ssh config C:/tf-qnx/keys/ssh_config sha256 fa89bf7aeca0a3e5abad4d8349ea3456e4b2a05ede0e896c1eed290679e84959; known_hosts C:/tf-qnx/keys/known_hosts sha256 7ab4afbcca3db0057f7b178b4154adca60f178198e26da79db73a3bd2000a1c9
+command: /usr/bin/timeout 90 /usr/bin/ssh -F C:/tf-qnx/keys/ssh_config -o HostName=127.0.0.1 -o Port=2222 -o User=root -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=C:/tf-qnx/keys/known_hosts -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=5 -o ServerAliveCountMax=3 -T tf-qnx \<REMOTE\>  < /dev/null
+<REMOTE> (verbatim):
+  | echo "## uname"; uname -a
+  | echo "## id"; id
+  | echo "## date"; date
+  | echo "## pidin info"; pidin info
+  | echo "## pidin"; pidin
+  | echo "## pidin ar"; pidin ar
+  | echo "## syspage qtime"; pidin syspage=qtime 2>&1
+  | echo "## syspage cpuinfo"; pidin syspage=cpuinfo 2>&1
+  | echo "## dev/timefence"; if [ -e /dev/timefence ]; then echo "dev/timefence PRESENT"; ls -ld /dev/timefence 2>&1; else echo "dev/timefence ABSENT"; fi
+  | echo "## tf-blocker"; if [ -L /tmp/tf-blocker ]; then echo "tf-blocker SYMLINK"; ls -ld /tmp/tf-blocker 2>&1; elif [ -e /tmp/tf-blocker ]; then echo "tf-blocker EXISTS"; ls -la /tmp/tf-blocker 2>&1; else echo "tf-blocker ABSENT"; fi
+  | echo "## ls /tmp"; ls -la /tmp 2>&1
+  | echo "## df"; df -h /tmp /dev/shmem 2>&1
+  | echo "## proc/boot"; ls -l /proc/boot 2>&1
+  | echo "## utilities"; for c in id uname date cksum sha256sum wc head sed awk cat cp rm mkdir touch sleep tr on pidin sh ksh grep chmod ls openssl; do command -v $c >/dev/null 2>&1 && echo "present $c" || echo "MISSING $c"; done
+  | echo "## openssl self-test"; echo x | openssl dgst -sha256 2>&1
+  | echo "## flag checks"; ls -A /tmp > /dev/null 2>&1 && echo "ls -A OK" || echo "ls -A UNSUPPORTED"; [ "$(echo x | wc -l | tr -d " ")" = 1 ] && echo "wc -l OK" || echo "wc -l UNEXPECTED"
+  | echo "## tracelogger"; ls -l /system/bin/tracelogger /system/lib/libtracelog.so.1 /bin/tracelogger /usr/sbin/tracelogger /proc/boot/tracelogger 2>&1
+  | echo "## end"
+success = ssh_rc 0 AND last non-empty output line is '## end'
+DRY RUN COMPLETE: nothing executed; ssh was NOT called.
+rc=0

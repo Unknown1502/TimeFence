@@ -1,0 +1,34 @@
+# Fix-candidate evaluation
+
+## Ground rules
+
+Frozen criteria are unchanged: adaptive S1 <=10 permille, hard S1 <=10 permille, and S2 p99 <=2 ms. An early-enforcement scheme cannot claim S2 success by hiding under-use. Model values below are **host simulation only** and are not QNX measurements or acceptance results. Resource costs marked “not measured” have not been fabricated.
+
+## Comparative matrix
+
+| Candidate | S1 adaptive / hard | S2 p99 | CPU / memory | Event loss and concurrency | Failure behavior / decision |
+|---|---|---|---|---|---|
+| **1. Existing relative CPU timer + pulse** | Frozen target: adaptive 884–904, hard 881–897 permille (fail). New isolated probe shows rearm can replace an unexpired timer after target CPU time crossed its prior deadline; full governor S1 reproduction remains pending. | Frozen target: 9.56–10.26 ms (fail). New TimeFence-free 10 ms control p99/max: 19.589–21.939 ms on the current VM (diagnostic, not acceptance). | Target governor reaction remains microseconds after pulse. Candidate-specific CPU/memory not separately measured. | Frozen S1 logs still show neither pulse nor enforcement in 66–70% of windows. The public QNX `_pulse` structure has no count field; hidden compression count is unmeasured. One serialized dispatch thread; concurrency beyond current one-vCPU setup unqualified. | Baseline is failing. The window-roll rearm mechanism is now supported by direct probe evidence; validate in the real lifecycle before changing product behavior. |
+| **2. Preserve-earliest absolute CPU deadline** | New probe supports testing this against repeated roll rearming; no governor S1 result exists. | Cannot remove the standalone current-VM timer-delivery tail; target S2 result unknown. | Per-member deadline/generation state; actual CPU and memory overhead not measured. Same one-timer-per-CPU-clock restriction. | Must preserve expired-but-unhandled pulse and avoid moving an existing deadline later. QNX absolute CPU-time timers are supported; implementation ordering and stale pulse handling need regression tests. | Strongest narrow code candidate. Retain the prior deadline or move only earlier; never treat an early timer pulse as automatic enforcement. Not qualified for acceptance. |
+| **3. Phase-locked hard-mode arming (D2)** | Host model under assumed stable phase: hard S1 0–4 permille; adaptive S1 still about 190 permille in the joint G1 comparison and fails the required adaptive limit. Frozen missing-pulse pattern is not reproduced by the model. | Host model p99 1.62 ms at phase sigma 50 us (pass); 2.58 ms at sigma 500 us (fail); no stable grid reverts to baseline. | Additional constant phase-estimator state; actual CPU and memory overhead not measured. Model assumes no extra runtime cost sufficient to perturb phase. | Requires stable phase and reliable estimator; phase drift, virtual CPU placement, window roll, or pulse loss can invalidate prediction. First window is not phase-locked in the model. | Experimental only. It does not satisfy both S1 modes in the model and cannot be called a solution. Must report signed early/late error; no early guard-based pass allowed. |
+| **4. Alternative QNX-supported notification** | No S1 measurements or validated model. Any event-driven alternative still leaves adaptive S1 victim wake-up behavior. | No measured improvement. It can reduce user dispatch cost, but the known S2 failure is already present before pulse handling. | `SIGEV_SIGNAL`, `SIGEV_SEM`, `SIGEV_THREAD`, and pulse paths have different costs; no comparative QNX benchmark or memory measurement exists. | Signals have pending-notification/overrun semantics; pulses are queued, while any internal identical-pulse compression count is not exposed by `struct _pulse`. A semaphore or callback cannot remove expiry/interrupt delay. | Not a justified fix for the current dominant latency; keep the current mechanism until comparative QNX evidence exists. |
+| **5. Platform-specific timing solution** | No native/alternate-backend S1 run. Ideal-timer host model passes; it is not platform evidence. | Current NEM/WHP guest’s standalone no-rearm p99/max is 19.589–21.939 ms; no native-HM/alternate-backend measurement exists. | Backend overhead, power/CPU cost, memory, and isolation properties are unmeasured. | VBox log shows NEM/WHP “Snail” mode and 10.7415 ms GIP update interval. Correlated, not causal proof. Native HM requires separate host configuration approval and reboot. | Matched backend comparison remains required; no native acceptance claim. |
+
+## Additional modeled options (not preferred fixes)
+
+| Option | Host model result under G1 | Cost / reason it is not accepted as a pass |
+|---|---|---|
+| Guard band D1 | Guard 8 ms leaves S2 p99 2.29 ms (fail); 10.4 ms reaches 0.00 ms p99. | At 10.4 ms, about 5.2 ms of the 25 ms budget is unused on average and ~90.5% windows enforce early. This is prohibited as an S2 pass-maker. |
+| Timer-woken poller | S2 p99 8.34–8.75 ms; worse or equal. | Still woken by delayed timer; lookahead introduces early enforcement and still fails. |
+| Spinning poller on second CPU | Model p99 0, but consumes one entire core. | One-vCPU target cannot support it; changes product resource claim and cross-CPU interrupt latency is unmeasured. |
+| Nominal-boundary window accounting | No S1/S2 improvement; can weaken the cap under large delay. | Rejected as unrelated to missing pulses or S2 delay. |
+
+## Required resource and correctness measurements
+
+No candidate has measured CPU overhead, memory overhead, event loss, or concurrency behavior beyond the current single-vCPU test. The next candidate comparison must record daemon CPU time, timer count, received pulse records, per-window lost/late events, maximum event backlog, thread count, and behavior under process exit/rejoin and multiple members. QNX's public `_pulse` structure has no count field, so internal compression counts are not directly measurable through that structure. Until then, resource and concurrency fields are **unknown**, not zero.
+
+## Selection
+
+There is **no qualified fix candidate**. The preserved-earliest absolute CPU-deadline design is the best narrow candidate based on the controlled rearm observations, but it has not been implemented or measured in the governor. Candidate 3 only passes hard-mode S1 under an unverified phase model; candidate 4 cannot be assumed to remove pre-notification delay; candidate 5 remains a matched comparison, not a measured fix. Do not modify the production governor until the candidate is tested; do not infer acceptance from the probe or model.
+
+Evidence: [MODEL_RESULTS.md](./MODEL_RESULTS.md), [ARCHITECTURE_EVALUATION.md](./ARCHITECTURE_EVALUATION.md), [ROOT_CAUSE_ANALYSIS.md](./ROOT_CAUSE_ANALYSIS.md), [AR-3 analysis](../approved_ar3_cpu_xproc_20261211_1320/AR3_ANALYSIS.md).

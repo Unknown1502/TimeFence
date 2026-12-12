@@ -1,0 +1,7 @@
+== suite run=bounded_control_prio55 start=Fri Dec 11 14:30:30 UTC 2026 ==
+QNX timefence-qnx 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+uid=0(root) gid=0(root) groups=0(root)
+== scenario s1_control ==
+RESULT S1_control_no_governor INFO threshold="no governor; 10ms period/2ms work, 25% hog budget reference" measured="jobs=500 misses=405 miss_permille=810 p99_response_ns=4979259594 max_response_ns=5011139362 hog_util_pct=99.0"
+== suite run=bounded_control_prio55 end=Fri Dec 11 14:30:37 UTC 2026 ==
+SUITE_DONE

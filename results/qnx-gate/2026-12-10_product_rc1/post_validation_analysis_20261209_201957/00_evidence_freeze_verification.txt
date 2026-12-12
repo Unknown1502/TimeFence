@@ -1,0 +1,6 @@
+# Evidence freeze verification 2026-12-09T20:19:57Z
+OK 383
+files on disk (excl SHA256SUMS.txt): 383
+manifest entries: 383
+on disk but not in manifest:
+in manifest but missing:

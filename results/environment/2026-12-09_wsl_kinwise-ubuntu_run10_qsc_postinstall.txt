@@ -1,0 +1,87 @@
+== installer transcript (ANSI stripped, last 25 lines)
+Script started on 2026-12-09 09:43:36+00:00 [COMMAND="./qnx-setup-2.0.4-202501021438-linux.run" TERM="xterm-256color" TTY="/dev/pts/2" COLUMNS="120" LINES="30"]
+Verifying archive integrity... All good.
+Uncompressing QNX Software Center 2.0.4     0%     4%     8%    12%    16%    20%    24%    28%    32%    36%    40%    44%    48% 
+=[press q to scroll to the bottom of this agreement]
+DEVELOPMENT LICENSE AGREEMENT
+
+If the software product you have licensed is SDP 7.1 or later (or software compatible with SDP 7.1 or later), then the f ollowing terms apply:
+
+If the License Certificate issued to you identifies your license class as a "Commercial License Class", "Commercial Lice nse Class - Evaluation" or other commercial license class, then by clicking "I accept the terms of
+
+If the License Certificate issued to you identifies your license class as a "Partner License Class" or "Partner License  Class - Evaluation" or other partner license class, then by clicking "I accept the terms of the li
+
+If the License Certificate issued to you identifies your license class as a "Non-commercial/Academic License Class" or o ther non-commercial license class, then by clicking "I accept the terms of the license agreement" 
+
+If the software product you have licensed is SDP 7.0 (or software compatible with SDP 7.0), see latest version of the li cense applicable to SDP 7.0 found at: http://www.qnx.com/legal/licensing/document_archive/current_
+(END) ESCESCOOBB(END) ESCESCOOBB(END) ESCESCOOBB(END) ESCESCOOBB(END) ESCESCOOBB(END) ESCESCOOBB(END) ESCESCOOBB(END) ESCESCOOBB(END) ESCESCOOBB(END) ESCESCOOBB(END) ESC
+Current directory: /home/kinwise/qsc-installer
+Specify installation path (default: /home/kinwise/qnx): 
+/home/kinwise/qnx
+Installing QNX Software Center into /home/kinwise/qnx/qnxsoftwarecenter
+User configuration is stored in /home/kinwise/.qnx
+Launching QNX Software Center using /home/kinwise/qnx/qnxsoftwarecenter/qnxsoftwarecenter
+
+Script done on 2026-12-09 09:49:07+00:00 [COMMAND_EXIT_CODE="0"]
+== dirs
+drwxr-xr-x 2 kinwise kinwise 4096 Dec  9 09:49 /home/kinwise/.qnx
+drwxr-xr-x 3 kinwise kinwise 4096 Dec  9 09:49 /home/kinwise/qnx
+drwxr-xr-x 6 kinwise kinwise 4096 Jan  2  2025 /home/kinwise/qnx/qnxsoftwarecenter
+total 12
+drwxr-xr-x  2 kinwise kinwise 4096 Dec  9 09:49 .
+drwxr-x--- 11 kinwise kinwise 4096 Dec  9 09:49 ..
+-rw-r--r--  1 kinwise kinwise   58 Dec  9 09:49 qnx_env.ini
+== owner check (nothing root-owned, i.e. not run with sudo)
+root-owned files: 0
+== ini
+-startup
+plugins/org.eclipse.equinox.launcher_1.5.800.v20200727-1323.jar
+--launcher.library
+plugins/org.eclipse.equinox.launcher.gtk.linux.x86_64_1.1.1300.v20200819-0940
+-perspective
+com.qnx.swupdate.app.perspective.startup
+-vm
+features/com.qnx.tools.jre.linux.x86_64_17.0.12/jdk-17.0.12+7-jre/bin
+-vmargs
+-Dorg.eclipse.ecf.provider.filetransfer.retrieve.closeTimeout=30000
+-Dorg.eclipse.ecf.provider.filetransfer.retrieve.readTimeout=30000
+-Dorg.eclipse.equinox.p2.transport.ecf.retry=3
+-Xmx4096m
+-Djava.net.preferIPv4Stack=true
+-Declipse.buildId=2.0.4
+== version evidence
+com.qnx.activation.feature_1.1.0.v202408121832
+com.qnx.swupdate_2.0.4.v202501021438
+com.qnx.tools.jre.linux.x86_64_17.0.12
+org.eclipse.e4.rcp_4.17.0.v20200831-1002
+org.eclipse.emf.common_2.20.0.v20200822-0801
+org.eclipse.emf.ecore_2.23.0.v20200630-0516
+com.qnx.activation.core_1.1.0.v202408121832.jar
+com.qnx.swupdate.app_2.0.4.v202501021438.jar
+com.qnx.swupdate.common_2.0.4.v202412181636.jar
+com.qnx.swupdate.core.p2_2.0.4.v202412201513.jar
+com.qnx.swupdate.core.startup_2.0.4.v202407181948.jar
+com.qnx.swupdate.core_2.0.4.v202410071645.jar
+com.qnx.swupdate.log_2.0.4.v202407181948.jar
+com.qnx.swupdate.ui.p2_2.0.4.v202407181948.jar
+com.qnx.swupdate.ui.util_2.0.4.v202409101629.jar
+== license.txt (head)
+DEVELOPMENT LICENSE AGREEMENT
+
+If the software product you have licensed is SDP 7.1 or later (or software compatible with SDP 7.1 or later), then the following terms apply:
+
+If the License Certificate issued to you identifies your license class as a "Commercial License Class", "Commercial License Class - Evaluation" or other commercial license class, then by clicking "I accept the terms of the lic
+== java used by the launcher
+plugins/org.eclipse.equinox.launcher_1.5.800.v20200727-1323.jar
+--launcher.library
+plugins/org.eclipse.equinox.launcher.gtk.linux.x86_64_1.1.1300.v20200819-0940
+-vm
+-vmargs
+-Djava.net.preferIPv4Stack=true
+/usr/bin/java
+openjdk version "21.0.13.1" 2026-11-17
+== ldd missing libs for launcher
+launcher: no missing shared libs
+== SWT libs bundled?
+/home/kinwise/qnx/qnxsoftwarecenter/plugins/org.eclipse.swt.browser.chromium.gtk.linux.x86_64_3.115.0.v20200831-1002.jar
+/home/kinwise/qnx/qnxsoftwarecenter/plugins/org.eclipse.swt.gtk.linux.x86_64_3.115.0.v20200831-1002.jar

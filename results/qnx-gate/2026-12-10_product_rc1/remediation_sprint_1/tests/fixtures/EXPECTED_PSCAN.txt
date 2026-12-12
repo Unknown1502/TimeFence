@@ -1,0 +1,17 @@
+# fixture|expected pscan output line (exact).  R = real guest listing; S = synthetic (derived, see make_fixtures.sh)
+real_busy_rep1_procs_before.txt|STATUS=OK PROBES=- TF=- UNIDENT=-
+real_idle_rep1_procs_after.txt|STATUS=OK PROBES=- TF=- UNIDENT=-
+synth_wrapper_self.txt|STATUS=OK PROBES=- TF=- UNIDENT=-
+synth_probe_running.txt|STATUS=OK PROBES=48590001:timer_probe2 TF=- UNIDENT=-
+synth_similar_text.txt|STATUS=OK PROBES=- TF=- UNIDENT=-
+synth_multiple.txt|STATUS=OK PROBES=48610001:timer_probe2,48610002:timer_probe2,48610003:c4_matrix,48610004:timer_probe2 TF=- UNIDENT=-
+synth_timefence_present.txt|STATUS=OK PROBES=- TF=48620001:timefenced,48620002:tf_hog UNIDENT=-
+synth_no_header.txt|STATUS=MALFORMED_NOHEADER PROBES=- TF=- UNIDENT=-
+synth_garbage_line.txt|STATUS=MALFORMED_LINES PROBES=- TF=- UNIDENT=-
+synth_no_pid1.txt|STATUS=MALFORMED_NO_PID1 PROBES=- TF=- UNIDENT=-
+synth_dup_pid.txt|STATUS=AMBIGUOUS PROBES=- TF=- UNIDENT=-
+synth_pid_no_args.txt|STATUS=AMBIGUOUS PROBES=- TF=- UNIDENT=48630001
+synth_empty.txt|STATUS=EMPTY PROBES=- TF=- UNIDENT=-
+synth_header_only.txt|STATUS=EMPTY PROBES=- TF=- UNIDENT=-
+synth_crlf.txt|STATUS=OK PROBES=- TF=- UNIDENT=-
+synth_truncated_at_line.txt|STATUS=OK PROBES=- TF=- UNIDENT=-

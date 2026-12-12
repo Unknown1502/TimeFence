@@ -1,0 +1,43 @@
+== env ==
+QNX timefence-qnx 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+uid=0(root) gid=0(root) groups=0(root)
+Wed Dec  9 16:38:00 UTC 2026
+== case control_root_on_root: hog pid=1114137 owner=root caller=root ==
+total 0
+----------  1 0 0 864256 2026-12-09 16:38 as
+ENV,spike,spike_c4
+ENV,uname,QNX 8.0.0 2026/10/30-09:10:05EDT x86pc
+ENV,clock_res_ns,1000000
+ENV,ncpu_online,1
+ENV,pid,1159194
+ENV,uid,0
+ENV,euid,0
+RESULT C4a INFO SchedGet(pid=1114137,tid=1) rc=2 errno=0 (No error) priority=10
+RESULT C4b INFO SchedSet(pid=1114137,tid=1,policy=2,prio=1) rc=0 errno=0 (No error)
+RESULT C4c INFO restore SchedSet rc=0 errno=0 (No error); verify SchedGet policy=2 priority=10 (want policy=2 priority=10)
+spike_c4 exit=0
+== case C4_nonroot_on_root_hog: hog pid=1171481 owner=root caller=user ==
+total 0
+----------  1 0 0 864256 2026-12-09 16:38 as
+ENV,spike,spike_c4
+ENV,uname,QNX 8.0.0 2026/10/30-09:10:05EDT x86pc
+ENV,clock_res_ns,1000000
+ENV,ncpu_online,1
+ENV,pid,1228825
+ENV,uid,1000
+ENV,euid,1000
+RESULT C4a INFO SchedGet(pid=1171481,tid=1) rc=-1 errno=3 (No such process) priority=-1
+spike_c4 exit=0
+== case C4_nonroot_on_same_uid_hog: hog pid=1257500 owner=user caller=user ==
+total 0
+----------  1 1000 1000 864256 2026-12-09 16:38 as
+ENV,spike,spike_c4
+ENV,uname,QNX 8.0.0 2026/10/30-09:10:05EDT x86pc
+ENV,clock_res_ns,1000000
+ENV,ncpu_online,1
+ENV,pid,1306654
+ENV,uid,1000
+ENV,euid,1000
+RESULT C4a INFO SchedGet(pid=1257500,tid=1) rc=-1 errno=3 (No such process) priority=-1
+spike_c4 exit=0
+== done ==

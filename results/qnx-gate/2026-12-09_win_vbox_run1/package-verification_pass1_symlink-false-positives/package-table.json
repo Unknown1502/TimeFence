@@ -1,0 +1,3329 @@
+{
+ "patchset": {
+  "id": "com.qnx.qnx800.patchset806",
+  "version": "8.0.6.00398T202611040724L",
+  "type": "patchset"
+ },
+ "rows": [
+  {
+   "package": "qnx_software_center",
+   "expected": "1.7",
+   "kind": "prerequisite",
+   "installed": "n/a (QSC itself)",
+   "catalogue": "",
+   "profile": "",
+   "files": "",
+   "verdict": "N/A",
+   "note": "prerequisite: QSC version, checked separately"
+  },
+  {
+   "package": "com.qnx.qnx800",
+   "expected": "8.0.0.00141T202311271501L",
+   "kind": "root-package",
+   "installed": "8.0.0.00141T202311271501L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "3/3",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.eula.qdl",
+   "expected": "0.4.0.00135T202311191043L",
+   "kind": "package",
+   "installed": "0.4.0.00135T202311191043L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "3/3",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.host.linux.x86_64",
+   "expected": "0.0.1.02005T202411230033L",
+   "kind": "package",
+   "installed": "n/a",
+   "catalogue": "",
+   "profile": "",
+   "files": "",
+   "verdict": "N/A",
+   "note": "filtered out on win32: (&(osgi.arch=x86_64)(osgi.os=linux)(osgi.ws=gtk))"
+  },
+  {
+   "package": "com.qnx.qnx800.host.linux.x86_64.binutils",
+   "expected": "2.43.0.00101T202411221147L",
+   "kind": "package",
+   "installed": "n/a",
+   "catalogue": "",
+   "profile": "",
+   "files": "",
+   "verdict": "N/A",
+   "note": "filtered out on win32: (&(osgi.arch=x86_64)(osgi.os=linux)(osgi.ws=gtk))"
+  },
+  {
+   "package": "com.qnx.qnx800.host.linux.x86_64.bison",
+   "expected": "0.0.1.00282T202404151301L",
+   "kind": "package",
+   "installed": "n/a",
+   "catalogue": "",
+   "profile": "",
+   "files": "",
+   "verdict": "N/A",
+   "note": "filtered out on win32: (&(osgi.arch=x86_64)(osgi.os=linux)(osgi.ws=gtk))"
+  },
+  {
+   "package": "com.qnx.qnx800.host.linux.x86_64.build.thirdparty",
+   "expected": "0.0.1.00282T202404151301L",
+   "kind": "package",
+   "installed": "n/a",
+   "catalogue": "",
+   "profile": "",
+   "files": "",
+   "verdict": "N/A",
+   "note": "filtered out on win32: (&(osgi.arch=x86_64)(osgi.os=linux)(osgi.ws=gtk))"
+  },
+  {
+   "package": "com.qnx.qnx800.host.linux.x86_64.cndfs",
+   "expected": "8.0.0.00135T202311191043L",
+   "kind": "package",
+   "installed": "n/a",
+   "catalogue": "",
+   "profile": "",
+   "files": "",
+   "verdict": "N/A",
+   "note": "filtered out on win32: (&(osgi.arch=x86_64)(osgi.os=linux)(osgi.ws=gtk))"
+  },
+  {
+   "package": "com.qnx.qnx800.host.linux.x86_64.dumpefs",
+   "expected": "0.0.1.00007T202411221949L",
+   "kind": "package",
+   "installed": "n/a",
+   "catalogue": "",
+   "profile": "",
+   "files": "",
+   "verdict": "N/A",
+   "note": "filtered out on win32: (&(osgi.arch=x86_64)(osgi.os=linux)(osgi.ws=gtk))"
+  },
+  {
+   "package": "com.qnx.qnx800.host.linux.x86_64.dumpifs",
+   "expected": "1.2.0.00014T202605190942L",
+   "kind": "package",
+   "installed": "n/a",
+   "catalogue": "",
+   "profile": "",
+   "files": "",
+   "verdict": "N/A",
+   "note": "filtered out on win32: (&(osgi.arch=x86_64)(osgi.os=linux)(osgi.ws=gtk))"
+  },
+  {
+   "package": "com.qnx.qnx800.host.linux.x86_64.elfnote",
+   "expected": "0.0.2.00009T202411221949L",
+   "kind": "package",
+   "installed": "n/a",
+   "catalogue": "",
+   "profile": "",
+   "files": "",
+   "verdict": "N/A",
+   "note": "filtered out on win32: (&(osgi.arch=x86_64)(osgi.os=linux)(osgi.ws=gtk))"
+  },
+  {
+   "package": "com.qnx.qnx800.host.linux.x86_64.fsutils",
+   "expected": "0.1.0.00132T202605281115L",
+   "kind": "package",
+   "installed": "n/a",
+   "catalogue": "",
+   "profile": "",
+   "files": "",
+   "verdict": "N/A",
+   "note": "filtered out on win32: (&(osgi.arch=x86_64)(osgi.os=linux)(osgi.ws=gtk))"
+  },
+  {
+   "package": "com.qnx.qnx800.host.linux.x86_64.gcc",
+   "expected": "12.2.0.01008T202610011452L",
+   "kind": "package",
+   "installed": "n/a",
+   "catalogue": "",
+   "profile": "",
+   "files": "",
+   "verdict": "N/A",
+   "note": "filtered out on win32: (&(osgi.arch=x86_64)(osgi.os=linux)(osgi.ws=gtk))"
+  },
+  {
+   "package": "com.qnx.qnx800.host.linux.x86_64.gdb",
+   "expected": "14.2.6.00337T202610012127L",
+   "kind": "package",
+   "installed": "n/a",
+   "catalogue": "",
+   "profile": "",
+   "files": "",
+   "verdict": "N/A",
+   "note": "filtered out on win32: (&(osgi.arch=x86_64)(osgi.os=linux)(osgi.ws=gtk))"
+  },
+  {
+   "package": "com.qnx.qnx800.host.linux.x86_64.heartbeat",
+   "expected": "8.0.0.00072T202411221948L",
+   "kind": "package",
+   "installed": "n/a",
+   "catalogue": "",
+   "profile": "",
+   "files": "",
+   "verdict": "N/A",
+   "note": "filtered out on win32: (&(osgi.arch=x86_64)(osgi.os=linux)(osgi.ws=gtk))"
+  },
+  {
+   "package": "com.qnx.qnx800.host.linux.x86_64.idehooks",
+   "expected": "0.0.1.00282T202404151301L",
+   "kind": "package",
+   "installed": "n/a",
+   "catalogue": "",
+   "profile": "",
+   "files": "",
+   "verdict": "N/A",
+   "note": "filtered out on win32: (&(osgi.arch=x86_64)(osgi.os=linux)(osgi.ws=gtk))"
+  },
+  {
+   "package": "com.qnx.qnx800.host.linux.x86_64.liblicense",
+   "expected": "0.0.1.00016T202507171532L",
+   "kind": "package",
+   "installed": "n/a",
+   "catalogue": "",
+   "profile": "",
+   "files": "",
+   "verdict": "N/A",
+   "note": "filtered out on win32: (&(osgi.arch=x86_64)(osgi.os=linux)(osgi.ws=gtk))"
+  },
+  {
+   "package": "com.qnx.qnx800.host.linux.x86_64.misc",
+   "expected": "0.1.0.00132T202605281115L",
+   "kind": "package",
+   "installed": "n/a",
+   "catalogue": "",
+   "profile": "",
+   "files": "",
+   "verdict": "N/A",
+   "note": "filtered out on win32: (&(osgi.arch=x86_64)(osgi.os=linux)(osgi.ws=gtk))"
+  },
+  {
+   "package": "com.qnx.qnx800.host.linux.x86_64.mkifs",
+   "expected": "1.3.0.00032T202610012114L",
+   "kind": "package",
+   "installed": "n/a",
+   "catalogue": "",
+   "profile": "",
+   "files": "",
+   "verdict": "N/A",
+   "note": "filtered out on win32: (&(osgi.arch=x86_64)(osgi.os=linux)(osgi.ws=gtk))"
+  },
+  {
+   "package": "com.qnx.qnx800.host.linux.x86_64.mkqfs",
+   "expected": "0.5.0.00132T202605281115L",
+   "kind": "package",
+   "installed": "n/a",
+   "catalogue": "",
+   "profile": "",
+   "files": "",
+   "verdict": "N/A",
+   "note": "filtered out on win32: (&(osgi.arch=x86_64)(osgi.os=linux)(osgi.ws=gtk))"
+  },
+  {
+   "package": "com.qnx.qnx800.host.linux.x86_64.mkshadow",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "n/a",
+   "catalogue": "",
+   "profile": "",
+   "files": "",
+   "verdict": "N/A",
+   "note": "filtered out on win32: (&(osgi.arch=x86_64)(osgi.os=linux)(osgi.ws=gtk))"
+  },
+  {
+   "package": "com.qnx.qnx800.host.linux.x86_64.mkxfs",
+   "expected": "1.3.0.00033T202610061226L",
+   "kind": "package",
+   "installed": "n/a",
+   "catalogue": "",
+   "profile": "",
+   "files": "",
+   "verdict": "N/A",
+   "note": "filtered out on win32: (&(osgi.arch=x86_64)(osgi.os=linux)(osgi.ws=gtk))"
+  },
+  {
+   "package": "com.qnx.qnx800.host.linux.x86_64.openssl",
+   "expected": "3.0.22.00012T202610012115L",
+   "kind": "package",
+   "installed": "n/a",
+   "catalogue": "",
+   "profile": "",
+   "files": "",
+   "verdict": "N/A",
+   "note": "filtered out on win32: (&(osgi.arch=x86_64)(osgi.os=linux)(osgi.ws=gtk))"
+  },
+  {
+   "package": "com.qnx.qnx800.host.linux.x86_64.python3",
+   "expected": "3.13.7.00013T202603200501L",
+   "kind": "package",
+   "installed": "n/a",
+   "catalogue": "",
+   "profile": "",
+   "files": "",
+   "verdict": "N/A",
+   "note": "filtered out on win32: (&(osgi.arch=x86_64)(osgi.os=linux)(osgi.ws=gtk))"
+  },
+  {
+   "package": "com.qnx.qnx800.host.linux.x86_64.qcc",
+   "expected": "8.0.0.00121T202510081309L",
+   "kind": "package",
+   "installed": "n/a",
+   "catalogue": "",
+   "profile": "",
+   "files": "",
+   "verdict": "N/A",
+   "note": "filtered out on win32: (&(osgi.arch=x86_64)(osgi.os=linux)(osgi.ws=gtk))"
+  },
+  {
+   "package": "com.qnx.qnx800.host.linux.x86_64.qchecksec",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "n/a",
+   "catalogue": "",
+   "profile": "",
+   "files": "",
+   "verdict": "N/A",
+   "note": "filtered out on win32: (&(osgi.arch=x86_64)(osgi.os=linux)(osgi.ws=gtk))"
+  },
+  {
+   "package": "com.qnx.qnx800.host.linux.x86_64.qlicense",
+   "expected": "8.0.0.00114T202411221950L",
+   "kind": "package",
+   "installed": "n/a",
+   "catalogue": "",
+   "profile": "",
+   "files": "",
+   "verdict": "N/A",
+   "note": "filtered out on win32: (&(osgi.arch=x86_64)(osgi.os=linux)(osgi.ws=gtk))"
+  },
+  {
+   "package": "com.qnx.qnx800.host.linux.x86_64.secpol",
+   "expected": "0.6.0.06031T202610011839L",
+   "kind": "package",
+   "installed": "n/a",
+   "catalogue": "",
+   "profile": "",
+   "files": "",
+   "verdict": "N/A",
+   "note": "filtered out on win32: (&(osgi.arch=x86_64)(osgi.os=linux)(osgi.ws=gtk))"
+  },
+  {
+   "package": "com.qnx.qnx800.host.linux.x86_64.usemsg",
+   "expected": "1.0.0.00003T202411221950L",
+   "kind": "package",
+   "installed": "n/a",
+   "catalogue": "",
+   "profile": "",
+   "files": "",
+   "verdict": "N/A",
+   "note": "filtered out on win32: (&(osgi.arch=x86_64)(osgi.os=linux)(osgi.ws=gtk))"
+  },
+  {
+   "package": "com.qnx.qnx800.host.linux.x86_64.utils.kdserver",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "n/a",
+   "catalogue": "",
+   "profile": "",
+   "files": "",
+   "verdict": "N/A",
+   "note": "filtered out on win32: (&(osgi.arch=x86_64)(osgi.os=linux)(osgi.ws=gtk))"
+  },
+  {
+   "package": "com.qnx.qnx800.host.mkqnximage",
+   "expected": "0.6.0.06031T202610011839L",
+   "kind": "package",
+   "installed": "0.6.0.06031T202610011839L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "163/163",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.host.qnxsdp_env",
+   "expected": "0.1.0.00132T202605281115L",
+   "kind": "package",
+   "installed": "0.1.0.00132T202605281115L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "7/7",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.host.win.x86_64",
+   "expected": "0.0.1.02005T202411230033L",
+   "kind": "package",
+   "installed": "0.0.1.02005T202411230033L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "3/3",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.host.win.x86_64.binutils",
+   "expected": "2.43.0.00101T202411221147L",
+   "kind": "package",
+   "installed": "2.43.0.00101T202411221147L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "131/131",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.host.win.x86_64.bison",
+   "expected": "0.0.1.00282T202404151301L",
+   "kind": "package",
+   "installed": "0.0.1.00282T202404151301L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "79/79",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.host.win.x86_64.build.thirdparty",
+   "expected": "0.0.1.00282T202404151301L",
+   "kind": "package",
+   "installed": "0.0.1.00282T202404151301L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "5/5",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.host.win.x86_64.cndfs",
+   "expected": "8.0.0.00135T202311191043L",
+   "kind": "package",
+   "installed": "8.0.0.00135T202311191043L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "6/6",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.host.win.x86_64.dumpefs",
+   "expected": "0.0.1.00007T202411221949L",
+   "kind": "package",
+   "installed": "0.0.1.00007T202411221949L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "4/4",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.host.win.x86_64.dumpifs",
+   "expected": "1.2.0.00014T202605190942L",
+   "kind": "package",
+   "installed": "1.2.0.00014T202605190942L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "5/5",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.host.win.x86_64.elfnote",
+   "expected": "0.0.2.00009T202411221949L",
+   "kind": "package",
+   "installed": "0.0.2.00009T202411221949L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "4/4",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.host.win.x86_64.extra",
+   "expected": "0.1.0.00132T202605281115L",
+   "kind": "package",
+   "installed": "0.1.0.00132T202605281115L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "2742/2743",
+   "problems": [
+    "sha512 mismatch: host/win64/x86_64/usr/bin/od.exe"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.host.win.x86_64.fsutils",
+   "expected": "0.1.0.00132T202605281115L",
+   "kind": "package",
+   "installed": "0.1.0.00132T202605281115L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "8/8",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.host.win.x86_64.gcc",
+   "expected": "12.2.0.01008T202610011452L",
+   "kind": "package",
+   "installed": "12.2.0.01008T202610011452L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "280/280",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.host.win.x86_64.gdb",
+   "expected": "14.2.6.00337T202610012127L",
+   "kind": "package",
+   "installed": "14.2.6.00337T202610012127L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "90/90",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.host.win.x86_64.heartbeat",
+   "expected": "8.0.0.00072T202411221948L",
+   "kind": "package",
+   "installed": "8.0.0.00072T202411221948L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "4/4",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.host.win.x86_64.idehooks",
+   "expected": "0.0.1.00282T202404151301L",
+   "kind": "package",
+   "installed": "0.0.1.00282T202404151301L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "5/5",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.host.win.x86_64.liblicense",
+   "expected": "0.0.1.00016T202507171532L",
+   "kind": "package",
+   "installed": "0.0.1.00016T202507171532L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "4/4",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.host.win.x86_64.misc",
+   "expected": "0.1.0.00132T202605281115L",
+   "kind": "package",
+   "installed": "0.1.0.00132T202605281115L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "15/15",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.host.win.x86_64.mkifs",
+   "expected": "1.3.0.00032T202610012114L",
+   "kind": "package",
+   "installed": "1.3.0.00032T202610012114L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "12/12",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.host.win.x86_64.mkqfs",
+   "expected": "0.5.0.00132T202605281115L",
+   "kind": "package",
+   "installed": "0.5.0.00132T202605281115L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "5/5",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.host.win.x86_64.mkshadow",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "0.0.1.00135T202311191043L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "4/4",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.host.win.x86_64.mkxfs",
+   "expected": "1.3.0.00033T202610061226L",
+   "kind": "package",
+   "installed": "1.3.0.00033T202610061226L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "10/10",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.host.win.x86_64.net.curl",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "0.0.1.00135T202311191043L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "5/5",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.host.win.x86_64.openssl",
+   "expected": "3.0.22.00012T202610012115L",
+   "kind": "package",
+   "installed": "3.0.22.00012T202610012115L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "5/5",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.host.win.x86_64.qcc",
+   "expected": "8.0.0.00120T202411231804L",
+   "kind": "package",
+   "installed": "8.0.0.00120T202411231804L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "18/19",
+   "problems": [
+    "sha512 mismatch: host/win64/x86_64/usr/bin/q++.exe"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.host.win.x86_64.qchecksec",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "0.0.1.00135T202311191043L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "5/5",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.host.win.x86_64.qlicense",
+   "expected": "8.0.0.00114T202411221950L",
+   "kind": "package",
+   "installed": "8.0.0.00114T202411221950L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "4/4",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.host.win.x86_64.qnxlm2",
+   "expected": "0.0.2.00056T202405150950L",
+   "kind": "package",
+   "installed": "0.0.2.00056T202405150950L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "4/4",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.host.win.x86_64.secpol",
+   "expected": "0.6.0.06031T202610011839L",
+   "kind": "package",
+   "installed": "0.6.0.06031T202610011839L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "5/5",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.host.win.x86_64.usemsg",
+   "expected": "1.0.0.00003T202411221950L",
+   "kind": "package",
+   "installed": "1.0.0.00003T202411221950L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "4/4",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.host.win.x86_64.utils.kdserver",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "0.0.1.00135T202311191043L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "4/4",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.osr.bsdtar",
+   "expected": "3.8.8.00091T202607141410L",
+   "kind": "package",
+   "installed": "3.8.8.00091T202607141410L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "8/10",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/bin/tar",
+    "size mismatch: target/qnx/aarch64le/bin/tar"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.osr.less",
+   "expected": "0.0.670.00040T202501111907L",
+   "kind": "package",
+   "installed": "0.0.670.00040T202501111907L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "19/19",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.osr.libffi",
+   "expected": "3.2.1.00021T202311191417L",
+   "kind": "package",
+   "installed": "3.2.1.00021T202311191417L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "7/9",
+   "problems": [
+    "size mismatch: target/qnx/aarch64le/usr/lib/libffi.so",
+    "size mismatch: target/qnx/x86_64/usr/lib/libffi.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.osr.sqlite3",
+   "expected": "0.0.1.03082T202512161159L",
+   "kind": "package",
+   "installed": "0.0.1.03082T202512161159L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "23/27",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/usr/lib/libsqlite3.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libsqlite3.so",
+    "size mismatch: target/qnx/x86_64/usr/lib/libsqlite3-noicu.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libsqlite3-noicu.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.osr.toybox",
+   "expected": "0.8.11.00051T202603161435L",
+   "kind": "package",
+   "installed": "0.8.11.00051T202603161435L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "8/8",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target",
+   "expected": "0.1.1.00132T202605281115L",
+   "kind": "package",
+   "installed": "0.1.1.00132T202605281115L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "4/4",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.base",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "0.0.1.00135T202311191043L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "33/42",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/usr/lib/libedit.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libedit.so",
+    "size mismatch: target/qnx/x86_64/usr/lib/libreadline.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libreadline.so",
+    "size mismatch: target/qnx/x86_64/usr/lib/libreadline.a"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.base.bootfiles",
+   "expected": "0.1.0.00021T202411230047L",
+   "kind": "package",
+   "installed": "0.1.0.00021T202411230047L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "19/19",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.base.compression",
+   "expected": "0.5.0.00132T202605281115L",
+   "kind": "package",
+   "installed": "0.5.0.00132T202605281115L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "4/4",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.base.compression.bz2",
+   "expected": "0.4.0.00132T202605281115L",
+   "kind": "package",
+   "installed": "0.4.0.00132T202605281115L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "29/31",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/usr/lib/libbz2.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libbz2.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.base.compression.libz",
+   "expected": "0.4.0.00132T202605281115L",
+   "kind": "package",
+   "installed": "0.4.0.00132T202605281115L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "12/14",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/usr/lib/libz.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libz.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.base.compression.lz4",
+   "expected": "0.5.0.00132T202605281115L",
+   "kind": "package",
+   "installed": "0.5.0.00132T202605281115L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "13/15",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/usr/lib/liblz4.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/liblz4.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.base.compression.lzma",
+   "expected": "0.4.0.00132T202605281115L",
+   "kind": "package",
+   "installed": "0.4.0.00132T202605281115L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "39/51",
+   "problems": [
+    "sha512 mismatch: target/qnx/x86_64/usr/lib/liblzma.so",
+    "sha512 mismatch: target/qnx/aarch64le/usr/lib/liblzma.so",
+    "sha512 mismatch: target/qnx/x86_64/usr/bin/lzcat",
+    "sha512 mismatch: target/qnx/aarch64le/usr/bin/lzcat",
+    "sha512 mismatch: target/qnx/x86_64/usr/bin/lzma"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.base.compression.lzo2",
+   "expected": "0.4.0.00132T202605281115L",
+   "kind": "package",
+   "installed": "0.4.0.00132T202605281115L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "22/22",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.base.compression.zstd",
+   "expected": "0.5.0.00132T202605281115L",
+   "kind": "package",
+   "installed": "0.5.0.00132T202605281115L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "15/17",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/usr/lib/libzstd.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libzstd.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.base.cpp",
+   "expected": "18.0.0.01506T202610011617L",
+   "kind": "package",
+   "installed": "18.0.0.01506T202610011617L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "1034/1038",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/usr/lib/libc++.so",
+    "size mismatch: target/qnx/x86_64/usr/lib/libc++.so.2",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libc++.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libc++.so.2"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.base.elf",
+   "expected": "0.0.2.00009T202411221949L",
+   "kind": "package",
+   "installed": "0.0.2.00009T202411221949L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "7/7",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.base.ipl",
+   "expected": "0.1.0.00006T202411230051L",
+   "kind": "package",
+   "installed": "0.1.0.00006T202411230051L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "8/8",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.base.ipl.utils",
+   "expected": "0.1.0.00006T202411230051L",
+   "kind": "package",
+   "installed": "0.1.0.00006T202411230051L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "7/7",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.base.libcache",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "0.0.1.00135T202311191043L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "11/11",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.base.libcatalog",
+   "expected": "1.1.0.00132T202605281115L",
+   "kind": "package",
+   "installed": "1.1.0.00132T202605281115L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "13/15",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/libcatalog.so",
+    "size mismatch: target/qnx/aarch64le/lib/libcatalog.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.base.libdrvr",
+   "expected": "0.0.1.00443T202311201012L",
+   "kind": "package",
+   "installed": "0.0.1.00443T202311201012L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "11/11",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.base.libelf",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "0.0.1.00135T202311191043L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "16/16",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.base.libexpat",
+   "expected": "2.8.0.00382T202605041557L",
+   "kind": "package",
+   "installed": "2.8.0.00382T202605041557L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "13/15",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/usr/lib/libexpat.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libexpat.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.base.libforksafe_mutex",
+   "expected": "2.7.0.06031T202610011839L",
+   "kind": "package",
+   "installed": "2.7.0.06031T202610011839L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "10/12",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/usr/lib/libforksafe_mutex.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libforksafe_mutex.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.base.libm",
+   "expected": "0.0.2.02005T202411230033L",
+   "kind": "package",
+   "installed": "0.0.2.02005T202411230033L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "22/25",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/libm.so",
+    "size mismatch: target/qnx/aarch64le/lib/libm.so",
+    "size mismatch: target/qnx/aarch64le/lib/libm-sve.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.base.libregex",
+   "expected": "1.0.0.00600T202507302003L",
+   "kind": "package",
+   "installed": "1.0.0.00600T202507302003L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "12/14",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/libregex.so",
+    "size mismatch: target/qnx/aarch64le/lib/libregex.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.base.libstartup",
+   "expected": "1.3.0.00024T202610012310L",
+   "kind": "package",
+   "installed": "1.3.0.00024T202610012310L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "22/22",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.base.libstringsa64",
+   "expected": "1.0.0.00600T202507302003L",
+   "kind": "package",
+   "installed": "1.0.0.00600T202507302003L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "7/8",
+   "problems": [
+    "size mismatch: target/qnx/aarch64le/usr/lib/libstringsa64.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.base.libxml2",
+   "expected": "2.15.2.00014T202604201444L",
+   "kind": "package",
+   "installed": "2.15.2.00014T202604201444L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "58/62",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/usr/lib/libxml2.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libxml2.so",
+    "size mismatch: target/qnx/x86_64/usr/lib/libxml2.so.16",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libxml2.so.16"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.base.mkfiles",
+   "expected": "0.2.0.06031T202610011839L",
+   "kind": "package",
+   "installed": "0.2.0.06031T202610011839L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "34/36",
+   "problems": [
+    "sha512 mismatch: target/qnx/usr/include/buildlist.mk",
+    "sha512 mismatch: target/qnx/usr/include/recurse.mk"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.base.shutdown",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "0.0.1.00135T202311191043L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "10/10",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.base.slm",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "0.0.1.00135T202311191043L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "11/11",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.base.startup",
+   "expected": "0.2.0.00206T202610012317L",
+   "kind": "package",
+   "installed": "0.2.0.00206T202610012317L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "6/6",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.base.text.icu",
+   "expected": "0.0.1.03082T202512161159L",
+   "kind": "package",
+   "installed": "0.0.1.03082T202512161159L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "203/215",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/usr/lib/libicudata.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libicudata.so",
+    "size mismatch: target/qnx/x86_64/usr/lib/libicudata.so.67",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libicudata.so.67",
+    "size mismatch: target/qnx/x86_64/usr/lib/libicui18n.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.base.text.ncurses",
+   "expected": "0.0.2.00012T202411230232L",
+   "kind": "package",
+   "installed": "0.0.2.00012T202411230232L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "2934/3051",
+   "problems": [
+    "size mismatch: target/qnx/aarch64le/usr/lib/libtermcap.so",
+    "sha512 mismatch: target/qnx/aarch64le/usr/lib/libmenu_g.a",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libpanelw.so.1",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libncurses.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libpanelw.so.6"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.binutils",
+   "expected": "2.43.0.00101T202411221147L",
+   "kind": "package",
+   "installed": "2.43.0.00101T202411221147L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "5/13",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/usr/bin/ntox86_64-addr2line",
+    "size mismatch: target/qnx/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-addr2line",
+    "size mismatch: target/qnx/x86_64/usr/bin/addr2line",
+    "size mismatch: target/qnx/x86_64/usr/bin/ntox86_64-addr2line-2.43.0",
+    "size mismatch: target/qnx/aarch64le/usr/bin/ntoaarch64-addr2line"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.bsp.i2c",
+   "expected": "1.0.0.00043T202605220102L",
+   "kind": "package",
+   "installed": "1.0.0.00043T202605220102L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "7/7",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.bsp.i2c.utils",
+   "expected": "0.1.0.00006T202411230100L",
+   "kind": "package",
+   "installed": "0.1.0.00006T202411230100L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "11/11",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.bsp.spi",
+   "expected": "0.1.2.00015T202501271455L",
+   "kind": "package",
+   "installed": "0.1.2.00015T202501271455L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "6/6",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.connectivity.can",
+   "expected": "0.0.1.00443T202311201012L",
+   "kind": "package",
+   "installed": "0.0.1.00443T202311201012L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "7/7",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.connectivity.can.utils",
+   "expected": "0.1.0.00009T202411230055L",
+   "kind": "package",
+   "installed": "0.1.0.00009T202411230055L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "7/7",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.connectivity.char",
+   "expected": "0.2.1.00061T202608121656L",
+   "kind": "package",
+   "installed": "0.2.1.00061T202608121656L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "4/4",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.connectivity.devc",
+   "expected": "0.2.1.00052T202606191407L",
+   "kind": "package",
+   "installed": "0.2.1.00052T202606191407L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "36/36",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.connectivity.io_char",
+   "expected": "0.3.0.00052T202606191407L",
+   "kind": "package",
+   "installed": "0.3.0.00052T202606191407L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "10/10",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.docs.plugins",
+   "expected": "0.0.1.00599T202412040959L",
+   "kind": "package",
+   "installed": "0.0.1.00599T202412040959L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "5416/5416",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.drivers.dma",
+   "expected": "0.0.1.00443T202311201012L",
+   "kind": "package",
+   "installed": "0.0.1.00443T202311201012L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "4/4",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.drivers.dvfs",
+   "expected": "0.0.1.00443T202311201012L",
+   "kind": "package",
+   "installed": "0.0.1.00443T202311201012L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "4/4",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.drivers.flash",
+   "expected": "0.1.1.00023T202507101612L",
+   "kind": "package",
+   "installed": "0.1.1.00023T202507101612L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "7/7",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.drivers.libfdt",
+   "expected": "0.1.0.00392T202406181101L",
+   "kind": "package",
+   "installed": "0.1.0.00392T202406181101L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "14/16",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/usr/lib/libfdt.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libfdt.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.fs.base",
+   "expected": "0.3.6.00021T202610201726L",
+   "kind": "package",
+   "installed": "0.3.6.00021T202610201726L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "30/34",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/libfsshared.so",
+    "size mismatch: target/qnx/aarch64le/lib/libfsshared.so",
+    "size mismatch: target/qnx/x86_64/lib/libwipe.so",
+    "size mismatch: target/qnx/aarch64le/lib/libwipe.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.fs.blkutils",
+   "expected": "0.3.2.00020T202610012324L",
+   "kind": "package",
+   "installed": "0.3.2.00020T202610012324L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "24/24",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.fs.cam",
+   "expected": "0.0.1.00443T202311201012L",
+   "kind": "package",
+   "installed": "0.0.1.00443T202311201012L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "59/61",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/libcam.so",
+    "size mismatch: target/qnx/aarch64le/lib/libcam.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.fs.cndfs",
+   "expected": "0.1.1.00132T202605281115L",
+   "kind": "package",
+   "installed": "0.1.1.00132T202605281115L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "15/15",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.fs.dosfs",
+   "expected": "0.3.0.00020T202610012324L",
+   "kind": "package",
+   "installed": "0.3.0.00020T202610012324L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "17/17",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.fs.extfs",
+   "expected": "0.3.1.00020T202610012324L",
+   "kind": "package",
+   "installed": "0.3.1.00020T202610012324L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "9/9",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.fs.flash3",
+   "expected": "0.0.6.00600T202507302003L",
+   "kind": "package",
+   "installed": "0.0.6.00600T202507302003L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "15/15",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.fs.gpt",
+   "expected": "0.1.0.00132T202605281115L",
+   "kind": "package",
+   "installed": "0.1.0.00132T202605281115L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "14/16",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/usr/lib/libgpt.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libgpt.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.fs.notify",
+   "expected": "0.3.2.00013T202610012323L",
+   "kind": "package",
+   "installed": "0.3.2.00013T202610012323L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "15/17",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/libfsnotify.so",
+    "size mismatch: target/qnx/aarch64le/lib/libfsnotify.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.fsp.common",
+   "expected": "1.0.0.00016T202609251152L",
+   "kind": "package",
+   "installed": "1.0.0.00016T202609251152L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "7/7",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.fs.qcfs",
+   "expected": "0.6.0.06031T202610011839L",
+   "kind": "package",
+   "installed": "0.6.0.06031T202610011839L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "9/9",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.fs.qnx6fs",
+   "expected": "0.3.2.00020T202610012324L",
+   "kind": "package",
+   "installed": "0.3.2.00020T202610012324L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "29/31",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/usr/lib/libfscrypto.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libfscrypto.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.fs.qtdfs",
+   "expected": "0.6.0.06031T202610011839L",
+   "kind": "package",
+   "installed": "0.6.0.06031T202610011839L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "13/13",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.fs.squashfs",
+   "expected": "0.3.0.00020T202610012324L",
+   "kind": "package",
+   "installed": "0.3.0.00020T202610012324L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "8/8",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.fs.udffs",
+   "expected": "0.3.0.00020T202610012324L",
+   "kind": "package",
+   "installed": "0.3.0.00020T202610012324L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "8/8",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.fs.utils",
+   "expected": "0.2.0.06031T202610011839L",
+   "kind": "package",
+   "installed": "0.2.0.06031T202610011839L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "16/16",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.graphics.group",
+   "expected": "4.3.0.00572T202605261514L",
+   "kind": "package",
+   "installed": "4.3.0.00572T202605261514L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "4/4",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.hw",
+   "expected": "0.0.1.00443T202311201012L",
+   "kind": "package",
+   "installed": "0.0.1.00443T202311201012L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "3/3",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.input.devh",
+   "expected": "0.1.0.00018T202604301101L",
+   "kind": "package",
+   "installed": "0.1.0.00018T202604301101L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "18/19",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/libvmmouse.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.input.keyboard",
+   "expected": "0.1.0.00007T202411230047L",
+   "kind": "package",
+   "installed": "0.1.0.00007T202411230047L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "70/70",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.libbacktrace",
+   "expected": "0.0.2.00103T202610012113L",
+   "kind": "package",
+   "installed": "0.0.2.00103T202610012113L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "8/10",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/libbacktrace.so",
+    "size mismatch: target/qnx/aarch64le/lib/libbacktrace.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.microkernel.core",
+   "expected": "2.8.0.00047T202610300907L",
+   "kind": "package",
+   "installed": "2.8.0.00047T202610300907L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "253/256",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/libc.so",
+    "size mismatch: target/qnx/aarch64le/lib/libc.so",
+    "sha512 mismatch: target/qnx/usr/include/poll.h"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.microkernel.kdumper",
+   "expected": "0.0.2.02005T202411230033L",
+   "kind": "package",
+   "installed": "0.0.2.02005T202411230033L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "6/6",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.microkernel.libcontainer",
+   "expected": "1.0.0.00132T202605281115L",
+   "kind": "package",
+   "installed": "1.0.0.00132T202605281115L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "13/15",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/libcontainer.so",
+    "size mismatch: target/qnx/aarch64le/lib/libcontainer.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.microkernel.libslog2",
+   "expected": "0.2.2.00600T202507302003L",
+   "kind": "package",
+   "installed": "0.2.2.00600T202507302003L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "8/10",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/libslog2.so",
+    "size mismatch: target/qnx/aarch64le/lib/libslog2.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.microkernel.libslog2.extra",
+   "expected": "0.2.2.00600T202507302003L",
+   "kind": "package",
+   "installed": "0.2.2.00600T202507302003L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "7/9",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/libslog2-extra.so",
+    "size mismatch: target/qnx/aarch64le/lib/libslog2-extra.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.microkernel.slogger2",
+   "expected": "0.6.0.06031T202610011839L",
+   "kind": "package",
+   "installed": "0.6.0.06031T202610011839L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "22/26",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/libslog2parse.so",
+    "size mismatch: target/qnx/aarch64le/lib/libslog2parse.so",
+    "size mismatch: target/qnx/x86_64/lib/libslog2shim.so",
+    "size mismatch: target/qnx/aarch64le/lib/libslog2shim.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.microkernel.support",
+   "expected": "2.8.0.00047T202610300907L",
+   "kind": "package",
+   "installed": "2.8.0.00047T202610300907L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "7/7",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.microkernel.tools",
+   "expected": "0.2.0.06031T202610011839L",
+   "kind": "package",
+   "installed": "0.2.0.06031T202610011839L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "41/47",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/libelfcore.so",
+    "size mismatch: target/qnx/aarch64le/lib/libelfcore.so",
+    "size mismatch: target/qnx/x86_64/lib/libtracelog.so",
+    "size mismatch: target/qnx/aarch64le/lib/libtracelog.so",
+    "size mismatch: target/qnx/x86_64/usr/lib/libtraceparser.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.net.curl",
+   "expected": "0.0.2.00446T202407261305L",
+   "kind": "package",
+   "installed": "0.0.2.00446T202407261305L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "37/41",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/usr/lib/libcurl.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libcurl.so",
+    "size mismatch: target/qnx/x86_64/usr/lib/libcares.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libcares.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.net.devs.cgem",
+   "expected": "0.6.0.00011T202610012146L",
+   "kind": "package",
+   "installed": "0.6.0.00011T202610012146L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "8/8",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.net.devs.clk.xilinx",
+   "expected": "0.5.0.00015T202605220948L",
+   "kind": "package",
+   "installed": "0.5.0.00015T202605220948L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "8/8",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.net.devsddk",
+   "expected": "0.6.0.00011T202610012146L",
+   "kind": "package",
+   "installed": "0.6.0.00011T202610012146L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "284/284",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.net.devs.dwceqos",
+   "expected": "0.6.0.00015T202610012116L",
+   "kind": "package",
+   "installed": "0.6.0.00015T202610012116L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "8/8",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.net.devsfdt",
+   "expected": "0.6.0.00011T202610012146L",
+   "kind": "package",
+   "installed": "0.6.0.00011T202610012146L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "8/8",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.net.devs.ffec",
+   "expected": "0.6.0.00011T202610012146L",
+   "kind": "package",
+   "installed": "0.6.0.00011T202610012146L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "8/8",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.net.devs.genet",
+   "expected": "0.6.0.00011T202610012146L",
+   "kind": "package",
+   "installed": "0.6.0.00011T202610012146L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "8/8",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.net.devspci",
+   "expected": "0.6.0.00011T202610012146L",
+   "kind": "package",
+   "installed": "0.6.0.00011T202610012146L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "56/56",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.net.devs.rt",
+   "expected": "0.5.0.00006T202605051035L",
+   "kind": "package",
+   "installed": "0.5.0.00006T202605051035L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "12/12",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.net.devsusb",
+   "expected": "0.6.0.00011T202610012146L",
+   "kind": "package",
+   "installed": "0.6.0.00011T202610012146L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "60/60",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.net.devsvirtio",
+   "expected": "0.6.0.00014T202610210541L",
+   "kind": "package",
+   "installed": "0.6.0.00014T202610210541L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "16/16",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.net.devutils",
+   "expected": "0.6.0.00011T202610012146L",
+   "kind": "package",
+   "installed": "0.6.0.00011T202610012146L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "52/52",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.net.dhcp",
+   "expected": "0.3.0.00017T202507311313L",
+   "kind": "package",
+   "installed": "0.3.0.00017T202507311313L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "10/10",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.net.iosock",
+   "expected": "0.6.0.00011T202610012146L",
+   "kind": "package",
+   "installed": "0.6.0.00011T202610012146L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "159/161",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/libsocket.so",
+    "size mismatch: target/qnx/aarch64le/lib/libsocket.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.net.iperf2",
+   "expected": "0.0.2.00417T202407041502L",
+   "kind": "package",
+   "installed": "0.0.2.00417T202407041502L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "7/7",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.net.iperf3",
+   "expected": "0.5.0.00005T202601190904L",
+   "kind": "package",
+   "installed": "0.5.0.00005T202601190904L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "13/15",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/usr/lib/libiperf.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libiperf.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.net.mdnsresponder",
+   "expected": "0.3.0.00600T202507302003L",
+   "kind": "package",
+   "installed": "0.3.0.00600T202507302003L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "21/25",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/dll/nss_mdnsd.so",
+    "size mismatch: target/qnx/aarch64le/lib/dll/nss_mdnsd.so",
+    "size mismatch: target/qnx/x86_64/usr/lib/libdns_sd.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libdns_sd.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.net.modsphy",
+   "expected": "0.6.0.00011T202610012146L",
+   "kind": "package",
+   "installed": "0.6.0.00011T202610012146L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "16/16",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.net.netmap",
+   "expected": "0.6.0.00011T202610012146L",
+   "kind": "package",
+   "installed": "0.6.0.00011T202610012146L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "16/18",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/libnetmap.so",
+    "size mismatch: target/qnx/aarch64le/lib/libnetmap.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.net.nfs",
+   "expected": "0.6.0.00012T202610210714L",
+   "kind": "package",
+   "installed": "0.6.0.00012T202610210714L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "30/32",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/usr/bin/portmap",
+    "size mismatch: target/qnx/aarch64le/usr/bin/portmap"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.net.ntp",
+   "expected": "0.0.2.00417T202407041502L",
+   "kind": "package",
+   "installed": "0.0.2.00417T202407041502L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "24/24",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.net.openSSH",
+   "expected": "0.5.1.00009T202608101640L",
+   "kind": "package",
+   "installed": "0.5.1.00009T202608101640L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "64/64",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.net.pcap",
+   "expected": "0.0.2.00417T202407041502L",
+   "kind": "package",
+   "installed": "0.0.2.00417T202407041502L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "23/23",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.net.ptpd2",
+   "expected": "0.6.0.00026T202610012114L",
+   "kind": "package",
+   "installed": "0.6.0.00026T202610012114L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "9/9",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.net.tcpdump",
+   "expected": "0.2.0.02504T202504081900L",
+   "kind": "package",
+   "installed": "0.2.0.02504T202504081900L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "7/7",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.net.unbound",
+   "expected": "0.6.0.00012T202610012144L",
+   "kind": "package",
+   "installed": "0.6.0.00012T202610012144L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "30/30",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.net.utils",
+   "expected": "0.6.0.00011T202610012146L",
+   "kind": "package",
+   "installed": "0.6.0.00011T202610012146L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "69/71",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/libjail.so",
+    "size mismatch: target/qnx/aarch64le/lib/libjail.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.net.utils.if_up",
+   "expected": "0.3.0.00103T202507311314L",
+   "kind": "package",
+   "installed": "0.3.0.00103T202507311314L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "7/7",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.net.utils.ifwatchd",
+   "expected": "0.3.0.00103T202507311314L",
+   "kind": "package",
+   "installed": "0.3.0.00103T202507311314L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "7/7",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.os_services.base",
+   "expected": "1.0.0.03063T202511271306L",
+   "kind": "package",
+   "installed": "1.0.0.03063T202511271306L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "17/17",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.os_services.hid",
+   "expected": "0.1.0.00019T202608101142L",
+   "kind": "package",
+   "installed": "0.1.0.00019T202608101142L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "21/23",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/libhiddi.so",
+    "size mismatch: target/qnx/aarch64le/lib/libhiddi.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.os_services.kpipe",
+   "expected": "1.1.0.06031T202610011839L",
+   "kind": "package",
+   "installed": "1.1.0.06031T202610011839L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "8/8",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.os_services.libdevice_publisher",
+   "expected": "0.0.1.00443T202311201012L",
+   "kind": "package",
+   "installed": "0.0.1.00443T202311201012L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "7/9",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/libdevice-publisher.so",
+    "size mismatch: target/qnx/aarch64le/lib/libdevice-publisher.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.os_services.libjson",
+   "expected": "0.6.0.06031T202610011839L",
+   "kind": "package",
+   "installed": "0.6.0.06031T202610011839L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "9/11",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/libjson.so",
+    "size mismatch: target/qnx/aarch64le/lib/libjson.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.os_services.libqh",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "0.0.1.00135T202311191043L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "17/19",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/libqh.so",
+    "size mismatch: target/qnx/aarch64le/lib/libqh.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.os_services.mqueue",
+   "expected": "1.2.0.00132T202605281115L",
+   "kind": "package",
+   "installed": "1.2.0.00132T202605281115L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "8/8",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.os_services.server_monitor",
+   "expected": "1.3.0.06031T202610011839L",
+   "kind": "package",
+   "installed": "1.3.0.06031T202610011839L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "8/8",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.os_services.smmu.api",
+   "expected": "0.0.2.02005T202411230033L",
+   "kind": "package",
+   "installed": "0.0.2.02005T202411230033L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "9/9",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.os_services.smmu.core",
+   "expected": "0.1.0.06031T202610011839L",
+   "kind": "package",
+   "installed": "0.1.0.06031T202610011839L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "14/14",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.pci.capabilities",
+   "expected": "3.0.1.03075T202605211339L",
+   "kind": "package",
+   "installed": "3.0.1.03075T202605211339L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "86/120",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/dll/pci/pci_cap-0x01.so",
+    "size mismatch: target/qnx/aarch64le/lib/dll/pci/pci_cap-0x01.so",
+    "size mismatch: target/qnx/x86_64/lib/dll/pci/pci_cap-0x04.so",
+    "size mismatch: target/qnx/aarch64le/lib/dll/pci/pci_cap-0x04.so",
+    "size mismatch: target/qnx/x86_64/lib/dll/pci/pci_cap-0x05.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.pci.compat",
+   "expected": "3.0.0.02005T202411230033L",
+   "kind": "package",
+   "installed": "3.0.0.02005T202411230033L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "7/9",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/dll/pci/pci_bkwd_compat.so",
+    "size mismatch: target/qnx/aarch64le/lib/dll/pci/pci_bkwd_compat.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.pci.core.group",
+   "expected": "3.1.0.03075T202605211339L",
+   "kind": "package",
+   "installed": "3.1.0.03075T202605211339L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "4/4",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.pci.debug",
+   "expected": "3.0.0.02005T202411230033L",
+   "kind": "package",
+   "installed": "3.0.0.02005T202411230033L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "19/27",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/dll/pci/pci_slog.so",
+    "size mismatch: target/qnx/aarch64le/lib/dll/pci/pci_slog.so",
+    "size mismatch: target/qnx/x86_64/lib/dll/pci/pci_slog2.so",
+    "size mismatch: target/qnx/aarch64le/lib/dll/pci/pci_slog2.so",
+    "size mismatch: target/qnx/x86_64/lib/dll/pci/pci_debug.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.pci.hw.x86",
+   "expected": "3.1.0.02005T202411230033L",
+   "kind": "package",
+   "installed": "3.1.0.02005T202411230033L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "10/13",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/dll/pci/pci_hw-AMD_x86.so",
+    "size mismatch: target/qnx/x86_64/lib/dll/pci/pci_hw-Intel_x86.so",
+    "size mismatch: target/qnx/x86_64/lib/dll/pci/pci_hw-Intel_x86-hdc.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.pci.lib",
+   "expected": "3.0.4.03075T202605211339L",
+   "kind": "package",
+   "installed": "3.0.4.03075T202605211339L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "13/15",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/libpci.so",
+    "size mismatch: target/qnx/aarch64le/lib/libpci.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.pci.lib_hw_common",
+   "expected": "3.0.0.03075T202605211339L",
+   "kind": "package",
+   "installed": "3.0.0.03075T202605211339L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "21/23",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/libpci_hw_common.so",
+    "size mismatch: target/qnx/aarch64le/lib/libpci_hw_common.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.pci.server",
+   "expected": "3.2.1.03075T202605211339L",
+   "kind": "package",
+   "installed": "3.2.1.03075T202605211339L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "27/35",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/dll/pci/pci_server-buscfg-generic.so",
+    "size mismatch: target/qnx/aarch64le/lib/dll/pci/pci_server-buscfg-generic.so",
+    "size mismatch: target/qnx/x86_64/lib/dll/pci/pci_server-buscfg-hotplug.so",
+    "size mismatch: target/qnx/aarch64le/lib/dll/pci/pci_server-buscfg-hotplug.so",
+    "size mismatch: target/qnx/x86_64/lib/dll/pci/pci_server-buscfg2-generic.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.pci.srvrmod_error_handling",
+   "expected": "3.0.0.02005T202411230033L",
+   "kind": "package",
+   "installed": "3.0.0.02005T202411230033L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "8/10",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/dll/pci/pci_server-error_event_handler.so",
+    "size mismatch: target/qnx/aarch64le/lib/dll/pci/pci_server-error_event_handler.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.pci.srvrmod_event",
+   "expected": "3.0.0.02005T202411230033L",
+   "kind": "package",
+   "installed": "3.0.0.02005T202411230033L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "8/10",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/dll/pci/pci_server-event_handler.so",
+    "size mismatch: target/qnx/aarch64le/lib/dll/pci/pci_server-event_handler.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.pci.srvrmod_misc",
+   "expected": "3.0.0.02005T202411230033L",
+   "kind": "package",
+   "installed": "3.0.0.02005T202411230033L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "11/15",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/dll/pci/pci_server-namespace.so",
+    "size mismatch: target/qnx/aarch64le/lib/dll/pci/pci_server-namespace.so",
+    "size mismatch: target/qnx/x86_64/lib/dll/pci/pci_server-enable_features.so",
+    "size mismatch: target/qnx/aarch64le/lib/dll/pci/pci_server-enable_features.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.pci.uisupport",
+   "expected": "3.0.1.03075T202605211339L",
+   "kind": "package",
+   "installed": "3.0.1.03075T202605211339L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "10/12",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/dll/pci/pci_strings.so",
+    "size mismatch: target/qnx/aarch64le/lib/dll/pci/pci_strings.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.pci.utils",
+   "expected": "3.0.0.02005T202411230033L",
+   "kind": "package",
+   "installed": "3.0.0.02005T202411230033L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "11/11",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.qplms",
+   "expected": "2.0.1.00009T202602121736L",
+   "kind": "package",
+   "installed": "2.0.1.00009T202602121736L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "15/17",
+   "problems": [
+    "size mismatch: target/qnx/aarch64le/usr/lib/libplms.so",
+    "size mismatch: target/qnx/x86_64/usr/lib/libplms.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.qplms.utils",
+   "expected": "2.0.1.00009T202602121736L",
+   "kind": "package",
+   "installed": "2.0.1.00009T202602121736L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "8/8",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.qscan",
+   "expected": "0.0.2.02005T202411230033L",
+   "kind": "package",
+   "installed": "0.0.2.02005T202411230033L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "5/5",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.screen.base",
+   "expected": "4.3.1.00008T202610020004L",
+   "kind": "package",
+   "installed": "4.3.1.00008T202610020004L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "189/211",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/libmemobj.so",
+    "size mismatch: target/qnx/aarch64le/lib/libmemobj.so",
+    "size mismatch: target/qnx/x86_64/lib/libscrmem.so",
+    "size mismatch: target/qnx/aarch64le/lib/libscrmem.so",
+    "size mismatch: target/qnx/x86_64/usr/lib/libEGL.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.screen.device_input",
+   "expected": "0.1.0.00007T202411230047L",
+   "kind": "package",
+   "installed": "0.1.0.00007T202411230047L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "63/79",
+   "problems": [
+    "size mismatch: target/qnx/aarch64le/lib/libgestures.so",
+    "size mismatch: target/qnx/aarch64le/lib/libinputevents.so",
+    "size mismatch: target/qnx/aarch64le/lib/libmtouch-calib.so",
+    "size mismatch: target/qnx/aarch64le/lib/libmtouch-devi.so",
+    "size mismatch: target/qnx/aarch64le/lib/libmtouch-fake.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.screen.docs.plugins",
+   "expected": "4.0.1.00117T202501221715L",
+   "kind": "package",
+   "installed": "4.0.1.00117T202501221715L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "644/644",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.screen.img_codecs",
+   "expected": "10.0.1.00014T202610012359L",
+   "kind": "package",
+   "installed": "10.0.1.00014T202610012359L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "50/52",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/libimg.so",
+    "size mismatch: target/qnx/aarch64le/lib/libimg.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.screen.img_codecs.libgif",
+   "expected": "2.0.1.00024T202610012335L",
+   "kind": "package",
+   "installed": "2.0.1.00024T202610012335L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "9/9",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.screen.img_codecs.libgif.7",
+   "expected": "2.0.1.00024T202610012335L",
+   "kind": "package",
+   "installed": "2.0.1.00024T202610012335L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "8/8",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.screen.img_codecs.libjpeg.10",
+   "expected": "2.0.0.00014T202604151511L",
+   "kind": "package",
+   "installed": "2.0.0.00014T202604151511L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "8/8",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.screen.img_codecs.libjpeg",
+   "expected": "2.0.0.00014T202604151511L",
+   "kind": "package",
+   "installed": "2.0.0.00014T202604151511L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "13/13",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.screen.img_codecs.libpng.16",
+   "expected": "2.0.0.00014T202605061416L",
+   "kind": "package",
+   "installed": "2.0.0.00014T202605061416L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "8/12",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/usr/lib/libpng16.so.16",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libpng16.so.16",
+    "size mismatch: target/qnx/x86_64/usr/lib/libpng16.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libpng16.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.screen.img_codecs.libpng",
+   "expected": "2.0.0.00014T202605061416L",
+   "kind": "package",
+   "installed": "2.0.0.00014T202605061416L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "11/14",
+   "problems": [
+    "sha512 mismatch: target/qnx/usr/include/png.h",
+    "sha512 mismatch: target/qnx/usr/include/pngconf.h",
+    "sha512 mismatch: target/qnx/usr/include/pnglibconf.h"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.screen.img_codecs.libtiff",
+   "expected": "3.0.0.00014T202610012353L",
+   "kind": "package",
+   "installed": "3.0.0.00014T202610012353L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "12/12",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.screen.img_codecs.libtiff.9",
+   "expected": "3.0.0.00014T202610012353L",
+   "kind": "package",
+   "installed": "3.0.0.00014T202610012353L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "8/8",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.screen.kalman",
+   "expected": "0.0.1.00443T202311201012L",
+   "kind": "package",
+   "installed": "0.0.1.00443T202311201012L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "8/10",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/libkalman.so",
+    "size mismatch: target/qnx/aarch64le/lib/libkalman.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.screen.screen_utils",
+   "expected": "4.3.1.00008T202610020004L",
+   "kind": "package",
+   "installed": "4.3.1.00008T202610020004L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "4/4",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.screen.video_capture",
+   "expected": "4.0.2.00132T202501161817L",
+   "kind": "package",
+   "installed": "4.0.2.00132T202501161817L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "39/42",
+   "problems": [
+    "size mismatch: target/qnx/aarch64le/usr/lib/libcapture-decoder-adv7182.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libcapture.so",
+    "size mismatch: target/qnx/x86_64/usr/lib/libcapture.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.screen.vncserv",
+   "expected": "4.2.1.00115T202610020016L",
+   "kind": "package",
+   "installed": "4.2.1.00115T202610020016L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "8/8",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.security.authentication",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "0.0.1.00135T202311191043L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "29/29",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.security.crypto.cryptodev",
+   "expected": "0.5.0.00132T202605281115L",
+   "kind": "package",
+   "installed": "0.5.0.00132T202605281115L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "21/23",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/libdevcr-ioctl.so",
+    "size mismatch: target/qnx/aarch64le/lib/libdevcr-ioctl.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.security.crypto.openssl3",
+   "expected": "3.0.22.00012T202610012115L",
+   "kind": "package",
+   "installed": "3.0.22.00012T202610012115L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "171/175",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/usr/lib/libcrypto.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libcrypto.so",
+    "size mismatch: target/qnx/x86_64/usr/lib/libssl.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libssl.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.security.crypto.pkcs11",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "0.0.1.00135T202311191043L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "12/15",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/usr/lib/libpkcs11-core.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libpkcs11-core.so",
+    "size mismatch: target/qnx/usr/include/pkcs11/qpkcs11.h"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.security.crypto.qcrypto.core",
+   "expected": "0.5.0.00132T202605281115L",
+   "kind": "package",
+   "installed": "0.5.0.00132T202605281115L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "19/23",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/usr/lib/libqcrypto.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libqcrypto.so",
+    "size mismatch: target/qnx/x86_64/usr/lib/libqcrypto_dyn.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libqcrypto_dyn.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.security.crypto.qcrypto.openssl3",
+   "expected": "0.0.2.02029T202501171702L",
+   "kind": "package",
+   "installed": "0.0.2.02029T202501171702L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "7/7",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.security.crypto.qcrypto.tools",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "0.0.1.00135T202311191043L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "7/7",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.security.pam",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "0.0.1.00135T202311191043L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "51/71",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/usr/lib/libpam.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libpam.so",
+    "size mismatch: target/qnx/x86_64/usr/lib/pam_deny.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/pam_deny.so",
+    "size mismatch: target/qnx/x86_64/usr/lib/pam_echo.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.security.random",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "0.0.1.00135T202311191043L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "17/17",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.security.secpol",
+   "expected": "0.6.0.06031T202610011839L",
+   "kind": "package",
+   "installed": "0.6.0.06031T202610011839L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "19/23",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/libsecpol.so",
+    "size mismatch: target/qnx/aarch64le/lib/libsecpol.so",
+    "size mismatch: target/qnx/x86_64/lib/libsecpolev.so",
+    "size mismatch: target/qnx/aarch64le/lib/libsecpolev.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.security.secpol.support",
+   "expected": "0.6.0.06031T202610011839L",
+   "kind": "package",
+   "installed": "0.6.0.06031T202610011839L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "28/30",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/libsecpol-gen.so",
+    "size mismatch: target/qnx/aarch64le/lib/libsecpol-gen.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.security.secpol.tools",
+   "expected": "0.6.0.06031T202610011839L",
+   "kind": "package",
+   "installed": "0.6.0.06031T202610011839L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "8/8",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.security.tcg",
+   "expected": "0.3.0.00600T202507302003L",
+   "kind": "package",
+   "installed": "0.3.0.00600T202507302003L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "453/467",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/usr/lib/libtss2-esys.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libtss2-esys.so",
+    "size mismatch: target/qnx/x86_64/usr/lib/libtss2-mu.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libtss2-mu.so",
+    "size mismatch: target/qnx/x86_64/usr/lib/libtss2-rc.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.text.charconv",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "0.0.1.00135T202311191043L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "14/18",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/usr/lib/libcharset.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libcharset.so",
+    "size mismatch: target/qnx/x86_64/usr/lib/libiconv.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libiconv.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.tools.cpp",
+   "expected": "12.2.0.01008T202610011452L",
+   "kind": "package",
+   "installed": "12.2.0.01008T202610011452L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "855/887",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/gcc/12.2.0/libgcc_s.so",
+    "size mismatch: target/qnx/aarch64le/lib/gcc/12.2.0/libgcc_s.so",
+    "size mismatch: target/qnx/x86_64/lib/gcc/12.2.0/libgomp.so",
+    "size mismatch: target/qnx/aarch64le/lib/gcc/12.2.0/libgomp.so",
+    "size mismatch: target/qnx/x86_64/lib/gcc/12.2.0/libquadmath.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.usb.base",
+   "expected": "0.2.0.00070T202609111428L",
+   "kind": "package",
+   "installed": "0.2.0.00070T202609111428L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "57/59",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/libusbdi.so",
+    "size mismatch: target/qnx/aarch64le/lib/libusbdi.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.usb.dcd",
+   "expected": "0.1.0.00060T202605201516L",
+   "kind": "package",
+   "installed": "0.1.0.00060T202605201516L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "20/22",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/libusbdci.so",
+    "size mismatch: target/qnx/aarch64le/lib/libusbdci.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.usb.dcd.ut",
+   "expected": "0.0.1.00443T202311201012L",
+   "kind": "package",
+   "installed": "0.0.1.00443T202311201012L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "13/13",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.utils.base.b",
+   "expected": "0.0.1.02077T202503111502L",
+   "kind": "package",
+   "installed": "0.0.1.02077T202503111502L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "8/8",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.utils.base.c",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "0.0.1.00135T202311191043L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "19/21",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/bin/chgrp",
+    "size mismatch: target/qnx/aarch64le/bin/chgrp"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.utils.base.d",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "0.0.1.00135T202311191043L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "15/15",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.utils.base.e",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "0.0.1.00135T202311191043L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "27/33",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/bin/ex",
+    "size mismatch: target/qnx/aarch64le/bin/ex",
+    "size mismatch: target/qnx/x86_64/bin/vi",
+    "size mismatch: target/qnx/aarch64le/bin/vi",
+    "size mismatch: target/qnx/x86_64/bin/view"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.utils.base.f",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "0.0.1.00135T202311191043L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "19/19",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.utils.base.g",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "0.0.1.00135T202311191043L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "7/7",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.utils.base.h",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "0.0.1.00135T202311191043L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "11/13",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/usr/bin/od",
+    "size mismatch: target/qnx/aarch64le/usr/bin/od"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.utils.base.i",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "0.0.1.00135T202311191043L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "7/7",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.utils.base.k",
+   "expected": "0.0.1.00282T202404151301L",
+   "kind": "package",
+   "installed": "0.0.1.00282T202404151301L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "11/13",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/bin/sh",
+    "size mismatch: target/qnx/aarch64le/bin/sh"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.utils.base.l",
+   "expected": "0.0.2.02005T202411230033L",
+   "kind": "package",
+   "installed": "0.0.2.02005T202411230033L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "7/7",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.utils.base.m",
+   "expected": "0.6.0.06031T202610011839L",
+   "kind": "package",
+   "installed": "0.6.0.06031T202610011839L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "8/8",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.utils.base.n",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "0.0.1.00135T202311191043L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "11/11",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.utils.base.p",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "0.0.1.00135T202311191043L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "3/3",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.utils.base.r",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "0.0.1.00135T202311191043L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "7/7",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.utils.base.s",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "0.0.1.00135T202311191043L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "11/11",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.utils.base.t",
+   "expected": "0.6.0.06031T202610011839L",
+   "kind": "package",
+   "installed": "0.6.0.06031T202610011839L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "20/20",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.utils.base.u",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "0.0.1.00135T202311191043L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "15/15",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.utils.base.w",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "0.0.1.00135T202311191043L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "3/3",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.utils.base.x",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "0.0.1.00135T202311191043L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "3/3",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.utils.debugtools",
+   "expected": "0.2.0.06031T202610011839L",
+   "kind": "package",
+   "installed": "0.2.0.06031T202610011839L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "27/29",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/usr/lib/librcheck.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/librcheck.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.utils.gawk",
+   "expected": "0.6.0.06031T202610011839L",
+   "kind": "package",
+   "installed": "0.6.0.06031T202610011839L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "18/20",
+   "problems": [
+    "sha512 mismatch: target/qnx/x86_64/usr/bin/awk",
+    "sha512 mismatch: target/qnx/aarch64le/usr/bin/awk"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.utils.hw",
+   "expected": "0.2.0.00014T202411230051L",
+   "kind": "package",
+   "installed": "0.2.0.00014T202411230051L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "11/11",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.utils.libunwind",
+   "expected": "1.8.2.00175T202605211154L",
+   "kind": "package",
+   "installed": "1.8.2.00175T202605211154L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "28/46",
+   "problems": [
+    "size mismatch: target/qnx/aarch64le/usr/lib/libunwind-aarch64.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libunwind-coredump.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libunwind-generic.so",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libunwind.so.8",
+    "size mismatch: target/qnx/aarch64le/usr/lib/libunwind.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.utils.python3",
+   "expected": "3.13.7.00013T202603200501L",
+   "kind": "package",
+   "installed": "3.13.7.00013T202603200501L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "2098/2108",
+   "problems": [
+    "sha512 mismatch: target/qnx/x86_64/usr/bin/idle3",
+    "sha512 mismatch: target/qnx/x86_64/usr/bin/pydoc3",
+    "sha512 mismatch: target/qnx/x86_64/usr/bin/python3-config",
+    "size mismatch: target/qnx/x86_64/usr/bin/python3",
+    "sha512 mismatch: target/qnx/aarch64le/usr/bin/idle3"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.utils.qnx",
+   "expected": "0.6.0.06031T202610011839L",
+   "kind": "package",
+   "installed": "0.6.0.06031T202610011839L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "36/40",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/usr/bin/melt",
+    "size mismatch: target/qnx/aarch64le/usr/bin/melt",
+    "size mismatch: target/qnx/x86_64/usr/bin/fcat",
+    "size mismatch: target/qnx/aarch64le/usr/bin/fcat"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.utils.system",
+   "expected": "0.2.1.06031T202610011839L",
+   "kind": "package",
+   "installed": "0.2.1.06031T202610011839L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "40/46",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/bin/ability",
+    "size mismatch: target/qnx/aarch64le/bin/ability",
+    "size mismatch: target/qnx/x86_64/bin/waitfor",
+    "size mismatch: target/qnx/aarch64le/bin/waitfor",
+    "size mismatch: target/qnx/x86_64/usr/bin/setconf"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.utils.system.dumpefs",
+   "expected": "0.0.1.00007T202411221949L",
+   "kind": "package",
+   "installed": "0.0.1.00007T202411221949L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "7/7",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.utils.system.dumpifs",
+   "expected": "1.2.1.00014T202605190942L",
+   "kind": "package",
+   "installed": "1.2.1.00014T202605190942L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "4/4",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.utils.system.dumpifs_nto",
+   "expected": "1.2.0.00014T202605190942L",
+   "kind": "package",
+   "installed": "1.2.0.00014T202605190942L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "8/8",
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.utils.utlfd",
+   "expected": "0.0.1.00135T202311191043L",
+   "kind": "package",
+   "installed": "0.0.1.00135T202311191043L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "9/11",
+   "problems": [
+    "size mismatch: target/qnx/x86_64/lib/libutlfd.so",
+    "size mismatch: target/qnx/aarch64le/lib/libutlfd.so"
+   ],
+   "verdict": "FAIL",
+   "note": ""
+  },
+  {
+   "package": "com.qnx.qnx800.target.utils.valgrind",
+   "expected": "3.17.0.00307T202605151458L",
+   "kind": "package",
+   "installed": "3.17.0.00307T202605151458L",
+   "catalogue": "yes",
+   "profile": "yes",
+   "files": "406/406",
+   "verdict": "PASS",
+   "note": ""
+  }
+ ],
+ "counts": {
+  "N/A": 28,
+  "PASS": 143,
+  "FAIL": 90
+ }
+}

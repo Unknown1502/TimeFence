@@ -1,0 +1,117 @@
+before: 13M server-cache; qnx800 entries: 0
+rc=1; lines=6
+---- output (redacted, first 25 + any error lines)
+Info: Mirroring repositories: remote server https://www.qnx.com/swcenter
+Info: Generating metadata for dropins-repo.
+Info: Generation completed with success [0 seconds].
+Info: Generating metadata for seeds-q2-repo-<acct>-www_qnx_com_80_swcenter.
+Error: publishing result: Server synchronization failed: Request requires authorization; 
+Error: Failed to synchronize repositories: Failed to retrieve package metadata from seeds-q2-repo-<acct>-www_qnx_com_80_swcenter
+---- error/auth lines
+Error: publishing result: Server synchronization failed: Request requires authorization; 
+Error: Failed to synchronize repositories: Failed to retrieve package metadata from seeds-q2-repo-<acct>-www_qnx_com_80_swcenter
+after: qnx800 entries: 0
+server-cache now: 13M
+qnx800-q2-repo-<acct>-www_qnx_com_80_swcenter
+seeds-q2-repo-<acct>-www_qnx_com_80_swcenter
+qnx800-q2-repo-<acct>-www_qnx_com_80_swcenter: artifacts.xml content.xml packages.json 
+seeds-q2-repo-<acct>-www_qnx_com_80_swcenter: artifacts.xml content.xml packages.json 
+offline -listAccessible rc=0 lines=4 (before probe: 1215)
+patchset806 still listed: 0
+GUI still alive: 1 java process(es)
+qnx800 entries: 0; profile dir: com.qnx.qnx800_1.profile
+   
+4096 2026-12-09 10:24:03.629786856 .
+4096 2026-12-09 09:49:42.491403243 ..
+8206 2026-12-09 10:24:03.629786856 org.eclipse.equinox.p2.artifact.repository.prefs
+3063 2026-12-09 10:24:03.319244482 org.eclipse.equinox.p2.metadata.repository.prefs
+---- org.eclipse.equinox.p2.artifact.repository.prefs
+eclipse.preferences.version=1
+repositories/file\:_home_kinwise_.qnx_swupdate_cache/description=
+repositories/file\:_home_kinwise_.qnx_swupdate_cache/isSystem=true
+repositories/file\:_home_kinwise_.qnx_swupdate_cache/name=Package cache
+repositories/file\:_home_kinwise_.qnx_swupdate_cache/provider=
+repositories/file\:_home_kinwise_.qnx_swupdate_cache/type=org.eclipse.equinox.p2.artifact.repository.simpleRepository
+repositories/file\:_home_kinwise_.qnx_swupdate_cache/uri=file\:/home/kinwise/.qnx/swupdate/cache/
+repositories/file\:_home_kinwise_.qnx_swupdate_cache/version=1
+repositories/file\:_home_kinwise_.qnx_swupdate_dropins-repo-temp-69536/description=
+repositories/file\:_home_kinwise_.qnx_swupdate_dropins-repo-temp-69536/name=/home/kinwise/.qnx/swupdate/dropins - artifacts
+repositories/file\:_home_kinwise_.qnx_swupdate_dropins-repo-temp-69536/provider=
+repositories/file\:_home_kinwise_.qnx_swupdate_dropins-repo-temp-69536/type=org.eclipse.equinox.p2.artifact.repository.simpleRepository
+repositories/file\:_home_kinwise_.qnx_swupdate_dropins-repo-temp-69536/uri=file\:/home/kinwise/.qnx/swupdate/dropins-repo-temp-69536/
+repositories/file\:_home_kinwise_.qnx_swupdate_dropins-repo-temp-69536/version=1
+repositories/file\:_home_kinwise_.qnx_swupdate_dropins-repo/description=
+repositories/file\:_home_kinwise_.qnx_swupdate_dropins-repo/enabled=true
+repositories/file\:_home_kinwise_.qnx_swupdate_dropins-repo/isSystem=false
+repositories/file\:_home_kinwise_.qnx_swupdate_dropins-repo/name=/home/kinwise/.qnx/swupdate/dropins - artifacts
+repositories/file\:_home_kinwise_.qnx_swupdate_dropins-repo/provider=
+repositories/file\:_home_kinwise_.qnx_swupdate_dropins-repo/suffix=artifacts.xml
+repositories/file\:_home_kinwise_.qnx_swupdate_dropins-repo/type=org.eclipse.equinox.p2.artifact.repository.simpleRepository
+repositories/file\:_home_kinwise_.qnx_swupdate_dropins-repo/uri=file\:/home/kinwise/.qnx/swupdate/dropins-repo/
+repositories/file\:_home_kinwise_.qnx_swupdate_dropins-repo/version=1.0.0
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_qnx800-q2-repo-<acct>-www_qnx_com_80_swcenter-temp-97940/description=
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_qnx800-q2-repo-<acct>-www_qnx_com_80_swcenter-temp-97940/name=https\://www.qnx.com/swcenter - artifacts
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_qnx800-q2-repo-<acct>-www_qnx_com_80_swcenter-temp-97940/provider=
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_qnx800-q2-repo-<acct>-www_qnx_com_80_swcenter-temp-97940/type=org.eclipse.equinox.p2.artifact.repository.simpleRepository
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_qnx800-q2-repo-<acct>-www_qnx_com_80_swcenter-temp-97940/uri=file\:/home/kinwise/.qnx/swupdate/server-cache/qnx800-q2-repo-<acct>-www_qnx_com_80_swcenter-temp-97940/
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_qnx800-q2-repo-<acct>-www_qnx_com_80_swcenter-temp-97940/version=1
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_qnx800-q2-repo-<acct>-www_qnx_com_80_swcenter/description=
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_qnx800-q2-repo-<acct>-www_qnx_com_80_swcenter/enabled=true
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_qnx800-q2-repo-<acct>-www_qnx_com_80_swcenter/isSystem=false
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_qnx800-q2-repo-<acct>-www_qnx_com_80_swcenter/name=https\://www.qnx.com/swcenter - artifacts
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_qnx800-q2-repo-<acct>-www_qnx_com_80_swcenter/provider=
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_qnx800-q2-repo-<acct>-www_qnx_com_80_swcenter/suffix=artifacts.xml
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_qnx800-q2-repo-<acct>-www_qnx_com_80_swcenter/type=org.eclipse.equinox.p2.artifact.repository.simpleRepository
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_qnx800-q2-repo-<acct>-www_qnx_com_80_swcenter/uri=file\:/home/kinwise/.qnx/swupdate/server-cache/qnx800-q2-repo-<acct>-www_qnx_com_80_swcenter/
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_qnx800-q2-repo-<acct>-www_qnx_com_80_swcenter/version=1.0.0
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_seeds-q2-repo-<acct>-www_qnx_com_80_swcenter-temp-78340/description=
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_seeds-q2-repo-<acct>-www_qnx_com_80_swcenter-temp-78340/name=https\://www.qnx.com/swcenter - artifacts
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_seeds-q2-repo-<acct>-www_qnx_com_80_swcenter-temp-78340/provider=
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_seeds-q2-repo-<acct>-www_qnx_com_80_swcenter-temp-78340/type=org.eclipse.equinox.p2.artifact.repository.simpleRepository
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_seeds-q2-repo-<acct>-www_qnx_com_80_swcenter-temp-78340/uri=file\:/home/kinwise/.qnx/swupdate/server-cache/seeds-q2-repo-<acct>-www_qnx_com_80_swcenter-temp-78340/
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_seeds-q2-repo-<acct>-www_qnx_com_80_swcenter-temp-78340/version=1
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_seeds-q2-repo-<acct>-www_qnx_com_80_swcenter/description=
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_seeds-q2-repo-<acct>-www_qnx_com_80_swcenter/enabled=true
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_seeds-q2-repo-<acct>-www_qnx_com_80_swcenter/isSystem=false
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_seeds-q2-repo-<acct>-www_qnx_com_80_swcenter/name=https\://www.qnx.com/swcenter - artifacts
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_seeds-q2-repo-<acct>-www_qnx_com_80_swcenter/provider=
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_seeds-q2-repo-<acct>-www_qnx_com_80_swcenter/suffix=artifacts.xml
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_seeds-q2-repo-<acct>-www_qnx_com_80_swcenter/type=org.eclipse.equinox.p2.artifact.repository.simpleRepository
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_seeds-q2-repo-<acct>-www_qnx_com_80_swcenter/uri=file\:/home/kinwise/.qnx/swupdate/server-cache/seeds-q2-repo-<acct>-www_qnx_com_80_swcenter/
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_seeds-q2-repo-<acct>-www_qnx_com_80_swcenter/version=1.0.0
+repositories/file\:_home_kinwise_.qnx_swupdate_swupdate_profiles_org.eclipse.equinox.p2.core_cache/description=
+repositories/file\:_home_kinwise_.qnx_swupdate_swupdate_profiles_org.eclipse.equinox.p2.core_cache/enabled=true
+repositories/file\:_home_kinwise_.qnx_swupdate_swupdate_profiles_org.eclipse.equinox.p2.core_cache/isSystem=true
+repositories/file\:_home_kinwise_.qnx_swupdate_swupdate_profiles_org.eclipse.equinox.p2.core_cache/name=download cache
+repositories/file\:_home_kinwise_.qnx_swupdate_swupdate_profiles_org.eclipse.equinox.p2.core_cache/provider=
+repositories/file\:_home_kinwise_.qnx_swupdate_swupdate_profiles_org.eclipse.equinox.p2.core_cache/suffix=artifacts.xml
+repositories/file\:_home_kinwise_.qnx_swupdate_swupdate_profiles_org.eclipse.equinox.p2.core_cache/type=org.eclipse.equinox.p2.artifact.repository.simpleRepository
+repositories/file\:_home_kinwise_.qnx_swupdate_swupdate_profiles_org.eclipse.equinox.p2.core_cache/uri=file\:/home/kinwise/.qnx/swupdate/swupdate_profiles/org.eclipse.equinox.p2.core/cache/
+repositories/file\:_home_kinwise_.qnx_swupdate_swupdate_profiles_org.eclipse.equinox.p2.core_cache/version=1.0.0
+---- org.eclipse.equinox.p2.metadata.repository.prefs
+eclipse.preferences.version=1
+repositories/file\:_home_kinwise_.qnx_swupdate_dropins-repo/enabled=true
+repositories/file\:_home_kinwise_.qnx_swupdate_dropins-repo/isSystem=false
+repositories/file\:_home_kinwise_.qnx_swupdate_dropins-repo/name=dropins-repo
+repositories/file\:_home_kinwise_.qnx_swupdate_dropins-repo/suffix=content.xml
+repositories/file\:_home_kinwise_.qnx_swupdate_dropins-repo/type=org.eclipse.equinox.internal.p2.metadata.repository.LocalMetadataRepository
+repositories/file\:_home_kinwise_.qnx_swupdate_dropins-repo/uri=file\:/home/kinwise/.qnx/swupdate/dropins-repo/
+repositories/file\:_home_kinwise_.qnx_swupdate_dropins-repo/version=1.0.0
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_qnx800-q2-repo-<acct>-www_qnx_com_80_swcenter/enabled=false
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_qnx800-q2-repo-<acct>-www_qnx_com_80_swcenter/isSystem=false
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_qnx800-q2-repo-<acct>-www_qnx_com_80_swcenter/name=qnx800-q2-repo-<acct>-www_qnx_com_80_swcenter
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_qnx800-q2-repo-<acct>-www_qnx_com_80_swcenter/suffix=content.xml
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_qnx800-q2-repo-<acct>-www_qnx_com_80_swcenter/type=org.eclipse.equinox.internal.p2.metadata.repository.LocalMetadataRepository
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_qnx800-q2-repo-<acct>-www_qnx_com_80_swcenter/uri=file\:/home/kinwise/.qnx/swupdate/server-cache/qnx800-q2-repo-<acct>-www_qnx_com_80_swcenter/
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_qnx800-q2-repo-<acct>-www_qnx_com_80_swcenter/version=1.0.0
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_seeds-q2-repo-<acct>-www_qnx_com_80_swcenter/enabled=false
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_seeds-q2-repo-<acct>-www_qnx_com_80_swcenter/isSystem=false
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_seeds-q2-repo-<acct>-www_qnx_com_80_swcenter/name=seeds-q2-repo-<acct>-www_qnx_com_80_swcenter
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_seeds-q2-repo-<acct>-www_qnx_com_80_swcenter/suffix=content.xml
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_seeds-q2-repo-<acct>-www_qnx_com_80_swcenter/type=org.eclipse.equinox.internal.p2.metadata.repository.LocalMetadataRepository
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_seeds-q2-repo-<acct>-www_qnx_com_80_swcenter/uri=file\:/home/kinwise/.qnx/swupdate/server-cache/seeds-q2-repo-<acct>-www_qnx_com_80_swcenter/
+repositories/file\:_home_kinwise_.qnx_swupdate_server-cache_seeds-q2-repo-<acct>-www_qnx_com_80_swcenter/version=1.0.0
+---- other p2 repo registries
+/home/kinwise/.qnx/swupdate/swupdate_profiles/org.eclipse.equinox.p2.engine/.settings/org.eclipse.equinox.p2.metadata.repository.prefs
+/home/kinwise/.qnx/swupdate/swupdate_profiles/org.eclipse.equinox.p2.engine/.settings/org.eclipse.equinox.p2.artifact.repository.prefs
+/home/kinwise/.qnx/swupdate/.metadata/.plugins/org.eclipse.core.runtime/.settings/com.qnx.swupdate.core.p2.prefs

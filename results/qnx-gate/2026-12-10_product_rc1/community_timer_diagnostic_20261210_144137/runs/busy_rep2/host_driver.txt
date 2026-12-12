@@ -1,0 +1,4 @@
+host_start_utc=2026-12-10T09:16:30Z host_end_utc=2026-12-10T09:16:51Z ssh_rc=0
+scp_rc=0
+summary_lines=15 sample_lines=840 missed_samples=0
+verdict=OK

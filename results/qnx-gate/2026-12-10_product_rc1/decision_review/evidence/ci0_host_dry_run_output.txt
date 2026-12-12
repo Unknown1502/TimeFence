@@ -1,0 +1,54 @@
+### bash results/qnx-gate/2026-12-10_product_rc1/codelab_investigation/ci0/ci0_host.sh deploy --set query --build-dir results/qnx-gate/2026-12-10_product_rc1/codelab_investigation/ci0/build
+files to copy (host cksum):
+  2407534798 19968 instr_query
+  2466264358 6085 instrumentation_query.sh
+DRY RUN (nothing executed, nothing contacted). Would run (approval packet CI-1 required):
+  ssh -F "C:/tf-qnx/keys/ssh_config" -o ConnectTimeout=15 -o BatchMode=yes tf-qnx 'mkdir -p /tmp/tf-blocker/ci0/out'
+  scp -F "C:/tf-qnx/keys/ssh_config" -o ConnectTimeout=15 -o BatchMode=yes <the files above> tf-qnx:/tmp/tf-blocker/ci0/
+  ssh -F "C:/tf-qnx/keys/ssh_config" -o ConnectTimeout=15 -o BatchMode=yes tf-qnx 'chmod 755 /tmp/tf-blocker/ci0/instr_query /tmp/tf-blocker/ci0/instrumentation_query.sh; cksum /tmp/tf-blocker/ci0/instr_query /tmp/tf-blocker/ci0/instrumentation_query.sh'
+NOTE: a dry run does not prove that the guest is reachable or compatible.
+rc=0
+### bash results/qnx-gate/2026-12-10_product_rc1/codelab_investigation/ci0/ci0_host.sh query --label ci1_query --dest results/qnx-gate/TS_trace_introspection
+DRY RUN (nothing executed, nothing contacted, nothing created). Would run (approval packet CI-1 required):
+mkdir "results/qnx-gate/TS_trace_introspection/ci1_query"   # refused if it already exists
+timeout 60 ssh -F "C:/tf-qnx/keys/ssh_config" -o ConnectTimeout=15 -o BatchMode=yes tf-qnx "sh /tmp/tf-blocker/ci0/instrumentation_query.sh --execute --label ci1_query --outdir /tmp/tf-blocker/ci0/out/ci1_query --binary /tmp/tf-blocker/ci0/instr_query"
+scp -r -F "C:/tf-qnx/keys/ssh_config" -o ConnectTimeout=15 -o BatchMode=yes "tf-qnx:/tmp/tf-blocker/ci0/out/ci1_query/*" "results/qnx-gate/TS_trace_introspection/ci1_query/"
+sha256sum of the collected files -> results/qnx-gate/TS_trace_introspection/ci1_query/SHA256SUMS ; host_driver.txt records start/end and the return codes
+NOTE: a dry run does not prove that the guest is reachable or that the tools work on it.
+rc=0
+### bash results/qnx-gate/2026-12-10_product_rc1/codelab_investigation/ci0/ci0_host.sh deploy --set trace --build-dir results/qnx-gate/2026-12-10_product_rc1/codelab_investigation/ci0/build
+files to copy (host cksum):
+  3601870494 21363 trace_wrapper.sh
+DRY RUN (nothing executed, nothing contacted). Would run (approval packet CI-2 required):
+  ssh -F "C:/tf-qnx/keys/ssh_config" -o ConnectTimeout=15 -o BatchMode=yes tf-qnx 'mkdir -p /tmp/tf-blocker/ci0/out'
+  scp -F "C:/tf-qnx/keys/ssh_config" -o ConnectTimeout=15 -o BatchMode=yes <the files above> tf-qnx:/tmp/tf-blocker/ci0/
+  ssh -F "C:/tf-qnx/keys/ssh_config" -o ConnectTimeout=15 -o BatchMode=yes tf-qnx 'chmod 755 /tmp/tf-blocker/ci0/trace_wrapper.sh; cksum /tmp/tf-blocker/ci0/trace_wrapper.sh'
+NOTE: a dry run does not prove that the guest is reachable or compatible.
+rc=0
+### bash results/qnx-gate/2026-12-10_product_rc1/codelab_investigation/ci0/ci0_host.sh trace --label tr_mono_idle --dest results/qnx-gate/TS_kernel_trace_probe --duration 30 --probe-limit 120 --tracelogger /system/bin/tracelogger --filter 1 --buffers 16 --max-size 8M --attr scenario=tr_mono_idle -- /tmp/tf-blocker/timer_probe2 --probe mono --label tr_mono_idle --limit 120 --load idle
+DRY RUN (nothing executed, nothing contacted, nothing created). Would run (approval packet CI-2 required):
+mkdir "results/qnx-gate/TS_kernel_trace_probe/tr_mono_idle"   # refused if it already exists
+timeout 240 ssh -F "C:/tf-qnx/keys/ssh_config" -o ConnectTimeout=15 -o BatchMode=yes tf-qnx "sh /tmp/tf-blocker/ci0/trace_wrapper.sh --execute --label tr_mono_idle --outdir /tmp/tf-blocker/ci0/out/tr_mono_idle --duration 30 --probe-limit 120 --tracelogger /system/bin/tracelogger --filter 1 --buffers 16 --max-size 8M --attr scenario=tr_mono_idle -- /tmp/tf-blocker/timer_probe2 --probe mono --label tr_mono_idle --limit 120 --load idle"
+scp -r -F "C:/tf-qnx/keys/ssh_config" -o ConnectTimeout=15 -o BatchMode=yes "tf-qnx:/tmp/tf-blocker/ci0/out/tr_mono_idle/*" "results/qnx-gate/TS_kernel_trace_probe/tr_mono_idle/"
+sha256sum of the collected files -> results/qnx-gate/TS_kernel_trace_probe/tr_mono_idle/SHA256SUMS ; host_driver.txt records start/end and the return codes
+NOTE: a dry run does not prove that the guest is reachable or that the tools work on it.
+rc=0
+### bash results/qnx-gate/2026-12-10_product_rc1/codelab_investigation/ci0/ci0_host.sh trace --label tr_mono_spin --dest results/qnx-gate/TS_kernel_trace_probe --duration 30 --probe-limit 120 --tracelogger /system/bin/tracelogger --filter 1 --buffers 16 --max-size 8M --attr scenario=tr_mono_spin -- /tmp/tf-blocker/timer_probe2 --probe mono --label tr_mono_spin --limit 120 --load spin
+DRY RUN (nothing executed, nothing contacted, nothing created). Would run (approval packet CI-2 required):
+mkdir "results/qnx-gate/TS_kernel_trace_probe/tr_mono_spin"   # refused if it already exists
+timeout 240 ssh -F "C:/tf-qnx/keys/ssh_config" -o ConnectTimeout=15 -o BatchMode=yes tf-qnx "sh /tmp/tf-blocker/ci0/trace_wrapper.sh --execute --label tr_mono_spin --outdir /tmp/tf-blocker/ci0/out/tr_mono_spin --duration 30 --probe-limit 120 --tracelogger /system/bin/tracelogger --filter 1 --buffers 16 --max-size 8M --attr scenario=tr_mono_spin -- /tmp/tf-blocker/timer_probe2 --probe mono --label tr_mono_spin --limit 120 --load spin"
+scp -r -F "C:/tf-qnx/keys/ssh_config" -o ConnectTimeout=15 -o BatchMode=yes "tf-qnx:/tmp/tf-blocker/ci0/out/tr_mono_spin/*" "results/qnx-gate/TS_kernel_trace_probe/tr_mono_spin/"
+sha256sum of the collected files -> results/qnx-gate/TS_kernel_trace_probe/tr_mono_spin/SHA256SUMS ; host_driver.txt records start/end and the return codes
+NOTE: a dry run does not prove that the guest is reachable or that the tools work on it.
+rc=0
+### bash results/qnx-gate/2026-12-10_product_rc1/codelab_investigation/ci0/ci0_host.sh trace --label tr_cpu_spin --dest results/qnx-gate/TS_kernel_trace_probe --duration 30 --probe-limit 120 --tracelogger /system/bin/tracelogger --filter 1 --buffers 16 --max-size 8M --attr scenario=tr_cpu_spin -- /tmp/tf-blocker/timer_probe2 --probe cpu-xproc --label tr_cpu_spin --limit 120 --load spin
+DRY RUN (nothing executed, nothing contacted, nothing created). Would run (approval packet CI-2 required):
+mkdir "results/qnx-gate/TS_kernel_trace_probe/tr_cpu_spin"   # refused if it already exists
+timeout 240 ssh -F "C:/tf-qnx/keys/ssh_config" -o ConnectTimeout=15 -o BatchMode=yes tf-qnx "sh /tmp/tf-blocker/ci0/trace_wrapper.sh --execute --label tr_cpu_spin --outdir /tmp/tf-blocker/ci0/out/tr_cpu_spin --duration 30 --probe-limit 120 --tracelogger /system/bin/tracelogger --filter 1 --buffers 16 --max-size 8M --attr scenario=tr_cpu_spin -- /tmp/tf-blocker/timer_probe2 --probe cpu-xproc --label tr_cpu_spin --limit 120 --load spin"
+scp -r -F "C:/tf-qnx/keys/ssh_config" -o ConnectTimeout=15 -o BatchMode=yes "tf-qnx:/tmp/tf-blocker/ci0/out/tr_cpu_spin/*" "results/qnx-gate/TS_kernel_trace_probe/tr_cpu_spin/"
+sha256sum of the collected files -> results/qnx-gate/TS_kernel_trace_probe/tr_cpu_spin/SHA256SUMS ; host_driver.txt records start/end and the return codes
+NOTE: a dry run does not prove that the guest is reachable or that the tools work on it.
+rc=0
+### bash results/qnx-gate/2026-12-10_product_rc1/codelab_investigation/ci0/ci0_host.sh --execute query --label x --dest results/qnx-gate/TS_x
+REFUSED: --execute needs the explicit user approval of packet CI-1 (set CI0_APPROVED=CI-1 for this one invocation); nothing was contacted
+rc=30

@@ -1,0 +1,7 @@
+nanosleep(1ms) actual              n=300 min=1099068 p50=10308370 p90=11014702 p99=18551690 max=22717738 (ns)
+nanosleep(10ms) actual             n=100 min=10174120 p50=11053874 p90=19775300 p99=31349766 max=31349766 (ns)
+cpu-timer overshoot budget=2ms     n=40 min=5999908 p50=7471789 p90=8301356 p99=8700613 max=8700613 (ns)
+cpu-timer overshoot budget=5ms     n=40 min=3765953 p50=5092054 p90=5506074 p99=15809614 max=15809614 (ns)
+cpu-timer overshoot budget=10ms    n=40 min=191294 p50=9507114 p90=10300442 p99=10577558 max=10577558 (ns)
+cpu-timer overshoot budget=25ms    n=40 min=3284253 p50=5125589 p90=6000600 p99=15093748 max=15093748 (ns)
+cpu-timer overshoot budget=50ms    n=40 min=58974 p50=9345927 p90=10546470 p99=42952218 max=42952218 (ns)

@@ -1,0 +1,5 @@
+timestamp=2026-12-11T19:36:00.4854709+05:30
+vm=timefence-qnx
+state=VMState="running"
+ssh=unresponsive during banner exchange
+control_result=unknown pending guest recovery

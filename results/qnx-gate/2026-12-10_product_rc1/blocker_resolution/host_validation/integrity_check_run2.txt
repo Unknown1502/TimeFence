@@ -1,0 +1,12 @@
+integrity_check_run2 at 2026-12-10T13:47:21Z (end of mission; read-only verification; no file was modified by this check)
+== frozen three-run evidence: sha256sum -c SHA256SUMS.txt
+entries=383 non_ok=0
+== community timer diagnostic: sha256sum -c SHA256SUMS.txt
+entries=109 non_ok=0
+== production source vs source_manifest_final.sha256
+scripts/windows/build_product_qnx.ps1: FAILED
+scripts/windows/run_product_tests_qnx.ps1: FAILED
+tests/target/product_suite_remote.sh: FAILED
+Makefile: FAILED
+sha256sum: WARNING: 4 computed checksums did NOT match
+src/ + include/ mismatches: 0

@@ -1,0 +1,1 @@
+tf: cannot open /dev/timefence/ctl: No such file or directory (is timefenced running, and are you root?)

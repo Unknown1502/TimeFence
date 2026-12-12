@@ -1,0 +1,3 @@
+﻿variant=pv-minimal utc=2026-12-09T16:35:23.9183386Z
+config: cpus=2 hpet="off" x2apic="on" paravirtprovider="minimal"
+booted=False

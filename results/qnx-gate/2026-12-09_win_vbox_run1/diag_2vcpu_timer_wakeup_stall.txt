@@ -1,0 +1,19 @@
+﻿DIAGNOSTIC (not a gate spike). VM: 2 vCPU, paravirt kvm, NEM backend. Time (UTC): 2026-12-09T16:07:09.5850985Z
+--- clkprobe 3 1: main spins 3 s (monotonic); a second thread does 8x nanosleep(100 ms) ---
+host_ms=3186 timeout=False exit=0
+start mono=75112193531 cycles=190081858238
+spin done: mono_elapsed=3000001346 cycles_elapsed=7255101555 iters=94099293 max_gap_ns=624008
+sleep100ms #0 actual=3002773970 ns (mono 78115480946)
+
+
+--- clkprobe2: two spinning threads, 3 s each ---
+host_ms=3133 timeout=False exit=0
+thread 0 iters=87398966 thread_cpu_ns=3000090300
+thread 1 iters=87027452 thread_cpu_ns=2999813838
+
+
+--- hog pinned to cpu1 (on -C 1), then sleep 1 in a new session (30 s host timeout) ---
+host_ms=30011 timeout=True exit=-1
+16:07:14
+
+

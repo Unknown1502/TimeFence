@@ -1,0 +1,12 @@
+BASELINE PASS
+KILLED       percentile rule: floor instead of round-half-up
+KILLED       fixed delay not applied
+KILLED       idle wake not applied
+KILLED       overshoot never recorded
+KILLED       enforcement threshold never reached
+KILLED       re-arm after every entry removed
+KILLED       no guard early enforcement
+KILLED       phase-locked deferral disabled
+KILLED       uniform delay halved
+SURVIVED     window start = nominal boundary for A (E3 applied to the existing arch)  (expected: documented in MODEL_RESULTS.md)
+SUMMARY mutants=10 killed=9 survived=1 invalid=0 not_applied=0

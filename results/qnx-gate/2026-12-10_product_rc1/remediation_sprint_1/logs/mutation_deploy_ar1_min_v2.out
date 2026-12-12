@@ -1,0 +1,49 @@
+KILLED   D01_env_refusal_disabled  (24 failing checks; first: FAIL: D AR1_SHA_TIMER_PROBE2=abc dry-run refused (got '0' want '12'))
+KILLED   D02_AR1_star_overrides_allowed  (19 failing checks; first: FAIL: D AR1_SHA_TIMER_PROBE2=abc dry-run refused (got '0' want '12'))
+KILLED   D03_TF_GUEST_allowed  (5 failing checks; first: FAIL: D TF_GUEST=evil-host dry-run refused (got '0' want '12'))
+KILLED   D04_ssh_config_hash_not_checked  (2 failing checks; first: FAIL: D ssh_config changed -> refused (got '0' want '15'))
+SURVIVED D05_known_hosts_hash_not_checked
+SURVIVED D06_known_hosts_single_entry_not_checked
+KILLED   D07_pinned_binary_check_removed  (1 failing checks; first: FAIL: D pinned ssh missing -> refused (got '0' want '15'))
+INVALID  D08_HostName_option_removed (old text not found exactly once)
+INVALID  D09_Port_option_removed (old text not found exactly once)
+INVALID  D10_User_option_removed (old text not found exactly once)
+KILLED   D11_strict_host_key_off  (4 failing checks; first: FAIL: B1 call 1 strict host keys (missing 'StrictHostKeyChecking=yes'))
+INVALID  D12_known_hosts_option_removed (old text not found exactly once)
+INVALID  D13_batchmode_removed (old text not found exactly once)
+KILLED   D14_timer_probe2_hash_not_checked  (4 failing checks; first: FAIL: E1 wrong timer_probe2 hash (dry-run) (got '0' want '9'))
+KILLED   D15_probe_remote_hash_not_checked  (2 failing checks; first: FAIL: E2 wrong probe_remote hash (got '0' want '9'))
+KILLED   D16_approval_gate_removed  (4 failing checks; first: FAIL: C1 execute without AR1_APPROVED (got '0' want '30'))
+KILLED   D17_xp1_evidence_not_required_for_execute  (2 failing checks; first: FAIL: C3 execute without xp1 evidence (got '14' want '13'))
+SURVIVED D18_existing_evidence_dir_allowed
+KILLED   D19_dry_run_not_dry  (17 failing checks; first: FAIL: A1 dry-run rc (got '30' want '0'))
+SURVIVED D20_xp1_sha256sums_not_verified
+KILLED   D21_xp1_rc_not_checked  (2 failing checks; first: FAIL: F xp1 evidence 'rc255' refused (got '0' want '13'))
+KILLED   D22_xp1_end_marker_not_checked  (4 failing checks; first: FAIL: F xp1 evidence 'noend' refused (got '0' want '13'))
+KILLED   D23_xp1_openssl_not_required  (2 failing checks; first: FAIL: F xp1 evidence 'noopenssl' refused (got '0' want '13'))
+KILLED   D24_xp1_chmod_not_required  (2 failing checks; first: FAIL: F xp1 evidence 'nochmod' refused (got '0' want '13'))
+KILLED   D25_xp1_selftest_hash_not_required  (2 failing checks; first: FAIL: F xp1 evidence 'nohashfmt' refused (got '0' want '13'))
+KILLED   D26b_xp1_flag_checks_not_required  (4 failing checks; first: FAIL: F xp1 evidence 'nolsA' refused (got '0' want '13'))
+KILLED   D26_xp1_tfblocker_absent_not_required  (2 failing checks; first: FAIL: F xp1 evidence 'exists' refused (got '0' want '13'))
+KILLED   D27_xp1_config_pin_not_compared  (2 failing checks; first: FAIL: F xp1 evidence 'otherpins' refused (got '0' want '13'))
+KILLED   D28_xp1_target_not_compared  (2 failing checks; first: FAIL: F xp1 evidence 'othertarget' refused (got '0' want '13'))
+KILLED   D29_xp1_age_not_checked  (2 failing checks; first: FAIL: F xp1 evidence 'old' refused (got '0' want '13'))
+KILLED   D30_guest_openssl_check_removed  (48 failing checks; first: FAIL: B1 execute rc (got '14' want '0'))
+SURVIVED D31_nonempty_directory_allowed
+KILLED   D32_mkdir_dash_p  (2 failing checks; first: FAIL: B1 mkdir without -p (missing 'mkdir /tmp/tf-blocker ||'))
+KILLED   D33_uname_continuity_not_checked  (3 failing checks; first: FAIL: G4 uname differs from XP-1 (got '0' want '14'))
+KILLED   D34_boottime_continuity_not_checked  (3 failing checks; first: FAIL: G5 BootTime differs from XP-1 (got '0' want '14'))
+SURVIVED D35_step1_marker_not_required
+KILLED   D36_scp1_failure_ignored  (1 failing checks; first: FAIL: G8 second scp not attempted (got '4' want '2'))
+KILLED   D37_scp2_failure_ignored  (2 failing checks; first: FAIL: G7 says files stay (missing 'left in place'))
+SURVIVED D38_step3_failure_ignored
+KILLED   D39_guest_hash_timer_probe2_not_compared  (2 failing checks; first: FAIL: G10 guest hash mismatch timer_probe2 (got '0' want '1'))
+KILLED   D40_guest_hash_probe_remote_not_compared  (3 failing checks; first: FAIL: G9 guest hash mismatch fails (got '0' want '1'))
+KILLED   D41_directory_content_not_compared  (2 failing checks; first: FAIL: G11 unexpected extra file fails (got '0' want '1'))
+SURVIVED D42_sha_block_size_not_checked
+KILLED   D43_guest_hash_via_cksum_fallback  (2 failing checks; first: FAIL: B1 G3 uses openssl dgst (missing 'openssl dgst -sha256 /tmp/tf-blocker/timer_probe2 /tmp/tf-blocker/prob)
+KILLED   D44_guest_deletes_in_step3  (3 failing checks; first: FAIL: static script never deletes on the host (got '1' want '0'))
+KILLED   D45_copies_extra_binary  (8 failing checks; first: FAIL: B1 exactly 4 calls (got '5' want '4'))
+KILLED   D46_wrong_destination_directory  (19 failing checks; first: FAIL: B1 execute rc (got '1' want '0'))
+MUTATION_DEPLOY_V2 total=47 killed=34 survived=8 invalid=5
+rc=1

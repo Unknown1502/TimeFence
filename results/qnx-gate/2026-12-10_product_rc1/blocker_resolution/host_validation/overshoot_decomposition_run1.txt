@@ -1,0 +1,74 @@
+overshoot_decomposition_run1 at 2026-12-10T13:34:05Z: read-only analysis of the frozen three-run event dumps (frozen files are not modified)
+script: blocker_resolution/prepared/analysis/overshoot_decomposition.awk
+
+== run1 s2_hard (99 WINDOW events)
+windows=99 with_pulse=99 without_pulse=0
+pre_pulse_overshoot_ns  n=99 min=178087 p50=5593247 p95=9541851 p99=11422077 max=11422077
+post_pulse_overshoot_ns n=99 min=393 p50=850 p95=1362 p99=33397 max=33397
+window_overshoot_ns     n=99 min=179140 p50=5594029 p95=9542538 p99=11422539 max=11422539
+pulse_to_enforce_handler_ns n=99 min=5984 p50=7740 p95=11590 p99=18520 max=18520
+mean_fraction_of_window_overshoot_accrued_before_the_pulse=0.9996 (windows=99)
+
+== run1 s1_hard_10ms (765 WINDOW events)
+windows=765 with_pulse=255 without_pulse=510
+pre_pulse_overshoot_ns  n=255 min=1153 p50=6266272 p95=6900319 p99=7456736 max=7484485
+post_pulse_overshoot_ns n=255 min=0 p50=739 p95=1124 p99=23788 max=33884
+window_overshoot_ns     n=255 min=1979 p50=6266853 p95=6900824 p99=7456736 max=7484485
+pulse_to_enforce_handler_ns n=255 min=3020 p50=6709 p95=9560 p99=16009 max=36472
+mean_fraction_of_window_overshoot_accrued_before_the_pulse=0.9977 (windows=255)
+
+== run1 s1_adaptive_10ms (757 WINDOW events)
+windows=757 with_pulse=252 without_pulse=505
+pre_pulse_overshoot_ns  n=252 min=137768 p50=6323502 p95=6902681 p99=7475442 max=7677398
+post_pulse_overshoot_ns n=252 min=0 p50=0 p95=8943218 p99=9935837 max=10277552
+window_overshoot_ns     n=252 min=485018 p50=6366560 p95=12897361 p99=16355660 max=16601487
+pulse_to_enforce_handler_ns n=252 min=25717 p50=46695 p95=219772 p99=527174 max=664239
+mean_fraction_of_window_overshoot_accrued_before_the_pulse=0.9456 (windows=252)
+
+== run2 s2_hard (99 WINDOW events)
+windows=99 with_pulse=99 without_pulse=0
+pre_pulse_overshoot_ns  n=99 min=389206 p50=5438325 p95=9304772 p99=9787777 max=9787777
+post_pulse_overshoot_ns n=99 min=394 p50=790 p95=1304 p99=78273 max=78273
+window_overshoot_ns     n=99 min=390184 p50=5439121 p95=9305430 p99=9788589 max=9788589
+pulse_to_enforce_handler_ns n=99 min=5801 p50=7437 p95=12004 p99=24902 max=24902
+mean_fraction_of_window_overshoot_accrued_before_the_pulse=0.9995 (windows=99)
+
+== run2 s1_hard_10ms (768 WINDOW events)
+windows=768 with_pulse=232 without_pulse=536
+pre_pulse_overshoot_ns  n=232 min=55853 p50=6232909 p95=7109142 p99=7691311 max=7744224
+post_pulse_overshoot_ns n=232 min=0 p50=684 p95=1038 p99=1276 max=24012
+window_overshoot_ns     n=232 min=56528 p50=6233649 p95=7109142 p99=7691311 max=7744224
+pulse_to_enforce_handler_ns n=232 min=3105 p50=6704 p95=10778 p99=16217 max=27854
+mean_fraction_of_window_overshoot_accrued_before_the_pulse=0.9997 (windows=232)
+
+== run2 s1_adaptive_10ms (762 WINDOW events)
+windows=762 with_pulse=235 without_pulse=527
+pre_pulse_overshoot_ns  n=235 min=390937 p50=6325307 p95=6896509 p99=7401781 max=7581114
+post_pulse_overshoot_ns n=235 min=0 p50=0 p95=1636573 p99=9952884 max=10209629
+window_overshoot_ns     n=235 min=577849 p50=6342081 p95=7401781 p99=16364324 max=16449297
+pulse_to_enforce_handler_ns n=235 min=29689 p50=47037 p95=85846 p99=401103 max=1471251
+mean_fraction_of_window_overshoot_accrued_before_the_pulse=0.9674 (windows=235)
+
+== run3 s2_hard (99 WINDOW events)
+windows=99 with_pulse=99 without_pulse=0
+pre_pulse_overshoot_ns  n=99 min=81334 p50=5288395 p95=9299440 p99=16221196 max=16221196
+post_pulse_overshoot_ns n=99 min=396 p50=793 p95=1207 p99=64017 max=64017
+window_overshoot_ns     n=99 min=82142 p50=5289283 p95=9299843 p99=16221908 max=16221908
+pulse_to_enforce_handler_ns n=99 min=6005 p50=7323 p95=10147 p99=13368 max=13368
+mean_fraction_of_window_overshoot_accrued_before_the_pulse=0.9994 (windows=99)
+
+== run3 s1_hard_10ms (771 WINDOW events)
+windows=771 with_pulse=264 without_pulse=507
+pre_pulse_overshoot_ns  n=264 min=142142 p50=6245488 p95=7091049 p99=7451871 max=7751561
+post_pulse_overshoot_ns n=264 min=0 p50=657 p95=1011 p99=24093 max=24445
+window_overshoot_ns     n=264 min=142726 p50=6245901 p95=7091049 p99=7451871 max=7751561
+pulse_to_enforce_handler_ns n=264 min=2879 p50=6452 p95=7852 p99=17580 max=22534
+mean_fraction_of_window_overshoot_accrued_before_the_pulse=0.9993 (windows=264)
+
+== run3 s1_adaptive_10ms (762 WINDOW events)
+windows=762 with_pulse=244 without_pulse=518
+pre_pulse_overshoot_ns  n=244 min=175890 p50=6330584 p95=6886673 p99=7499043 max=7779770
+post_pulse_overshoot_ns n=244 min=0 p50=0 p95=348041 p99=10055895 max=10183545
+window_overshoot_ns     n=244 min=402545 p50=6358521 p95=7499043 p99=16280996 max=16966366
+pulse_to_enforce_handler_ns n=244 min=26954 p50=46867 p95=69594 p99=364602 max=737978
+mean_fraction_of_window_overshoot_accrued_before_the_pulse=0.9670 (windows=244)

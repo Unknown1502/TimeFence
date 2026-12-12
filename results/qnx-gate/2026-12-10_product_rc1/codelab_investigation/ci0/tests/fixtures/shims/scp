@@ -1,0 +1,20 @@
+#!/bin/sh
+# HOST-TEST SHIM: fake scp.  Logs the arguments.  Upload (target contains ':'): stores the files under $FAKE_STATE/guest.
+# Download (source contains ':'): copies the fixture directory $FAKE_SCP_SRC into the current directory.
+echo "scp $*" >> "$FAKE_STATE/scp.log"
+[ "${FAKE_SCP_RC:-0}" = 0 ] || exit "$FAKE_SCP_RC"
+for last; do :; done
+case "$last" in
+  *:*)  # upload: all non-option arguments before the last are local files
+    mkdir -p "$FAKE_STATE/guest"
+    skip=0; prev=
+    for a in "$@"; do
+      if [ "$skip" = 1 ]; then skip=0; prev=$a; continue; fi
+      case "$a" in -F|-o) skip=1; continue ;; -r|-*) continue ;; esac
+      [ "$a" = "$last" ] && continue
+      /bin/cp "$a" "$FAKE_STATE/guest/" || exit 1
+    done ;;
+  *)    # download
+    [ -n "${FAKE_SCP_SRC:-}" ] && /bin/cp -r "$FAKE_SCP_SRC"/. . ;;
+esac
+exit 0

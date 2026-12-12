@@ -1,0 +1,5 @@
+RESULT S1_control_no_governor INFO threshold="no governor; 10ms period/2ms work, 25% hog budget reference" measured="jobs=500 misses=405 miss_permille=810 p99_response_ns=4979259594 max_response_ns=5011139362 hog_util_pct=99.0"
+CSV,tf_periodic,499,41725156139,1795158346,1797158899,1
+tf_periodic jobs=500 misses=405 miss_permille=810 max_start_late_ns=5008422193 p99_response_ns=4979259594 max_response_ns=5011139362
+tf_hog pid=868380 threads=1 seconds=5 prio=30
+tf_hog done pid=868380 self_cpu_ns=4950461987

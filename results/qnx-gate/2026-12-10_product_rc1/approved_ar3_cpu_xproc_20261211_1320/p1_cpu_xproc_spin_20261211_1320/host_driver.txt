@@ -1,0 +1,4 @@
+host_start_utc=2026-12-11T07:52:44Z host_end_utc=2026-12-11T07:52:51Z ssh_rc=0 tool=timer_probe2 args=--probe cpu-xproc --load spin
+scp_rc=0
+summary_lines=4 sample_lines=160 missed_samples=0
+verdict=OK

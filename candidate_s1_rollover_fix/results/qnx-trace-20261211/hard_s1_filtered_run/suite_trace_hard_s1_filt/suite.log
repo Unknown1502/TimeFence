@@ -1,0 +1,7 @@
+== suite run=trace_hard_s1_filt start=Fri Dec 11 15:06:24 UTC 2026 ==
+QNX timefence-qnx 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+uid=0(root) gid=0(root) groups=0(root)
+== scenario s1_hard ==
+RESULT S1_hard_victim_miss FAIL threshold="miss_permille <= 10 (25%/10ms)" measured="miss_permille=46 hog_util_pct=21.7 governor_cpu_pct=0.43"
+== suite run=trace_hard_s1_filt end=Fri Dec 11 15:06:35 UTC 2026 ==
+SUITE_DONE

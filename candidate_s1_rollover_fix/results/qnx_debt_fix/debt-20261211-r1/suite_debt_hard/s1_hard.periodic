@@ -1,0 +1,2 @@
+tf_periodic pid=5685277 period_ms=10 work_ms=2 seconds=10 prio=2
+tf_periodic jobs=1000 misses=76 miss_permille=76 max_start_late_ns=64462555 p99_response_ns=50700344 max_response_ns=66698268

@@ -1,0 +1,6 @@
+run1 s1 adaptive 10ms: windows=756 with_ENFORCE=252 (33.3%) without_PULSE=504 (66.7%) mean_consumed=9.69 ms cpu_share=73.3% interval_ms p10=10.50 p50=11.00 p90=19.59 max=30.56
+run1 s1 hard 10ms: windows=764 with_ENFORCE=254 (33.2%) without_PULSE=510 (66.8%) mean_consumed=9.41 ms cpu_share=71.9% interval_ms p10=10.54 p50=10.99 p90=19.51 max=64.15
+run2 s1 adaptive 10ms: windows=761 with_ENFORCE=234 (30.7%) without_PULSE=527 (69.3%) mean_consumed=9.63 ms cpu_share=73.4% interval_ms p10=10.47 p50=11.00 p90=19.59 max=30.63
+run2 s1 hard 10ms: windows=767 with_ENFORCE=231 (30.1%) without_PULSE=536 (69.9%) mean_consumed=9.51 ms cpu_share=73.0% interval_ms p10=10.54 p50=11.00 p90=19.55 max=32.12
+run3 s1 adaptive 10ms: windows=761 with_ENFORCE=244 (32.1%) without_PULSE=517 (67.9%) mean_consumed=9.64 ms cpu_share=73.4% interval_ms p10=10.44 p50=11.00 p90=19.55 max=30.92
+run3 s1 hard 10ms: windows=770 with_ENFORCE=263 (34.2%) without_PULSE=507 (65.8%) mean_consumed=9.38 ms cpu_share=72.2% interval_ms p10=10.50 p50=10.99 p90=19.51 max=30.02

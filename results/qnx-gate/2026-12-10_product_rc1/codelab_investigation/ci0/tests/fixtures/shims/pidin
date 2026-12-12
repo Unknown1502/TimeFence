@@ -1,0 +1,12 @@
+#!/bin/sh
+# HOST-TEST SHIM: fake "pidin ar": lists registered pids that are alive and not zombies.  The column layout is an ASSUMPTION
+# (pid, then argv0) that the wrapper's awk relies on; it is NOT verified against a real QNX pidin.
+[ "${FAKE_PIDIN_FAIL:-}" = 1 ] && { echo "pidin: fake failure" >&2; exit 1; }
+echo "     pid Arguments"
+[ -f "$FAKE_STATE/procs" ] || exit 0
+while read -r pid name; do
+  [ -n "$pid" ] || continue
+  st=$(sed 's/^.*) //' "/proc/$pid/stat" 2>/dev/null | cut -c1)
+  if [ -n "$st" ] && [ "$st" != Z ]; then printf '%8s %s\n' "$pid" "$name"; fi
+done < "$FAKE_STATE/procs"
+exit 0

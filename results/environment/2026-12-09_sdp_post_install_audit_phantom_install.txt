@@ -1,0 +1,50 @@
+TimeFence - QNX SDP post-installation audit (read-only), 2026-12-09, WSL2 kinwise-ubuntu
+Audit time: 10:04Z - 10:16Z (WSL clock). Nothing was installed, removed, updated or modified by this audit.
+Account identifiers, licence serial/key and session cookies are deliberately NOT reproduced here.
+
+CLASSIFICATION: CASE D - verification inconclusive about any installed release; CASE A (SDP 8.0.6 verified) is EXCLUDED.
+Stronger statement: NO SDP files exist on disk. The wizard's "231 packages installed" was a PHANTOM install (metadata only).
+
+1. On-disk state (checked 10:09Z-10:15Z, unchanged)
+   - /home/kinwise/qnx800 exists (created 10:04:04Z) and is EMPTY (4 KB, 0 entries).
+   - /home/kinwise/qnx800/qnxsdp-env.sh: does not exist. find / -xdev (native filesystem) found no qnxsdp-env.sh, no qcc,
+     no mkqnximage, no ntox86_64-gcc*; /mnt/c and /mnt/d candidate qnx800 directories do not exist.
+   - /home/kinwise/qnx (Software Center, 2.0.4) = 209 MB; /home/kinwise/.qnx = 38 MB (QSC state only). No SDP payload anywhere.
+
+2. Software Center registry (p2 profile), ~/.qnx/swupdate/swupdate_profiles/.../profileRegistry/com.qnx.qnx800_1.profile
+   - one profile file, 549 bytes, written 10:04:04Z; content: id com.qnx.qnx800_1,
+     com.qnx.profile.status = "new", p2.name = qnx800, p2.description = "QNX(R) Software Development Platform 8.0",
+     p2.installFolder = /home/kinwise/qnx800, p2.director.optimizationType = conservative (= Conservative update policy),
+     com.qnx.baseline.archlist = x86_64,aarch64le, qnx.baseline=qnx800, qnx.exp=false (experimental packages off).
+   - no installable units recorded in the profile.
+
+3. Software Center log (qnxsoftwarecenter-0.log, 15,764 lines, last entry 10:09:38Z)
+   - 10:04:04 "creating profile com.qnx.qnx800_1"; 10:04:11 "Synced 1318 packages" (catalogue mirror); 10:04:14 install-phase.sizing (54 ms).
+   - 10:06:12 onward: GET .../swcenter/api/1/packages/<id>/<version>/assetDescriptor for 231 unique package id/version pairs
+     (metadata descriptors, not artifact downloads). No download phase, no install phase, no .qpk/artifact transfer anywhere in the log.
+   - no errors after 10:04 (the only SEVERE line is the p2 message "creating profile").
+
+4. Root cause (observed in the Install dialog, screenshot taken locally and deleted, not stored)
+   The dialog is headed "PHANTOM Install" with the text: "Phantom install will install package meta-data but will not
+   download and extract actual files", and the "Phantom Install" checkbox next to the install button was TICKED.
+   Source: the Software Center's own dialog text only (class [U]/UI); QNX's published QSC user guide page "Install the QNX
+   Software Development Platform" (page updated 2025-02-04) does not mention phantom installs.
+
+5. The 8.0.6 patchset
+   - Server catalogue (package-list / server-cache) offers: com.qnx.qnx800.patchset802 .. patchset806, including
+     com.qnx.qnx800.patchset806 / 8.0.6.00398T202611040724L  (matches the expected package id and internal version).
+   - Cached metadata exists: cache/metadata/.packages/metadata/com.qnx.qnx800.patchset806/8.0.6.00398T202611040724L/ResourceDescriptor.afd
+     (catalogue/metadata cache only; it is not an installation).
+   - The 231 requested descriptors contain the base com.qnx.qnx800 / 8.0.0.00141T202311271501L (Build 141) and NO package with
+     "patchset" in its id: com.qnx.qnx800.patchset806 was NOT requested, so it is not part of the phantom set.
+   - The Install dialog lists several components labelled (GA8.0.6) (for example Image Codecs, Kernel and libc, Lib GIF) next to
+     (GA8.0.5) and older items, i.e. component versions of the 8.0.6 era are in the plan, but they exist only as metadata.
+   - Composition of the 231 requested packages: 27 host.linux.x86_64 ids, 222 matching "target|x86_64" (overlapping patterns,
+     counts are indicative); base build 141; host gcc 12.2.0.01008T202610011452L, gdb 14.2.6.00337T202610012127L (names only).
+
+6. Not verified / unknown
+   - Whether a real install over this phantom profile is supported or needs a fresh installation (not documented in the pages read).
+   - Whether the (GA8.0.6) components in the plan make the planned set equal to the complete 8.0.6 patch set; patchset806 itself is absent.
+
+CONCLUSION: SDP not installed (Software Center installed; base SDP files absent; 8.0.6 patchset absent in files AND in the requested set).
+No environment initialisation, qcc, mkqnximage or environment_check was possible or attempted (Phase 3 gated on Case A).

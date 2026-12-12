@@ -1,0 +1,537 @@
+﻿{
+    "run_id":  "2026-12-09_win_vbox_run1",
+    "generated_utc":  "2026-12-09T16:13:01.3138686Z",
+    "environment":  {
+                        "host":  "Windows 11 build 26300",
+                        "hypervisor":  "VirtualBox 7.2.22, NEM/WHP (VT-x not available to VirtualBox)",
+                        "guest":  "QNX 8.0.0 kernel build 2026/10/30-09:10:05EDT x86_64 (procnto from package microkernel.core 2.8.0.00047T202610300907L)",
+                        "vcpus":  1,
+                        "ram":  "1G",
+                        "qsc_patchset_marker":  "NOT registered; 233/233 applicable 8.0.6 pins verified installed (SHA-512)"
+                    },
+    "not_pass_environment_attempts":  [
+                                          "2 vCPU: timer wakeups stall while another CPU spins (spike-a_2vcpu_attempt1_timeout.log, diag_2vcpu_timer_wakeup_stall.txt)",
+                                          "paravirt none: QNX fails to boot (experiment_paravirt-none_boot-failure.png)",
+                                          "host-only NIC: VERR_INTNET_FLT_IF_NOT_FOUND (vbox_attempt1_hostonly_error.txt); NAT used instead"
+                                      ],
+    "runs":  [
+                 {
+                     "tag":  "1vcpu-run1",
+                     "vcpus":  1,
+                     "results":  [
+                                     {
+                                         "spike":  "A",
+                                         "id":  "A1",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-a-1vcpu-run1.log",
+                                         "detail":  "clock_getcpuclockid(868376) rc=0 errno=0 (No error) clockid=1075314688"
+                                     },
+                                     {
+                                         "spike":  "A",
+                                         "id":  "A2",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-a-1vcpu-run1.log",
+                                         "detail":  "samples=12 wall_span_ns=1150899791 (must be \u003e 1000000000) cpu_delta_ns=1103974113 cpu_clock_tick_ns=1000000 (clock_getres rc=0 errno=0) ratio_permille=959 (needs 800..1000 + 1 tick)"
+                                     },
+                                     {
+                                         "spike":  "A",
+                                         "id":  "A3",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-a-1vcpu-run1.log",
+                                         "detail":  "invalid pid rejected rc=3 errno=0 (No error)"
+                                     },
+                                     {
+                                         "spike":  "A",
+                                         "id":  "A4",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-a-1vcpu-run1.log",
+                                         "detail":  "read after target exit fails errno=22 (Invalid argument) last_good_cpu_ns=11606189561"
+                                     },
+                                     {
+                                         "spike":  "B",
+                                         "id":  "B1",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-b-1vcpu-run1.log",
+                                         "detail":  "timer_create(cpu clock of pid 929816) rc=0 errno=0 (none)"
+                                     },
+                                     {
+                                         "spike":  "B",
+                                         "id":  "B2",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-b-1vcpu-run1.log",
+                                         "detail":  "relative arming: 20/20 pulses within 5000000000 ns watchdog (PASS needs all of \u003e= 20 trials)"
+                                     },
+                                     {
+                                         "spike":  "B",
+                                         "id":  "B2abs",
+                                         "verdict":  "INFO",
+                                         "log":  "spike-b-1vcpu-run1.log",
+                                         "detail":  "TIMER_ABSTIME arming: 20/20 pulses"
+                                     },
+                                     {
+                                         "spike":  "B",
+                                         "id":  "B6",
+                                         "verdict":  "INFO",
+                                         "log":  "spike-b-1vcpu-run1.log",
+                                         "detail":  "mode=rel n=20 overshoot_ns min=138016 p50=9364505 p99=18746489 max=18746489"
+                                     },
+                                     {
+                                         "spike":  "B",
+                                         "id":  "B6",
+                                         "verdict":  "INFO",
+                                         "log":  "spike-b-1vcpu-run1.log",
+                                         "detail":  "mode=abs n=20 overshoot_ns min=15135 p50=9240216 p99=17543987 max=17543987"
+                                     },
+                                     {
+                                         "spike":  "B",
+                                         "id":  "B3",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-b-1vcpu-run1.log",
+                                         "detail":  "second timer_create on same clock rc=-1 errno=11 (Resource temporarily unavailable)"
+                                     },
+                                     {
+                                         "spike":  "B",
+                                         "id":  "B4",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-b-1vcpu-run1.log",
+                                         "detail":  "timer_delete rc=0, re-create rc=0 errno=0"
+                                     },
+                                     {
+                                         "spike":  "B",
+                                         "id":  "B5",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-b-1vcpu-run1.log",
+                                         "detail":  "disarmed timer: arm=0 disarm=0 pulse=none target_burn_ns=194101520"
+                                     },
+                                     {
+                                         "spike":  "C",
+                                         "id":  "C1",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-c-1vcpu-run1.log",
+                                         "detail":  "path=/proc/991256/ctl tids_found=3 tids_expected=3 (main + 2 workers) terminating_rc=3 (No such process)"
+                                     },
+                                     {
+                                         "spike":  "C",
+                                         "id":  "C2",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-c-1vcpu-run1.log",
+                                         "detail":  "demoted 3/3 threads to 1"
+                                     },
+                                     {
+                                         "spike":  "C",
+                                         "id":  "C3",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-c-1vcpu-run1.log",
+                                         "detail":  "restored 3 threads"
+                                     },
+                                     {
+                                         "spike":  "C-nonroot",
+                                         "id":  "C1",
+                                         "verdict":  "FAIL",
+                                         "log":  "spike-c-nonroot-1vcpu-run1.log",
+                                         "detail":  "cannot open /proc/1052696/{ctl,as}"
+                                     },
+                                     {
+                                         "spike":  "D",
+                                         "id":  "D1",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-d-1vcpu-run1.log",
+                                         "detail":  "create_handle=1 death_handle=2"
+                                     },
+                                     {
+                                         "spike":  "D",
+                                         "id":  "D2",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-d-1vcpu-run1.log",
+                                         "detail":  "child=1134617 create_pulses=1 death_pulses=1 unrelated=0"
+                                     },
+                                     {
+                                         "spike":  "D",
+                                         "id":  "D3",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-d-1vcpu-run1.log",
+                                         "detail":  "after delete (rc 0,0): child=1138713 pulses create=0 death=0 unrelated=0"
+                                     }
+                                 ]
+                 },
+                 {
+                     "tag":  "1vcpu-run2",
+                     "vcpus":  1,
+                     "results":  [
+                                     {
+                                         "spike":  "A",
+                                         "id":  "A1",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-a-1vcpu-run2.log",
+                                         "detail":  "clock_getcpuclockid(1175576) rc=0 errno=0 (No error) clockid=1075314688"
+                                     },
+                                     {
+                                         "spike":  "A",
+                                         "id":  "A2",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-a-1vcpu-run2.log",
+                                         "detail":  "samples=12 wall_span_ns=1163329854 (must be \u003e 1000000000) cpu_delta_ns=1126731838 cpu_clock_tick_ns=1000000 (clock_getres rc=0 errno=0) ratio_permille=968 (needs 800..1000 + 1 tick)"
+                                     },
+                                     {
+                                         "spike":  "A",
+                                         "id":  "A3",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-a-1vcpu-run2.log",
+                                         "detail":  "invalid pid rejected rc=3 errno=0 (No error)"
+                                     },
+                                     {
+                                         "spike":  "A",
+                                         "id":  "A4",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-a-1vcpu-run2.log",
+                                         "detail":  "read after target exit fails errno=22 (Invalid argument) last_good_cpu_ns=11626548738"
+                                     },
+                                     {
+                                         "spike":  "B",
+                                         "id":  "B1",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-b-1vcpu-run2.log",
+                                         "detail":  "timer_create(cpu clock of pid 1237016) rc=0 errno=0 (none)"
+                                     },
+                                     {
+                                         "spike":  "B",
+                                         "id":  "B2",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-b-1vcpu-run2.log",
+                                         "detail":  "relative arming: 20/20 pulses within 5000000000 ns watchdog (PASS needs all of \u003e= 20 trials)"
+                                     },
+                                     {
+                                         "spike":  "B",
+                                         "id":  "B2abs",
+                                         "verdict":  "INFO",
+                                         "log":  "spike-b-1vcpu-run2.log",
+                                         "detail":  "TIMER_ABSTIME arming: 20/20 pulses"
+                                     },
+                                     {
+                                         "spike":  "B",
+                                         "id":  "B6",
+                                         "verdict":  "INFO",
+                                         "log":  "spike-b-1vcpu-run2.log",
+                                         "detail":  "mode=rel n=20 overshoot_ns min=45146 p50=9531199 p99=10149820 max=10149820"
+                                     },
+                                     {
+                                         "spike":  "B",
+                                         "id":  "B6",
+                                         "verdict":  "INFO",
+                                         "log":  "spike-b-1vcpu-run2.log",
+                                         "detail":  "mode=abs n=20 overshoot_ns min=12637 p50=8183282 p99=10438580 max=10438580"
+                                     },
+                                     {
+                                         "spike":  "B",
+                                         "id":  "B3",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-b-1vcpu-run2.log",
+                                         "detail":  "second timer_create on same clock rc=-1 errno=11 (Resource temporarily unavailable)"
+                                     },
+                                     {
+                                         "spike":  "B",
+                                         "id":  "B4",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-b-1vcpu-run2.log",
+                                         "detail":  "timer_delete rc=0, re-create rc=0 errno=0"
+                                     },
+                                     {
+                                         "spike":  "B",
+                                         "id":  "B5",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-b-1vcpu-run2.log",
+                                         "detail":  "disarmed timer: arm=0 disarm=0 pulse=none target_burn_ns=192548939"
+                                     },
+                                     {
+                                         "spike":  "C",
+                                         "id":  "C1",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-c-1vcpu-run2.log",
+                                         "detail":  "path=/proc/1298456/ctl tids_found=3 tids_expected=3 (main + 2 workers) terminating_rc=3 (No such process)"
+                                     },
+                                     {
+                                         "spike":  "C",
+                                         "id":  "C2",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-c-1vcpu-run2.log",
+                                         "detail":  "demoted 3/3 threads to 1"
+                                     },
+                                     {
+                                         "spike":  "C",
+                                         "id":  "C3",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-c-1vcpu-run2.log",
+                                         "detail":  "restored 3 threads"
+                                     },
+                                     {
+                                         "spike":  "C-nonroot",
+                                         "id":  "C1",
+                                         "verdict":  "FAIL",
+                                         "log":  "spike-c-nonroot-1vcpu-run2.log",
+                                         "detail":  "cannot open /proc/1359896/{ctl,as}"
+                                     },
+                                     {
+                                         "spike":  "D",
+                                         "id":  "D1",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-d-1vcpu-run2.log",
+                                         "detail":  "create_handle=1 death_handle=2"
+                                     },
+                                     {
+                                         "spike":  "D",
+                                         "id":  "D2",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-d-1vcpu-run2.log",
+                                         "detail":  "child=1441817 create_pulses=1 death_pulses=1 unrelated=0"
+                                     },
+                                     {
+                                         "spike":  "D",
+                                         "id":  "D3",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-d-1vcpu-run2.log",
+                                         "detail":  "after delete (rc 0,0): child=1445913 pulses create=0 death=0 unrelated=0"
+                                     }
+                                 ]
+                 },
+                 {
+                     "tag":  "1vcpu-run3",
+                     "vcpus":  1,
+                     "results":  [
+                                     {
+                                         "spike":  "A",
+                                         "id":  "A1",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-a-1vcpu-run3.log",
+                                         "detail":  "clock_getcpuclockid(1482776) rc=0 errno=0 (No error) clockid=1075314688"
+                                     },
+                                     {
+                                         "spike":  "A",
+                                         "id":  "A2",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-a-1vcpu-run3.log",
+                                         "detail":  "samples=12 wall_span_ns=1168041055 (must be \u003e 1000000000) cpu_delta_ns=1126747651 cpu_clock_tick_ns=1000000 (clock_getres rc=0 errno=0) ratio_permille=964 (needs 800..1000 + 1 tick)"
+                                     },
+                                     {
+                                         "spike":  "A",
+                                         "id":  "A3",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-a-1vcpu-run3.log",
+                                         "detail":  "invalid pid rejected rc=3 errno=0 (No error)"
+                                     },
+                                     {
+                                         "spike":  "A",
+                                         "id":  "A4",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-a-1vcpu-run3.log",
+                                         "detail":  "read after target exit fails errno=22 (Invalid argument) last_good_cpu_ns=11597939071"
+                                     },
+                                     {
+                                         "spike":  "B",
+                                         "id":  "B1",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-b-1vcpu-run3.log",
+                                         "detail":  "timer_create(cpu clock of pid 1544216) rc=0 errno=0 (none)"
+                                     },
+                                     {
+                                         "spike":  "B",
+                                         "id":  "B2",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-b-1vcpu-run3.log",
+                                         "detail":  "relative arming: 20/20 pulses within 5000000000 ns watchdog (PASS needs all of \u003e= 20 trials)"
+                                     },
+                                     {
+                                         "spike":  "B",
+                                         "id":  "B2abs",
+                                         "verdict":  "INFO",
+                                         "log":  "spike-b-1vcpu-run3.log",
+                                         "detail":  "TIMER_ABSTIME arming: 20/20 pulses"
+                                     },
+                                     {
+                                         "spike":  "B",
+                                         "id":  "B6",
+                                         "verdict":  "INFO",
+                                         "log":  "spike-b-1vcpu-run3.log",
+                                         "detail":  "mode=rel n=20 overshoot_ns min=117161 p50=9471939 p99=10407290 max=10407290"
+                                     },
+                                     {
+                                         "spike":  "B",
+                                         "id":  "B6",
+                                         "verdict":  "INFO",
+                                         "log":  "spike-b-1vcpu-run3.log",
+                                         "detail":  "mode=abs n=20 overshoot_ns min=101220 p50=8915174 p99=10313258 max=10313258"
+                                     },
+                                     {
+                                         "spike":  "B",
+                                         "id":  "B3",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-b-1vcpu-run3.log",
+                                         "detail":  "second timer_create on same clock rc=-1 errno=11 (Resource temporarily unavailable)"
+                                     },
+                                     {
+                                         "spike":  "B",
+                                         "id":  "B4",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-b-1vcpu-run3.log",
+                                         "detail":  "timer_delete rc=0, re-create rc=0 errno=0"
+                                     },
+                                     {
+                                         "spike":  "B",
+                                         "id":  "B5",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-b-1vcpu-run3.log",
+                                         "detail":  "disarmed timer: arm=0 disarm=0 pulse=none target_burn_ns=191990772"
+                                     },
+                                     {
+                                         "spike":  "C",
+                                         "id":  "C1",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-c-1vcpu-run3.log",
+                                         "detail":  "path=/proc/1605656/ctl tids_found=3 tids_expected=3 (main + 2 workers) terminating_rc=3 (No such process)"
+                                     },
+                                     {
+                                         "spike":  "C",
+                                         "id":  "C2",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-c-1vcpu-run3.log",
+                                         "detail":  "demoted 3/3 threads to 1"
+                                     },
+                                     {
+                                         "spike":  "C",
+                                         "id":  "C3",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-c-1vcpu-run3.log",
+                                         "detail":  "restored 3 threads"
+                                     },
+                                     {
+                                         "spike":  "C-nonroot",
+                                         "id":  "C1",
+                                         "verdict":  "FAIL",
+                                         "log":  "spike-c-nonroot-1vcpu-run3.log",
+                                         "detail":  "cannot open /proc/1667096/{ctl,as}"
+                                     },
+                                     {
+                                         "spike":  "D",
+                                         "id":  "D1",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-d-1vcpu-run3.log",
+                                         "detail":  "create_handle=1 death_handle=2"
+                                     },
+                                     {
+                                         "spike":  "D",
+                                         "id":  "D2",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-d-1vcpu-run3.log",
+                                         "detail":  "child=1749017 create_pulses=1 death_pulses=1 unrelated=0"
+                                     },
+                                     {
+                                         "spike":  "D",
+                                         "id":  "D3",
+                                         "verdict":  "PASS",
+                                         "log":  "spike-d-1vcpu-run3.log",
+                                         "detail":  "after delete (rc 0,0): child=1753113 pulses create=0 death=0 unrelated=0"
+                                     }
+                                 ]
+                 }
+             ],
+    "criteria":  {
+                     "A1":  {
+                                "run1":  "PASS",
+                                "run2":  "PASS",
+                                "run3":  "PASS",
+                                "overall":  "PASS"
+                            },
+                     "A2":  {
+                                "run1":  "PASS",
+                                "run2":  "PASS",
+                                "run3":  "PASS",
+                                "overall":  "PASS"
+                            },
+                     "A3":  {
+                                "run1":  "PASS",
+                                "run2":  "PASS",
+                                "run3":  "PASS",
+                                "overall":  "PASS"
+                            },
+                     "A4":  {
+                                "run1":  "PASS",
+                                "run2":  "PASS",
+                                "run3":  "PASS",
+                                "overall":  "PASS"
+                            },
+                     "B1":  {
+                                "run1":  "PASS",
+                                "run2":  "PASS",
+                                "run3":  "PASS",
+                                "overall":  "PASS"
+                            },
+                     "B2":  {
+                                "run1":  "PASS",
+                                "run2":  "PASS",
+                                "run3":  "PASS",
+                                "overall":  "PASS"
+                            },
+                     "B3":  {
+                                "run1":  "PASS",
+                                "run2":  "PASS",
+                                "run3":  "PASS",
+                                "overall":  "PASS"
+                            },
+                     "B4":  {
+                                "run1":  "PASS",
+                                "run2":  "PASS",
+                                "run3":  "PASS",
+                                "overall":  "PASS"
+                            },
+                     "B5":  {
+                                "run1":  "PASS",
+                                "run2":  "PASS",
+                                "run3":  "PASS",
+                                "overall":  "PASS"
+                            },
+                     "C1":  {
+                                "run1":  "PASS",
+                                "run2":  "PASS",
+                                "run3":  "PASS",
+                                "overall":  "PASS"
+                            },
+                     "C2":  {
+                                "run1":  "PASS",
+                                "run2":  "PASS",
+                                "run3":  "PASS",
+                                "overall":  "PASS"
+                            },
+                     "C3":  {
+                                "run1":  "PASS",
+                                "run2":  "PASS",
+                                "run3":  "PASS",
+                                "overall":  "PASS"
+                            },
+                     "D1":  {
+                                "run1":  "PASS",
+                                "run2":  "PASS",
+                                "run3":  "PASS",
+                                "overall":  "PASS"
+                            },
+                     "D2":  {
+                                "run1":  "PASS",
+                                "run2":  "PASS",
+                                "run3":  "PASS",
+                                "overall":  "PASS"
+                            },
+                     "D3":  {
+                                "run1":  "PASS",
+                                "run2":  "PASS",
+                                "run3":  "PASS",
+                                "overall":  "PASS"
+                            },
+                     "C4":  {
+                                "status":  "RECORDED (not pass/fail)",
+                                "observed":  "non-root (uid 1000) open(/proc/\u003cpid\u003e/ctl) and open(/proc/\u003cpid\u003e/as) of a root-owned hog fail with errno=1 (EPERM); SchedSet itself was not reached because the spike stops at C1 FAIL in the non-root run"
+                            },
+                     "B6":  {
+                                "status":  "RECORDED (not pass/fail)",
+                                "observed":  "relative overshoot p50 9.36/9.53/9.47 ms, max 18.7/10.1/10.4 ms; absolute p50 9.24/8.18/8.92 ms (runs 1/2/3), 20 ms budget, 1 vCPU, NEM"
+                            }
+                 },
+    "gate_status_by_rules":  "All pre-registered criteria A1-A4, B1-B5, C1-C3, D1-D3 PASS in 3/3 complete runs in the evaluated environment; see gate-summary.md for caveats"
+}

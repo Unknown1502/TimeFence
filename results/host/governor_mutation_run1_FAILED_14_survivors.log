@@ -1,0 +1,47 @@
+BASELINE PASS (unmutated test_governor builds and passes)
+KILLED       restore: saved priority replaced by the low priority (exit 1)
+SURVIVED     restore: saved policy ignored (policy 0)
+KILLED       restore: last saved thread skipped (exit 1)
+SURVIVED     restore: nsaved not cleared
+KILLED       restore: member stays marked enforced (exit 1)
+KILLED       restore: partition stays marked enforced (exit 1)
+KILLED       restore: hard/adaptive test inverted (exit 1)
+SURVIVED     restore: restores counter not incremented
+KILLED       restore: failures not counted (set_sched) (exit 1)
+KILLED       restore: shutdown skips restore_part (exit 1)
+KILLED       restore: window roll does not restore (exit 1)
+KILLED       restore: remove-partition does not restore first (exit 1)
+SURVIVED     enforce: mode captured from live mode not enforcement
+KILLED       enforce: enforced_mode never recorded (exit 1)
+SURVIVED     enforce: already-enforced members re-enforced
+KILLED       enforce: member timer not disarmed (exit 1)
+KILLED       enforce: member not marked enforced (exit 1)
+SURVIVED     enforce: enforcements counter not incremented
+SURVIVED     enforce: stop failure not counted
+SURVIVED     enforce: stop failure still marks enforced
+KILLED       demote: thread-table overflow check off by one (exit 1)
+KILLED       demote: leaked thread test < instead of <= (exit 1)
+KILLED       demote: original priority overwritten on re-demote (exit 1)
+SURVIVED     demote: failed demotion keeps the saved slot
+KILLED       demote: tid match inverted (exit 1)
+KILLED       demote: saved priority not recorded (exit 1)
+SURVIVED     demote: leak counter not incremented (re-raise)
+KILLED       demote: enforce pass reports leaks (exit 1)
+KILLED       leak scan: interval window/4 -> window/2 (exit 1)
+INVALID      leak scan: hard-mode partitions scanned as well (does not compile)
+SURVIVED     evaluate: new members of an enforced partition not enforced
+KILLED       evaluate: arm share ignores member count (exit 1)
+KILLED       evaluate: empty partition keeps enforced flag (exit 1)
+KILLED       observe: exited member not dropped (exit 1)
+SURVIVED     observe: exited member CPU clock not released
+KILLED       on_exit: member slot not freed (exit 1)
+SURVIVED     remove: member slots not freed
+KILLED       join: pid < 2 accepted (exit 1)
+KILLED       join: governor's own pid accepted (exit 1)
+INVALID      join: unreadable CPU clock accepted (does not compile)
+INVALID      join: idle partition window not restarted (does not compile)
+SURVIVED     init: tick bound removed
+KILLED       deadline: leak deadline ignored (exit 1)
+KILLED       timer: idle partitions are rolled too (exit 1)
+SUMMARY mutants=44 killed=27 equivalent=0 survived=14 invalid=3 not_applied=0 equiv_killed=0 expected=44
+exit=0

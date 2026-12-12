@@ -1,0 +1,42 @@
+busy_rep1  guest_start=2026-12-10T09:17:07.834Z host_driver_start=2026-12-10T09:15:56Z  guest_minus_host_s=71.8 (includes ssh connect latency of a few s)
+    mono_pulse_1000us    epsilon_us  n=39  min=14  p50=32  max=138
+    mono_pulse_2500us    epsilon_us  n=39  min=17  p50=61  max=128
+    mono_pulse_5000us    epsilon_us  n=39  min=11  p50=35  max=138
+    mono_pulse_10000us   epsilon_us  n=39  min=22  p50=70  max=116
+    mono_pulse_25000us   epsilon_us  n=39  min=35  p50=46  max=12640
+    mono_pulse_50000us   epsilon_us  n=39  min=42  p50=48  max=94
+busy_rep2  guest_start=2026-12-10T09:17:41.745Z host_driver_start=2026-12-10T09:16:30Z  guest_minus_host_s=71.7 (includes ssh connect latency of a few s)
+    mono_pulse_1000us    epsilon_us  n=39  min=12  p50=34  max=83
+    mono_pulse_2500us    epsilon_us  n=39  min=15  p50=49  max=106
+    mono_pulse_5000us    epsilon_us  n=39  min=17  p50=44  max=77
+    mono_pulse_10000us   epsilon_us  n=39  min=27  p50=45  max=117
+    mono_pulse_25000us   epsilon_us  n=39  min=35  p50=71  max=126
+    mono_pulse_50000us   epsilon_us  n=39  min=39  p50=51  max=100
+busy_rep3  guest_start=2026-12-10T09:18:15.632Z host_driver_start=2026-12-10T09:17:04Z  guest_minus_host_s=71.6 (includes ssh connect latency of a few s)
+    mono_pulse_1000us    epsilon_us  n=39  min=14  p50=41  max=89
+    mono_pulse_2500us    epsilon_us  n=39  min=23  p50=52  max=262
+    mono_pulse_5000us    epsilon_us  n=39  min=13  p50=44  max=134
+    mono_pulse_10000us   epsilon_us  n=39  min=24  p50=71  max=133
+    mono_pulse_25000us   epsilon_us  n=39  min=36  p50=63  max=124
+    mono_pulse_50000us   epsilon_us  n=39  min=40  p50=72  max=152
+idle_rep1  guest_start=2026-12-10T09:16:55.905Z host_driver_start=2026-12-10T09:15:44Z  guest_minus_host_s=71.9 (includes ssh connect latency of a few s)
+    mono_pulse_1000us    epsilon_us  n=39  min=14  p50=46  max=131
+    mono_pulse_2500us    epsilon_us  n=39  min=23  p50=53  max=129
+    mono_pulse_5000us    epsilon_us  n=39  min=43  p50=51  max=140
+    mono_pulse_10000us   epsilon_us  n=39  min=45  p50=78  max=157
+    mono_pulse_25000us   epsilon_us  n=39  min=44  p50=68  max=171
+    mono_pulse_50000us   epsilon_us  n=39  min=44  p50=71  max=119
+idle_rep2  guest_start=2026-12-10T09:17:29.777Z host_driver_start=2026-12-10T09:16:18Z  guest_minus_host_s=71.8 (includes ssh connect latency of a few s)
+    mono_pulse_1000us    epsilon_us  n=39  min=10  p50=39  max=227
+    mono_pulse_2500us    epsilon_us  n=39  min=10  p50=13  max=60
+    mono_pulse_5000us    epsilon_us  n=39  min=11  p50=50  max=127
+    mono_pulse_10000us   epsilon_us  n=39  min=37  p50=50  max=202
+    mono_pulse_25000us   epsilon_us  n=39  min=42  p50=47  max=131
+    mono_pulse_50000us   epsilon_us  n=39  min=41  p50=71  max=170
+idle_rep3  guest_start=2026-12-10T09:18:03.695Z host_driver_start=2026-12-10T09:16:52Z  guest_minus_host_s=71.7 (includes ssh connect latency of a few s)
+    mono_pulse_1000us    epsilon_us  n=39  min=10  p50=14  max=126
+    mono_pulse_2500us    epsilon_us  n=39  min=10  p50=19  max=227
+    mono_pulse_5000us    epsilon_us  n=39  min=14  p50=54  max=222
+    mono_pulse_10000us   epsilon_us  n=39  min=41  p50=66  max=184
+    mono_pulse_25000us   epsilon_us  n=39  min=44  p50=83  max=216
+    mono_pulse_50000us   epsilon_us  n=39  min=36  p50=74  max=136

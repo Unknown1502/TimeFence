@@ -1,0 +1,5 @@
+[timefenced 3854.525] own priority=40/policy 2
+[timefenced 3854.526] started: no partitions, no members; online CPUs=1
+[timefenced 3854.526] clock tick ns=1000000
+[timefenced 3869.480] shutdown: restore failures=0
+[timefenced 3869.480] stats: pulses=97 enforcements=97 restores=97 leaks=0 platform_errors=0 cpu_ns=46950133

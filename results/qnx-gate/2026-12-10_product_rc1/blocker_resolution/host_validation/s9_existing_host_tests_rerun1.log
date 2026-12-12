@@ -1,0 +1,10 @@
+s9 existing host tests re-run at 2026-12-10T13:41:07Z (repo files are read, not modified; mutation script works on a scratch copy)
+== tests/scripts/test_s9_eval.sh
+test_s9_eval: 23 checks, 0 failures
+== tests/host/mutation_check_s9_eval.sh
+KILLED:   numeric check disabled
+KILLED:   numeric check accepts letters
+KILLED:   required key demoted_seen not required
+KILLED:   required key part_consumed_ns not required
+KILLED:   escape threshold prio > 1  ->  > 30
+s9_eval mutation: 14 mutants, 14 killed, 0 not killed

@@ -1,0 +1,240 @@
+# run5: QEMU installation evidence (user-authorised: apt-get update; apt-get install --no-install-recommends qemu-system-x86)
+# started: 2026-12-08T13:38:38Z
+
+## 1. PRE-INSTALL VERIFICATION (read-only)
+--- /etc/os-release
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+VERSION_ID="24.04"
+VERSION_CODENAME=noble
+--- uname
+Linux 6.6.87.2-microsoft-standard-WSL2 x86_64 GNU/Linux
+--- user
+uid=1000(kinwise) gid=1000(kinwise) groups=1000(kinwise),27(sudo),993(kvm)
+--- sudo -n true (passwordless check)
+exit=0
+--- /dev/kvm
+crw-rw---- 1 root kvm 10, 232 Dec  8 13:38 /dev/kvm
+KVM ACCESS: PASS
+--- disk
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   11G  945G   2% /
+--- existing qemu binaries
+ls: cannot access '/usr/bin/qemu*': No such file or directory
+qemu-system-x86_64: not on PATH
+--- dpkg qemu packages installed
+(end list)
+--- package manager state
+dpkg --audit exit=0
+no apt/dpkg process running
+/var/lib/apt/lists/lock
+/var/lib/dpkg/lock-frontend
+E: Could not open lock file /var/lib/dpkg/lock-frontend - open (13: Permission denied)
+E: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), are you root?
+apt-get check exit=100
+--- apt sources (read-only listing)
+nodesource.sources
+ubuntu.sources
+Types: deb
+URIs: https://deb.nodesource.com/node_20.x
+Suites: nodistro
+Types: deb
+URIs: http://archive.ubuntu.com/ubuntu/
+Suites: noble noble-updates noble-backports
+Types: deb
+URIs: http://security.ubuntu.com/ubuntu/
+Suites: noble-security
+--- QNX configuration untouched check
+ls: cannot access '/home/kinwise/qnx800': No such file or directory
+ls: cannot access '/home/kinwise/.qnx': No such file or directory
+
+## 2. sudo apt-get update   (2026-12-08T13:38:50Z)
+Hit:1 https://deb.nodesource.com/node_20.x nodistro InRelease
+Hit:2 http://archive.ubuntu.com/ubuntu noble InRelease
+Get:3 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+Get:4 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+Get:5 http://archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+Get:6 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1307 kB]
+Get:7 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1549 kB]
+Get:8 http://archive.ubuntu.com/ubuntu noble-updates/main Translation-en [329 kB]
+Get:9 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Components [181 kB]
+Get:10 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1757 kB]
+Get:11 http://archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [363 kB]
+Get:12 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Components [388 kB]
+Get:13 http://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2082 kB]
+Get:14 http://security.ubuntu.com/ubuntu noble-security/main Translation-en [257 kB]
+Get:15 http://security.ubuntu.com/ubuntu noble-security/main amd64 Components [46.4 kB]
+Get:16 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1286 kB]
+Get:17 http://archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [471 kB]
+Get:18 http://archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.7 kB]
+Get:19 http://archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [14.9 kB]
+Get:20 http://archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Components [940 B]
+Get:21 http://archive.ubuntu.com/ubuntu noble-backports/main amd64 Components [5748 B]
+Get:22 http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+Get:23 http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 Components [12.6 kB]
+Get:24 http://security.ubuntu.com/ubuntu noble-security/universe Translation-en [272 kB]
+Get:25 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Components [76.8 kB]
+Get:26 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1979 kB]
+Get:27 http://security.ubuntu.com/ubuntu noble-security/restricted Translation-en [451 kB]
+Get:28 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+Get:29 http://security.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.5 kB]
+Fetched 13.4 MB in 3s (3986 kB/s)
+Reading package lists...
+apt-get update EXIT CODE: 0
+
+## 3a. re-simulation after update (changes nothing)   (2026-12-08T13:39:11Z)
+0 upgraded, 25 newly installed, 0 to remove and 126 not upgraded. Inst libnl-3-200 Inst libnl-route-3-200 Inst libibverbs1 Inst libnuma1 Inst libusb-1.0-0 Inst acl Inst ipxe-qemu Inst libaio1t64 Inst libasound2-data Inst libasound2t64 Inst libbrlapi0.8 Inst libpcsclite1 Inst libcacard0 Inst libdaxctl1 Inst libndctl6 Inst libpmem1 Inst librdmacm1t64 Inst libslirp0 Inst liburing2 Inst libusbredirparser1t64 Inst qemu-system-common Inst qemu-system-data Inst libfdt1 Inst seabios Inst qemu-system-x86 
+NEW package count in simulation: 25
+
+## 3b. sudo apt-get install --no-install-recommends qemu-system-x86   (2026-12-08T13:39:13Z)
+## (no -y flag; stdin is whatever the harness provides)
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  acl ipxe-qemu libaio1t64 libasound2-data libasound2t64 libbrlapi0.8
+  libcacard0 libdaxctl1 libfdt1 libibverbs1 libndctl6 libnl-3-200
+  libnl-route-3-200 libnuma1 libpcsclite1 libpmem1 librdmacm1t64 libslirp0
+  liburing2 libusb-1.0-0 libusbredirparser1t64 qemu-system-common
+  qemu-system-data seabios
+Suggested packages:
+  alsa-utils libasound2-plugins pcscd samba vde2
+Recommended packages:
+  alsa-ucm-conf alsa-topology-conf ibverbs-providers qemu-utils
+  ipxe-qemu-256k-compat-efi-roms ovmf qemu-system-gui
+  qemu-system-modules-spice qemu-system-modules-opengl qemu-block-extra
+  cpu-checker
+The following NEW packages will be installed:
+  acl ipxe-qemu libaio1t64 libasound2-data libasound2t64 libbrlapi0.8
+  libcacard0 libdaxctl1 libfdt1 libibverbs1 libndctl6 libnl-3-200
+  libnl-route-3-200 libnuma1 libpcsclite1 libpmem1 librdmacm1t64 libslirp0
+  liburing2 libusb-1.0-0 libusbredirparser1t64 qemu-system-common
+  qemu-system-data qemu-system-x86 seabios
+0 upgraded, 25 newly installed, 0 to remove and 126 not upgraded.
+Need to get 17.3 MB of archives.
+After this operation, 86.8 MB of additional disk space will be used.
+Do you want to continue? [Y/n] Abort.
+apt-get install EXIT CODE: 1
+
+## 4. STATE AFTER THE ABORTED INSTALL   (2026-12-08T13:39:52Z)
+--- dpkg -s qemu-system-x86
+dpkg-query: package 'qemu-system-x86' is not installed and no information is available
+Use dpkg --info (= dpkg-deb --info) to examine archive files.
+exit=1
+--- command -v qemu-system-x86_64
+exit=1
+--- qemu/support packages present (expect none)
+(end)
+--- dpkg --audit
+exit=0
+--- KVM
+KVM ACCESS: PASS
+
+## 5. SCRIPT CHECKS THAT NEED NO QNX SDK OR GUEST
+--- how each script depends on QEMU on the host (grep)
+scripts/run_qemu.sh:2:# Start / inspect / stop the QNX 8.0 x86_64 QEMU target with mkqnximage.
+scripts/run_qemu.sh:11:#   - --run=-h runs headless in the background; console output goes to output/qemu.out.
+scripts/run_qemu.sh:14:#   - QEMU images are supported on Ubuntu hosts only.
+scripts/run_qemu.sh:19:# Usage: scripts/run_qemu.sh start|ip|stop|options|log
+scripts/run_qemu.sh:20:#   TF_IMAGE_DIR       image directory (default ~/timefence-qemu). One image per directory.
+scripts/run_qemu.sh:27:die() { echo "run_qemu: $*" >&2; exit "${2:-2}"; }
+scripts/run_qemu.sh:33:dir="${TF_IMAGE_DIR:-$HOME/timefence-qemu}"
+scripts/run_qemu.sh:50:        echo "run_qemu: no guest IP after ${t}s (rc=$rc). The guest probably did not boot." >&2
+scripts/run_qemu.sh:51:        echo "          Look at $dir/output/qemu.out for the console output." >&2
+scripts/run_qemu.sh:59:    args=(--type=qemu --arch=x86_64)
+scripts/run_qemu.sh:77:    [[ -f output/qemu.out ]] || die "no output/qemu.out (only written for headless runs)" 1
+scripts/run_qemu.sh:78:    tail -n 50 output/qemu.out
+scripts/deploy_qemu.sh:8:# Usage: TF_TARGET=root@<ip> scripts/deploy_qemu.sh <file>...
+scripts/deploy_qemu.sh:21:die() { echo "deploy_qemu: $*" >&2; exit 2; }
+scripts/deploy_qemu.sh:23:[[ -n "${TF_TARGET:-}" ]] || die "set TF_TARGET=user@host (see scripts/run_qemu.sh ip)"
+tools/environment_check.py:5:QEMU/KVM. It never installs anything and never infers success: a check is
+tools/environment_check.py:25:              "qemu-system-x86_64", "qemu-img")
+tools/environment_check.py:41:    ap.add_argument("--image", help="path to a QNX QEMU disk/IFS image to check")
+tools/environment_check.py:108:    add("qemu", "mkqnximage", "PASS" if mk else "MISSING", mk or "not on PATH (source the SDP environment script)")
+tools/environment_check.py:123:        add("qemu", "image", "PASS" if os.path.isfile(args.image) else "MISSING", args.image)
+tools/environment_check.py:125:        add("qemu", "image", "SKIP", "no --image given")
+tools/environment_check.py:126:    add("qemu", "guest boot", "NOT TESTED", "this probe never starts a guest")
+--- syntax only (no execution): bash -n
+OK   scripts/build_host.sh
+OK   scripts/build_qnx.sh
+OK   scripts/deploy_qemu.sh
+OK   scripts/run_qemu.sh
+OK   scripts/validate_host.sh
+OK   tests/scripts/test_deploy_args.sh
+OK   tests/scripts/test_qnx_scripts_guards.sh
+OK   tests/host/mutation_check.sh
+--- syntax only: python ast.parse
+OK   tools/environment_check.py
+--- stub-based shell tests (stub ssh/scp/mkqnximage/qcc; shell logic only, not QNX evidence)
+PASS ident + -o options accepted (rc=0)
+PASS -o forwarded to both tools
+failures: 0
+test_deploy_args exit=0
+PASS build_qnx env set but no qcc (rc=2)
+PASS build_qnx refuses when the variant is not listed (rc=2)
+failures: 0
+test_qnx_scripts_guards exit=0
+--- tools/environment_check.py (read-only, prints to stdout; exit 2 = host-only is the expected result)
+tools  qemu-system-x86_64      MISSING  
+tools  qemu-img                MISSING  
+virt   /dev/kvm                PASS     read/write OK
+qnx    qcc                     MISSING  not on PATH and not under $QNX_HOST/usr/bin
+qemu   mkqnximage              MISSING  not on PATH (source the SDP environment script)
+qnx    ~/qnx800/qnxsdp-env.sh  MISSING  /home/kinwise/qnx800/qnxsdp-env.sh
+qnx    SDP install dirs        INFO     none of: /home/kinwise/qnx800, /opt/qnx800, /home/kinwise/qnxprojects
+qemu   image                   SKIP     no --image given
+qemu   guest boot              NOT TESTED this probe never starts a guest
+RESULT: HOST-ONLY (no working qcc)
+environment_check exit=2
+# finished: 2026-12-08T13:40:27Z  RESULT: update exit 0; install NOT completed (prompt abort, exit 1); nothing installed; QEMU guest readiness NOT ESTABLISHED
+
+## 6. PHASE 3 POST-INSTALL CHECK   (2026-12-08T13:46:10Z)
+--- dpkg -s qemu-system-x86
+dpkg-query: package 'qemu-system-x86' is not installed and no information is available
+exit=1
+--- command -v qemu-system-x86_64
+exit=1
+--- qemu-system-x86_64 --version
+/mnt/c/Users/prajw/AppData/Local/Temp/claude/s/648323374630/scratchpad/q6_phase3.sh: line 9: qemu-system-x86_64: command not found
+exit=127
+--- KVM
+KVM ACCESS: PASS
+crw-rw---- 1 root kvm 10, 232 Dec  8 13:45 /dev/kvm
+--- dpkg --audit
+exit=0
+--- apt/dpkg processes
+none
+--- packages installed today per /var/log/dpkg.log
+
+--- diff vs the 25 simulated packages (empty = identical)
+1,25c1
+< acl
+< ipxe-qemu
+< libaio1t64
+< libasound2-data
+< libasound2t64
+< libbrlapi0.8
+< libcacard0
+< libdaxctl1
+< libfdt1
+< libibverbs1
+< libndctl6
+< libnl-3-200
+< libnl-route-3-200
+< libnuma1
+< libpcsclite1
+< libpmem1
+< librdmacm1t64
+< libslirp0
+< liburing2
+< libusb-1.0-0
+< libusbredirparser1t64
+< qemu-system-common
+< qemu-system-data
+< qemu-system-x86
+< seabios
+---
+> 
+--- qemu-img / qemu-utils present? (must be absent)
+dpkg-query: no packages found matching qemu-utils
+qemu-img absent
+# phase3 check finished: 2026-12-08T13:46:17Z RESULT: qemu-system-x86 still NOT installed; waiting for the user's manual install

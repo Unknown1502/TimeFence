@@ -1,0 +1,7 @@
+== suite run=verify_adaptive_10s start=Fri Dec 11 14:52:35 UTC 2026 ==
+QNX timefence-qnx 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+uid=0(root) gid=0(root) groups=0(root)
+== scenario s1_adaptive ==
+RESULT S1_adaptive_victim_miss FAIL threshold="miss_permille <= 10 (25%/10ms)" measured="miss_permille=93 hog_util_pct=76.9 governor_cpu_pct=0.67"
+== suite run=verify_adaptive_10s end=Fri Dec 11 14:52:51 UTC 2026 ==
+SUITE_DONE

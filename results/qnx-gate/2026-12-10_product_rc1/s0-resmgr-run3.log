@@ -1,0 +1,91 @@
+QNX timefence-qnx 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+Wed Dec  9 16:57:27 UTC 2026
+uid=0(root) gid=0(root) groups=0(root)
+== daemon pid=6082585 alive? ==
+     pid tid name                         prio STATE          Blocked                     
+ 6082585   1 ./timefenced                  40r RECEIVE        1                           
+== nodes ==
+total 0
+crw-------  1 0 0 0,   1 2026-12-09 16:57 ctl
+cr--r--r--  1 0 0 0,   1 2026-12-09 16:57 events
+cr--r--r--  1 0 0 0,   1 2026-12-09 16:57 partitions
+== tf status ==
+timefenced: running
+rc=0
+== daemon priority after status (fixed-priority channel?) ==
+ 6082585   1 ./timefenced                  40r RECEIVE        1                           
+== tf create/show/modify ==
+OK created web
+rc=0
+OK created batch
+rc=0
+web budget=20.00% window_ns=100000000 mode=adaptive members=0 consumed_ns=0 budget_ns=20000000 windows=0 overruns=0 max_overshoot_ns=0 enforced=0 incomplete=0
+batch budget=30.00% window_ns=50000000 mode=hard members=0 consumed_ns=0 budget_ns=15000000 windows=0 overruns=0 max_overshoot_ns=0 enforced=0 incomplete=0
+rc=0
+web budget=20.00% window_ns=100000000 mode=adaptive members=0 consumed_ns=0 budget_ns=20000000 windows=0 overruns=0 max_overshoot_ns=0 enforced=0 incomplete=0
+rc=0
+OK modified web
+rc=0
+OK modified web
+rc=0
+OK modified web
+rc=0
+== rejected commands ==
+ERR already exists: web
+tf: command refused: File exists
+rc=1 (duplicate)
+ERR no space (table full or total budget > 100%): big
+tf: command refused: No space left on device
+rc=1 (over 100%)
+ERR out of range: budget must be a percent 0.01-100 (2 decimals), got '0'
+tf: command refused: Result too large
+rc=1 (zero budget)
+ERR out of range: tiny
+tf: command refused: Result too large
+rc=1 (window below floor)
+ERR invalid argument: pid must be a user process (not 0/1 and not the governor)
+tf: command refused: Invalid argument
+rc=1 (pid 1)
+ERR not found: no such process or CPU clock unreadable
+tf: command refused: No such file or directory
+rc=1 (no such pid)
+ERR not found: nosuch
+tf: command refused: No such file or directory
+rc=1
+usage: tf create <name> <pct> <window> [adaptive|hard] | modify <name> [budget=..] [window=..] [mode=..]
+       tf mode <name> adaptive|hard | join <name> <pid> | remove <name> | show [name]
+       tf events [--follow] [--max-seconds N] | run <name> -- <command> [args...] | status
+rc=2 (CLI arg validation)
+== raw ctl write of an overlong / NUL-less garbage line ==
+printf: write: Invalid argument
+rc=1 (two commands in one write)
+== non-root ==
+web budget=20.00% window_ns=100000000 mode=adaptive members=0 consumed_ns=0 budget_ns=20000000 windows=0 overruns=0 max_overshoot_ns=0 enforced=0 incomplete=0
+batch budget=30.00% window_ns=50000000 mode=hard members=0 consumed_ns=0 budget_ns=15000000 windows=0 overruns=0 max_overshoot_ns=0 enforced=0 incomplete=0
+rc=0
+tf: cannot open /dev/timefence/ctl: Permission denied (is timefenced running, and are you root?)
+rc=2 (must be refused)
+== daemon priority after many client messages ==
+ 6082585   1 ./timefenced                  40r RECEIVE        1                           
+== remove ==
+OK removed batch
+rc=0
+web budget=20.00% window_ns=100000000 mode=adaptive members=0 consumed_ns=0 budget_ns=20000000 windows=0 overruns=0 max_overshoot_ns=0 enforced=0 incomplete=0
+== events ==
+seq=1 t=1871495353349 ev=CREATE part=web pid=0 err=0 a=2000 b=100000000 c=0
+seq=2 t=1871497457486 ev=CREATE part=batch pid=0 err=0 a=3000 b=50000000 c=0
+seq=3 t=1871503783148 ev=MODIFY part=web pid=0 err=0 a=2500 b=200000000 c=0
+seq=4 t=1871508816819 ev=MODIFY part=web pid=0 err=0 a=2000 b=100000000 c=0
+seq=5 t=1871510622756 ev=MODIFY part=web pid=0 err=0 a=2000 b=100000000 c=0
+seq=6 t=1871575136148 ev=REMOVE part=batch pid=0 err=0 a=0 b=0 c=0
+== daemon log ==
+[timefenced 1869.467] own priority=40/policy 2
+[timefenced 1869.467] started: no partitions, no members; online CPUs=1
+[timefenced 1869.467] clock tick ns=1000000
+== stop daemon with SIGTERM ==
+-- log after TERM --
+[timefenced 1869.467] started: no partitions, no members; online CPUs=1
+[timefenced 1869.467] clock tick ns=1000000
+[timefenced 1871.582] shutdown: restore failures=0
+ls: /dev/timefence: No such file or directory
+== done ==

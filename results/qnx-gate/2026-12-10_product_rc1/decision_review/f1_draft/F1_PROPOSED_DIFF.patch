@@ -1,0 +1,191 @@
+--- a/include/timefence/governor.h
++++ b/include/timefence/governor.h
+@@ -47,6 +47,10 @@
+     int (*release)(void *ctx, int32_t pid);                    /* delete the member's timer */
+     int (*stop_proc)(void *ctx, int32_t pid);                  /* hard mode */
+     int (*cont_proc)(void *ctx, int32_t pid);
++    /* OPTIONAL (NULL allowed) and it must stay the LAST member: the host tests initialise this struct positionally.
++     * *out = time (ns) the CPU-time timer of pid still had left when arm_cpu() was last called for it (0 = it had already
++     * expired, or it was not armed). EAGAIN = unknown. DIAGNOSTIC ONLY: no enforcement decision may depend on it. */
++    int (*arm_prev_ns)(void *ctx, int32_t pid, tf_ns_t *out);
+ } tf_platform_t;
+ 
+ typedef enum {
+@@ -61,7 +65,9 @@
+     TF_EV_RESTORE, /* a=threads restored b=failures */
+     TF_EV_WINDOW,  /* a=consumed_ns b=budget_ns c=flags (1 incomplete, 2 overrun) */
+     TF_EV_LEAK,    /* pid; a=tid b=1 if the thread re-raised its priority, 0 if it is new */
+-    TF_EV_ERROR    /* err = errno of a failed platform call; a = operation code */
++    TF_EV_ERROR,   /* err = errno of a failed platform call; a = operation code */
++    TF_EV_REARM    /* diagnostic: a budget timer was re-armed although the previous arm had expired and its pulse was not yet
++                    * handled. a=new share_ns b=remaining ns of the previous arm (0) c=1 */
+ } tf_ev_kind_t;
+ 
+ typedef struct {
+@@ -86,6 +92,7 @@
+     int32_t pid;
+     uint32_t nsaved;
+     uint32_t truncated; /* threads beyond TF_MAX_SAVED_TIDS: not demoted */
++    bool arm_outstanding; /* diagnostic: armed, and no budget pulse handled since */
+     tf_saved_t saved[TF_MAX_SAVED_TIDS];
+ } tf_gmember_t;
+ 
+@@ -106,6 +113,9 @@
+     tf_event_t ring[TF_EV_RING];
+     uint64_t next_seq;
+     uint64_t pulses, enforcements, restores, leaks, platform_errors;
++    /* diagnostic counters (never read by a decision): arm calls; re-arms while the previous arm's pulse was still
++     * unhandled; the subset where that previous arm had already expired; pulses handled with no outstanding arm */
++    uint64_t arms, rearms_outstanding, rearms_expired, pulses_unarmed;
+ } tf_gov_t;
+ 
+ /* tick_ns: resolution of the CPU-time clock (also the enforcement threshold epsilon and the floor
+--- a/src/core/governor.c
++++ b/src/core/governor.c
+@@ -33,6 +33,8 @@
+         return "LEAK";
+     case TF_EV_ERROR:
+         return "ERROR";
++    case TF_EV_REARM:
++        return "REARM";
+     case TF_EV_NONE:
+         break;
+     }
+@@ -243,6 +245,7 @@
+             continue;
+         }
+         (void)g->plat.arm_cpu(g->plat.ctx, m->pid, 0);
++        m->arm_outstanding = false; /* disarmed: no pulse is expected any more */
+         if (gp->enforced_mode == TF_MODE_HARD) {
+             int rc = g->plat.stop_proc(g->plat.ctx, m->pid);
+             if (rc != 0) {
+@@ -370,10 +373,23 @@
+     for (int i = 0; i < TF_MAX_MEMBERS; i++) {
+         tf_gmember_t *m = &gp->members[i];
+         if (m->in_use) {
++            bool was_outstanding = m->arm_outstanding;
+             int rc = g->plat.arm_cpu(g->plat.ctx, m->pid, share);
++            g->arms++;
+             if (rc != 0) {
+                 err_event(g, part, m->pid, OP_ARM, rc);
++                continue; /* arm state unknown: leave the diagnostic flag as it was */
+             }
++            if (was_outstanding) {
++                tf_ns_t prev = 0;
++                bool known = g->plat.arm_prev_ns != NULL && g->plat.arm_prev_ns(g->plat.ctx, m->pid, &prev) == 0;
++                g->rearms_outstanding++;
++                if (known && prev == 0) {
++                    g->rearms_expired++;
++                    emit(g, TF_EV_REARM, part, m->pid, 0, share, 0, 1);
++                }
++            }
++            m->arm_outstanding = true;
+         }
+     }
+ }
+@@ -551,6 +567,13 @@
+         return TF_ENOENT; /* stale pulse for a process that left */
+     }
+     g->pulses++;
++    tf_gmember_t *bm = gm_find(&g->parts[part], pid);
++    if (bm != NULL) {
++        if (!bm->arm_outstanding) {
++            g->pulses_unarmed++; /* a pulse nobody is waiting for: stale after a disarm, or a duplicate */
++        }
++        bm->arm_outstanding = false;
++    }
+     observe_all(g, part);
+     const tf_partition_t *p = tf_acct_get(&g->acct, part);
+     emit(g, TF_EV_PULSE, part, pid, 0, tf_acct_consumed(p), p->budget_ns, 0);
+@@ -645,6 +668,7 @@
+             for (int k = 0; k < TF_MAX_MEMBERS; k++) {
+                 if (g->parts[i].members[k].in_use) {
+                     (void)g->plat.arm_cpu(g->plat.ctx, g->parts[i].members[k].pid, 0);
++                    g->parts[i].members[k].arm_outstanding = false;
+                 }
+             }
+         }
+--- a/src/qnx/platform_qnx.h
++++ b/src/qnx/platform_qnx.h
+@@ -13,6 +13,8 @@
+     int pid;
+     timer_t timer;
+     int used;
++    long long last_prev_ns; /* remaining time reported by the last timer_settime() on this timer */
++    int last_prev_valid;
+ } tfq_timer_t;
+ 
+ typedef struct {
+--- a/src/qnx/platform_qnx.c
++++ b/src/qnx/platform_qnx.c
+@@ -159,17 +159,30 @@
+         t->pid = (int)pid;
+         t->used = 1;
+     }
+-    struct itimerspec it;
++    struct itimerspec it, old;
+     memset(&it, 0, sizeof it);
++    memset(&old, 0, sizeof old);
+     it.it_value.tv_sec = (time_t)(rel_ns / TF_NS_PER_S);
+     it.it_value.tv_nsec = (long)(rel_ns % TF_NS_PER_S);
+     errno = 0;
+-    if (timer_settime(t->timer, 0, &it, NULL) != 0) {
++    if (timer_settime(t->timer, 0, &it, &old) != 0) {
+         static int seen_set;
+         int e = errno != 0 ? errno : EINVAL;
+         diag_once(&seen_set, "arm:timer_settime", e);
+         return e;
+     }
++    t->last_prev_ns = (long long)old.it_value.tv_sec * 1000000000LL + (long long)old.it_value.tv_nsec;
++    t->last_prev_valid = 1;
++    return 0;
++}
++
++static int p_arm_prev(void *c, int32_t pid, tf_ns_t *out)
++{
++    tfq_timer_t *t = find_timer((tfq_ctx_t *)c, (int)pid);
++    if (t == NULL || !t->last_prev_valid || t->last_prev_ns < 0 || out == NULL) {
++        return EAGAIN;
++    }
++    *out = (tf_ns_t)t->last_prev_ns;
+     return 0;
+ }
+ 
+@@ -198,6 +211,7 @@
+ 
+ void tfq_platform_init(tf_platform_t *out, tfq_ctx_t *ctx, int coid, int pulse_prio, int budget_code)
+ {
++    memset(out, 0, sizeof *out); /* optional members stay NULL unless set below */
+     memset(ctx, 0, sizeof *ctx);
+     ctx->coid = coid;
+     ctx->pulse_prio = pulse_prio;
+@@ -212,6 +226,7 @@
+     out->release = p_release;
+     out->stop_proc = p_stop;
+     out->cont_proc = p_cont;
++    out->arm_prev_ns = p_arm_prev;
+ }
+ 
+ unsigned long long tfq_clock_tick_ns(void)
+--- a/src/qnx/timefenced.c
++++ b/src/qnx/timefenced.c
+@@ -444,12 +444,16 @@
+     logf_("shutdown: restore failures=%s", num);
+     struct timespec cpu;
+     clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &cpu);
+-    char stats[200];
+-    snprintf(stats, sizeof stats, "pulses=%llu enforcements=%llu restores=%llu leaks=%llu platform_errors=%llu cpu_ns=%llu",
++    char stats[360];
++    snprintf(stats, sizeof stats,
++             "pulses=%llu enforcements=%llu restores=%llu leaks=%llu platform_errors=%llu cpu_ns=%llu "
++             "arms=%llu rearms_outstanding=%llu rearms_expired=%llu pulses_unarmed=%llu",
+              (unsigned long long)g_gov.pulses, (unsigned long long)g_gov.enforcements,
+              (unsigned long long)g_gov.restores, (unsigned long long)g_gov.leaks,
+              (unsigned long long)g_gov.platform_errors,
+-             (unsigned long long)cpu.tv_sec * TF_NS_PER_S + (unsigned long long)cpu.tv_nsec);
++             (unsigned long long)cpu.tv_sec * TF_NS_PER_S + (unsigned long long)cpu.tv_nsec,
++             (unsigned long long)g_gov.arms, (unsigned long long)g_gov.rearms_outstanding,
++             (unsigned long long)g_gov.rearms_expired, (unsigned long long)g_gov.pulses_unarmed);
+     logf_("stats: %s", stats);
+     return failures == 0 ? 0 : 1;
+ }

@@ -1,0 +1,59 @@
+﻿build_product_qnx.ps1 at 2026-12-09T21:00:35Z
+SdpRoot=C:\Users\prajw\qnx800
+flags: -Vgcc_ntox86_64 -std=gnu11 -Wall -Wextra -O2 -g -I"C:\tf-qnx\build\product_post\tree\include" -I"C:\tf-qnx\build\product_post\tree\src\qnx" -I"C:\tf-qnx\build\product_post\tree\tests\host" -I"C:\tf-qnx\build\product_post\tree\tests\spike" -Werror
+cc: targets available in C:/Users/prajw/qnx800/host/win64/x86_64/etc/qcc:
+	12.2.0,gcc_ntoaarch64le
+	12.2.0,gcc_ntoaarch64le_cxx
+	12.2.0,gcc_ntoaarch64le_gpp
+	12.2.0,gcc_ntox86_64	(default)
+	12.2.0,gcc_ntox86_64_cxx
+	12.2.0,gcc_ntox86_64_gpp
+
+--- timefenced rc=0
+
+OK   timefenced  rc=0 warnings=0 errors=0  elf64=True machine=0x3E qnx_interp=True  bin_sha256=9D4AA68E58753EB5160F81F30603A7445CF5E9FBCADA8CECF09DB857A55D9FEA
+    sources(sha256[0..12]): src/qnx/timefenced.c=36F8DFF13314,src/qnx/platform_qnx.c=FDF5A7A50C91,src/core/acct.c=BBCB6B8531E7,src/core/budget.c=D33406373D39,src/core/config.c=6A5594ED997D,src/core/governor.c=71847CAA2A92,src/common/utils.c=A3206BC4C9C2
+--- tf rc=0
+
+OK   tf  rc=0 warnings=0 errors=0  elf64=True machine=0x3E qnx_interp=True  bin_sha256=3FE7BAE6CDFDE077BF4C38EB44241712CCD80EB5B5078405EA73F677AB6EBA62
+    sources(sha256[0..12]): src/qnx/tf.c=DFD727F30E17
+--- tf_hog rc=0
+
+OK   tf_hog  rc=0 warnings=0 errors=0  elf64=True machine=0x3E qnx_interp=True  bin_sha256=3A4E5B58EA5699C3722A722198A3F71270C22061B12D3D076E76E0213FA96B9F
+    sources(sha256[0..12]): workloads/tf_hog.c=A8C4E7DC1D62
+--- tf_periodic rc=0
+
+OK   tf_periodic  rc=0 warnings=0 errors=0  elf64=True machine=0x3E qnx_interp=True  bin_sha256=2AD683AD3BEC0E09BA7A17E8E0D5EDEA53260822A501130AB10F796CD399E26D
+    sources(sha256[0..12]): workloads/tf_periodic.c=50BDCCE6ABDA
+--- tf_ipc rc=0
+
+OK   tf_ipc  rc=0 warnings=0 errors=0  elf64=True machine=0x3E qnx_interp=True  bin_sha256=63A18F4CF2327F8A322AD6E63CEBF54266A24D0B2789FA938B41BF90CB130C9E
+    sources(sha256[0..12]): workloads/tf_ipc.c=86CD7BEEE8D2
+--- target_test_budget rc=0
+
+OK   target_test_budget  rc=0 warnings=0 errors=0  elf64=True machine=0x3E qnx_interp=True  bin_sha256=0C482DD7AFC90C6D0AB5FB65EB909068B03FF4DDE55DA8398BAC2D4757CF51EA
+    sources(sha256[0..12]): tests/host/test_budget.c=955DEB62F017,src/core/acct.c=BBCB6B8531E7,src/core/budget.c=D33406373D39,src/core/config.c=6A5594ED997D,src/core/governor.c=71847CAA2A92,src/common/utils.c=A3206BC4C9C2
+--- target_test_acct rc=0
+
+OK   target_test_acct  rc=0 warnings=0 errors=0  elf64=True machine=0x3E qnx_interp=True  bin_sha256=A9FA791DD4FDECA4B6F2B56AA6E89E77D53C4CEE01F8E2B109C48FC72F6EDF2A
+    sources(sha256[0..12]): tests/host/test_acct.c=98CEC4D83922,src/core/acct.c=BBCB6B8531E7,src/core/budget.c=D33406373D39,src/core/config.c=6A5594ED997D,src/core/governor.c=71847CAA2A92,src/common/utils.c=A3206BC4C9C2
+--- target_test_config rc=0
+
+OK   target_test_config  rc=0 warnings=0 errors=0  elf64=True machine=0x3E qnx_interp=True  bin_sha256=B8117B8D7B0E4271A0EB9862D3E38CBB6813A440049E066B94A3922D3EA30890
+    sources(sha256[0..12]): tests/host/test_config.c=4A108450550A,src/core/acct.c=BBCB6B8531E7,src/core/budget.c=D33406373D39,src/core/config.c=6A5594ED997D,src/core/governor.c=71847CAA2A92,src/common/utils.c=A3206BC4C9C2
+--- target_test_parser_audit rc=0
+
+OK   target_test_parser_audit  rc=0 warnings=0 errors=0  elf64=True machine=0x3E qnx_interp=True  bin_sha256=15F2CAD8245B1804BF2FC192D9300E9DBFBEB0904C408B38C83420655936EDBE
+    sources(sha256[0..12]): tests/host/test_parser_audit.c=54A4ED1B89AD,src/core/acct.c=BBCB6B8531E7,src/core/budget.c=D33406373D39,src/core/config.c=6A5594ED997D,src/core/governor.c=71847CAA2A92,src/common/utils.c=A3206BC4C9C2
+--- target_test_governor rc=0
+
+OK   target_test_governor  rc=0 warnings=0 errors=0  elf64=True machine=0x3E qnx_interp=True  bin_sha256=4659E45A4331847BFD3144FB9EA4DDC507BF56C10288A9141888A87CA03DBBC7
+    sources(sha256[0..12]): tests/host/test_governor.c=21D56A210E24,src/core/acct.c=BBCB6B8531E7,src/core/budget.c=D33406373D39,src/core/config.c=6A5594ED997D,src/core/governor.c=71847CAA2A92,src/common/utils.c=A3206BC4C9C2
+--- target_test_spike_criteria rc=0
+
+OK   target_test_spike_criteria  rc=0 warnings=0 errors=0  elf64=True machine=0x3E qnx_interp=True  bin_sha256=6B5C33AD797342F6922C5F2CF8D6B52F946EA8C45703D92229CD0D183CB71CE7
+    sources(sha256[0..12]): tests/host/test_spike_criteria.c=875A56DC6983,src/core/acct.c=BBCB6B8531E7,src/core/budget.c=D33406373D39,src/core/config.c=6A5594ED997D,src/core/governor.c=71847CAA2A92,src/common/utils.c=A3206BC4C9C2
+--- target_test_properties rc=0
+
+OK   target_test_properties  rc=0 warnings=0 errors=0  elf64=True machine=0x3E qnx_interp=True  bin_sha256=421552CA3FD46C14195D508CE3C4796FE247E8DCCD93D72FB0A37753C84B00FD
+    sources(sha256[0..12]): tests/host/test_properties.c=32F491804E15,src/core/acct.c=BBCB6B8531E7,src/core/budget.c=D33406373D39,src/core/config.c=6A5594ED997D,src/core/governor.c=71847CAA2A92,src/common/utils.c=A3206BC4C9C2

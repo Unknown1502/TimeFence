@@ -1,0 +1,18 @@
+AR-3 platform snapshot
+VM=timefence-qnx
+VirtualBox=7.2.22r175245
+VMState=running
+vCPUs=1
+cpuexecutioncap=100
+HPET=off
+IOAPIC=on
+paravirtprovider=kvm
+NIC=nat
+NAT_forward=127.0.0.1:2222 -> guest:22
+VBox.log=HM fell back to NEM because VT-x is not available; WinHvPlatform.dll imports found; WHvCapabilityCodeHypervisorPresent=TRUE
+QNX=8.0.0 x86_64
+probe_clock_getres_monotonic_ns=1000000
+probe_ClockPeriod_nsec=1000000
+probe_spinner_cpu=not pinned (1 online CPU)
+probe=timer_probe2 --probe cpu-xproc --load spin; no TimeFence code
+timefenced=absent before and after; /dev/timefence absent before

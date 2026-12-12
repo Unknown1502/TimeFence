@@ -1,0 +1,36 @@
+TimeFence - Windows host QNX Software Center install: baseline SDP 8.0 DOWNLOADED AND INSTALLED (no HTTP 403)
+Date: 2026-12-09 (local IST ~19:10-19:40). Evidence only; no licence key, serial, cookie, password or account name recorded.
+
+Installer (obtained by the user from the qnx.com Download Center in a browser):
+  file   : qnx-setup-2.0.4-202501021438-win.exe, 98.05 MB (matches the Download Center listing)
+  origin : Zone.Identifier HostUrl = https://support7.qnx.com/download/download/79443/... (browser download succeeded)
+  signer : CN=BlackBerry Limited (Authenticode Valid)
+  sha256 : 18E9038105F377D8D8DA387EADC14BE6338F567308E5455C81C5A856F85CCB22
+Install: NSIS self-extractor placed QSC in C:\qnx\QNX Software Center and launched it. The user logged in personally.
+
+Licence: heartbeat POST /api/1/heartbeat/poller.php -> 200, activation_status=not_applicable, status_code=0 (same as WSL).
+         Windows QSC opened Preferences > License Keys on "Add Installation"; nothing was changed by the assistant.
+
+Install performed by the USER in Windows QSC (default location, NOT the planned C:\qnx800):
+  install dir : C:\Users\prajw\qnx800  (22,856 files, 4.61 GB)
+  profile     : com.qnx.qnx800_1.profile, 234 units
+  baseline    : com.qnx.qnx800 8.0.0.00141T202311271501L  -> PRESENT
+  patchset    : com.qnx.qnx800.patchset806 8.0.6.00398T202611040724L -> NOT in the profile (not installed yet)
+  host units  : 30 win64, 0 linux ; x86_64 target units 30
+HTTP in the Windows session log: 1173 responses = 701x302 + 472x200 + 0x403 (WSL attempt earlier: 232x403, 0 downloaded).
+
+Real compiler evidence (qnxsdp-env.bat then qcc -V, run by the assistant, read-only):
+  cc: targets available in C:/Users/prajw/qnx800/host/win64/x86_64/etc/qcc:
+      12.2.0,gcc_ntoaarch64le / _cxx / _gpp ; 12.2.0,gcc_ntox86_64 (default) / _cxx / _gpp
+  qcc.exe, q++.exe, mkifs.exe, qnxsdp-env.bat present under ~/qnx800 ; mkqnximage script present (host/common).
+  qemu-system-x86_64.exe is NOT part of the SDP on Windows.
+
+Interpretation (not over-claimed):
+  * The account CAN download SDP 8.0 packages: the earlier 403 was NOT a permanent entitlement denial.
+  * Cause of the WSL 403 is NOT identified. Candidates: Download Center Usage Policy / registration state changed when the
+    user downloaded QSC from the website; or Linux/WSL QSC-specific. Unproven. Same machine and network in both cases.
+  * Gate: still BLOCKED. qcc now exists (Windows host), but there is NO execution evidence on a QNX target
+    (no QEMU boot, no spike run). patchset 8.0.6 not yet installed. Frozen A2/B2/C1 criteria untouched.
+Open items: Install Patchset 8.0.6 in Windows QSC; decide Windows-host vs WSL-host path for QEMU/mkqnximage; logout of QSC.
+Exposure notes: licence key/serial visible in two on-screen captures viewed by the assistant (both deleted, never written);
+  session cookie values were printed once in tool output by an under-filtered log query (not written anywhere).

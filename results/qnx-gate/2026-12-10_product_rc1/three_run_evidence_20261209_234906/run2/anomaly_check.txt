@@ -1,0 +1,28 @@
+OK   suite finished (SUITE_DONE)
+OK   target unit tests ran and passed
+OK   no INCOMPLETE result
+OK   nodes.daemon.log: clean shutdown, restore failures=0
+OK   s10_100ms.daemon.log: clean shutdown, restore failures=0
+OK   s10_200ms.daemon.log: clean shutdown, restore failures=0
+OK   s10_20ms.daemon.log: clean shutdown, restore failures=0
+OK   s10_50ms.daemon.log: clean shutdown, restore failures=0
+OK   s1_adaptive_100ms.daemon.log: clean shutdown, restore failures=0
+OK   s1_adaptive_10ms.daemon.log: clean shutdown, restore failures=0
+OK   s1_hard_100ms.daemon.log: clean shutdown, restore failures=0
+OK   s1_hard_10ms.daemon.log: clean shutdown, restore failures=0
+OK   s2_hard.daemon.log: clean shutdown, restore failures=0
+OK   s3_adaptive.daemon.log: clean shutdown, restore failures=0
+OK   s3_hard.daemon.log: clean shutdown, restore failures=0
+OK   s4.daemon.log: clean shutdown, restore failures=0
+OK   s5_escape.daemon.log: clean shutdown, restore failures=0
+OK   s6_children.daemon.log: clean shutdown, restore failures=0
+OK   s7_late.daemon.log: clean shutdown, restore failures=0
+OK   s8_KILL.daemon.log: SIGKILLed by design, no shutdown line
+OK   s8_TERM.daemon.log: clean shutdown, restore failures=0
+OK   no nonzero restore-failure count in any daemon log
+INFO total platform_errors across daemons=0 (details: grep platform_errors /c/Users/prajw/OneDrive/Desktop/QNX GLOBAL/timefence/results/qnx-gate/2026-12-10_product_rc1/three_run_evidence_20261209_234906/run2/suite_run1/*.daemon.log; ERROR events in *.events)
+OK   all JOIN events are the harness-created hog (checked per scenario)
+OK   no test process left on the guest
+OK   /dev/timefence removed
+OK   guest reports exactly 1 Processor
+RESULT anomaly_check NONE

@@ -1,0 +1,7 @@
+== suite run=bounded_s2_5s start=Fri Dec 11 14:32:41 UTC 2026 ==
+QNX timefence-qnx 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+uid=0(root) gid=0(root) groups=0(root)
+== scenario s2 ==
+RESULT S2_overshoot_p99 FAIL threshold="p99 overshoot <= 2000000 ns (ncpu*(tick+1ms)); >= 20 windows" measured="windows=50 p50=36092 p99=10885133 max=10885133 ns"
+== suite run=bounded_s2_5s end=Fri Dec 11 14:32:52 UTC 2026 ==
+SUITE_DONE

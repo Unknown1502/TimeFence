@@ -1,0 +1,47 @@
+== launch log (stderr of the GUI)
+launch: 2026-12-09T09:49:37Z user=kinwise DISPLAY=:0 WAYLAND_DISPLAY=wayland-0
+
+(:12241): Gtk-CRITICAL **: 09:49:44.587: gtk_box_gadget_distribute: assertion 'size >= 0' failed in GtkScrollbar
+
+(:12241): Gtk-CRITICAL **: 09:49:44.696: gtk_box_gadget_distribute: assertion 'size >= 0' failed in GtkScrollbar
+== /home/kinwise/.qnx/swupdate/qnxsoftwarecenter-0.log (59677 bytes)
+1:2026-12-09 09:49:41 INFO com.qnx.swupdate.log.JdkLoggingConfigurer - log config system property not set (set -Djava.util.logging.config.file=/path/to/logging.properties' to override default log config)
+8: os.version=6.6.87.2-microsoft-standard-WSL2
+16:2026-12-09 09:49:41 FINE com.qnx.swupdate.common.http.client4.HttpClient4Provider - authenticator set to TwoPhaseAuthenticator [qnxAuthClient=com.qnx.swupdate.common.http.client4.auth.ExternalAuthClient@291120f4, swupdateAuthClient=SwupdateUserAuthClient [l
+18:2026-12-09 09:49:42 INFO com.qnx.swupdate.app.Application - QNX Software Center version: 2.0.4:v202501021438
+24:2026-12-09 09:49:44 SEVERE com.qnx.swupdate.common.util.Try - Error: java.security.SignatureException: java.nio.file.NoSuchFileException: /home/kinwise/.qnx/license/ownership.signature
+25:2026-12-09 09:49:44 WARNING com.qnx.swupdate.common.license.LicenseOwnership - Clearing license ownership data because of errors
+36:2026-12-09 09:49:44 INFO com.qnx.swupdate.common.http.ConnectionTester - Testing connection to https://www.qnx.com/account/login.html
+39:2026-12-09 09:49:44 FINE com.qnx.swupdate.app.HttpRequestLogger - > GET www.qnx.com /account/login.html
+57:2026-12-09 09:49:45 FINE org.apache.http.impl.execchain.MainClientExec - Executing request GET /account/login.html HTTP/1.1
+60:2026-12-09 09:49:45 FINE org.apache.http.headers - http-outgoing-0 >> GET /account/login.html HTTP/1.1
+61:2026-12-09 09:49:45 FINE org.apache.http.headers - http-outgoing-0 >> X-qnxswcenter-version: 1.1
+91:2026-12-09 09:49:46 FINE org.apache.http.client.protocol.ResponseProcessCookie=<redacted> Cookie=<redacted> [PHPSESSID="<redacted-long-token>", version:0, domain:qnx.com, path:/, expiry:null]
+92:2026-12-09 09:49:46 FINE org.apache.http.client.protocol.ResponseProcessCookie=<redacted> Cookie=<redacted> [myQNX="deleted", version:0, domain:www.qnx.com, path:/account, expiry:Tue Dec 09 09:48:43 UTC 2025]
+93:2026-12-09 09:49:46 FINE org.apache.http.client.protocol.ResponseProcessCookie=<redacted> Cookie=<redacted> [myQNX="deleted", version:0, domain:www.qnx.com, path:/account, expiry:Tue Dec 09 09:48:43 UTC 2025]
+94:2026-12-09 09:49:46 FINE org.apache.http.client.protocol.ResponseProcessCookie=<redacted> Cookie=<redacted> [Community="deleted", version:0, domain:www.qnx.com, path:/account, expiry:Tue Dec 09 09:48:43 UTC 2025]
+95:2026-12-09 09:49:46 FINE org.apache.http.client.protocol.ResponseProcessCookie=<redacted> Cookie=<redacted> [foundry51="deleted", version:0, domain:www.qnx.com, path:/account, expiry:Tue Dec 09 09:48:43 UTC 2025]
+96:2026-12-09 09:49:46 FINE org.apache.http.client.protocol.ResponseProcessCookie=<redacted> Cookie=<redacted> [PHPSESSID="deleted", version:0, domain:www.qnx.com, path:/account, expiry:Tue Dec 09 09:48:43 UTC 2025]
+97:2026-12-09 09:49:46 WARNING org.apache.http.client.protocol.ResponseProcessCookie=<redacted> Cookie=<redacted> [JSESSION=<redacted> domain:foundry51.qnx.com, path:/sf, expiry:Tue Dec 09 09:48:43 UTC 2025] Illegal 'domain' attribute "foundry51.qnx.com". Doma
+98:2026-12-09 09:49:46 WARNING org.apache.http.client.protocol.ResponseProcessCookie=<redacted> Cookie=<redacted> [JSESSION=<redacted> domain:community.qnx.com, path:/sf, expiry:Tue Dec 09 09:48:43 UTC 2025] Illegal 'domain' attribute "community.qnx.com". Doma
+99:2026-12-09 09:49:46 WARNING org.apache.http.client.protocol.ResponseProcessCookie=<redacted> Cookie=<redacted> [sf_auth="deleted", version:0, domain:foundry51.qnx.com, path:/account, expiry:Tue Dec 09 09:48:43 UTC 2025] Illegal 'domain' attribute "foundry51
+100:2026-12-09 09:49:46 WARNING org.apache.http.client.protocol.ResponseProcessCookie=<redacted> Cookie=<redacted> [sf_auth="deleted", version:0, domain:community.qnx.com, path:/account, expiry:Tue Dec 09 09:48:43 UTC 2025] Illegal 'domain' attribute "communit
+101:2026-12-09 09:49:46 FINE com.qnx.swupdate.app.HttpRequestLogger - < 200 www.qnx.com /account/login.html (1792 ms)
+133:2026-12-09 09:49:46 FINE org.apache.http.client.protocol.RequestAddCookie=<redacted> Cookie=<redacted> 0][name: PHPSESSID][value: <redacted-long-token>][domain: qnx.com][path: /][expiry: null] match [(secure)www.qnx.com:443/swcenter/api/1/info]
+144:2026-12-09 09:49:46 FINE org.apache.http.headers - http-outgoing-0 >> X-qnxswcenter-version: 1.1
+158:2026-12-09 09:49:46 FINE org.apache.http.headers - http-outgoing-0 << X-version: QNXITSPT-13349
+== /home/kinwise/.qnx/swupdate/.metadata/.log (914 bytes)
+2:eclipse.buildId=2.0.4
+3:java.version=17.0.12
+4:java.vendor=Eclipse Adoptium
+5:BootLoader constants: OS=linux, ARCH=x86_64, WS=gtk, NL=en
+7:Command-line arguments:  -os linux -ws gtk -arch x86_64 -perspective com.qnx.swupdate.app.perspective.startup
+13: os.version=6.6.87.2-microsoft-standard-WSL2
+== process still alive
+your 131072x1 screen size is bogus. expect trouble
+  12241       00:40 Sl+  /home/kinwise/qnx/qnxsoftwarecenter//features/com.qnx.tools.jre.l
+== wsl network note
+0
+(eth0 not shown)
+== qnx.com reachable from WSL (HEAD only)
+HTTP/1.1 301 Moved Permanently

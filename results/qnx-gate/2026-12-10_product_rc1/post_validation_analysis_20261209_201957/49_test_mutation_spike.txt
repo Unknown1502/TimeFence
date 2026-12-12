@@ -1,0 +1,13 @@
+PASS a killed mutant -> exit 0 (rc=0)
+PASS baseline reported, summary counts exact
+PASS the mutated tree is a copy: header, test and script unchanged
+PASS scratch directory removed after the run
+PASS a documented equivalent mutant -> EQUIVALENT, exit 0 (rc=0)
+PASS equivalent counted separately from survivors
+PASS undetected mutant -> SURVIVED, exit 1 (rc=1)
+PASS mutant that does not compile -> INVALID, exit 1 (rc=1)
+PASS sed pattern that matches nothing -> NOT APPLIED, exit 1 (rc=1)
+PASS equivalent claim that is killed -> EQUIV-KILLED, exit 1 (rc=1)
+PASS broken baseline -> exit 2 (rc=2)
+failures: 0
+rc=0

@@ -1,0 +1,2 @@
+SKIPPED: I1 production-pin dry-run (real local files, unfilled pin, or non-Git-Bash environment)
+DEPLOY_V2_TESTS checks=266 failed=0 skipped=1

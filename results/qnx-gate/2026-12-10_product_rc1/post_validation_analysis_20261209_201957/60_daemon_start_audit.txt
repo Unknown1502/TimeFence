@@ -1,0 +1,19 @@
+# daemon start-path audit 2026-12-09T20:53:33Z
+## references to timefenced start in scripts/ tests/target/ src/ Makefile (excluding docs/results)
+tests/target/product_suite_remote.sh:4:# timefenced (--exit-after). A priority-55 watchdog kills the test hogs even if the governor fails to protect the system.
+tests/target/product_suite_remote.sh:26:  ./timefenced --exit-after 90 --prio 40 > $OUT/$1.daemon.log 2>&1 &
+src/qnx/tf.c:1:/* tf: command-line client for timefenced (the nodes under /dev/timefence).
+src/qnx/tf.c:64:        fprintf(stderr, "tf: cannot open %s: %s (is timefenced running, and are you root?)\n", CTL, strerror(errno));
+src/qnx/tf.c:88:        fprintf(stderr, "tf: cannot open %s: %s (is timefenced running?)\n", path, strerror(errno));
+src/qnx/timefenced.c:63:    fprintf(stderr, "[timefenced %ld.%03ld] ", (long)t.tv_sec, t.tv_nsec / 1000000L);
+src/qnx/timefenced.c:306:            printf("timefenced %s\n", VERSION);
+src/qnx/timefenced.c:318:        fprintf(stderr, "timefenced must run as root: changing another process's scheduling needs privilege "
+src/qnx/timefenced.c:325:        fprintf(stderr, "timefenced is already running (/dev/timefence/ctl exists)\n");
+
+## Conclusion (post-validation mission, 2026-12-10)
+- The only code that execs ./timefenced is tests/target/product_suite_remote.sh (line 26, bounded by --exit-after 90),
+  which runs on the guest only when scripts/windows/run_product_tests_qnx.ps1 is invoked by a person.
+- No boot-time startup (rc/inittab/cron/profile), no Makefile target, no build script and no host test starts the daemon.
+- tests/host/sim_enforcement.c references the suite only in comments; it links the governor core with a simulated platform.
+- Nothing was run on the guest in this mission. S9 is wired in but opt-in (not in the default 'all' scenario list).
+- NOTE: run_product_tests_qnx.ps1 has no built-in approval gate; the gate is procedural (docs/STARTUP_REPORT.md approval).

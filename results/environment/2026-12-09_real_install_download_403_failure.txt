@@ -1,0 +1,27 @@
+TimeFence - real SDP 8.0.6 install attempt: FAILED at download (2026-12-09, ~11:20-11:22Z)
+Phantom Install was UNCHECKED; licence agreement accepted by the user in the GUI; Finish clicked by the user.
+Settings: baseline com.qnx.qnx800 8.0.0.00141T202311271501L, /home/kinwise/qnx800, Conservative, x86_64 only,
+debug symbols on, experimental off. Plan: 231 to install / 0 removed / 0 updated; 6.5 GB.
+
+Observed
+- "Installing Software": "Downloading com.qnx.qnx800.target.base.compression.libz" then every artifact failed.
+- QSC log (filtered): 232 x HttpClient4RetrieveFileTransfer resp=403; 2 x resp=200; 231 distinct
+  "Artifact not found: https://www.qnx.com/swcenter/api/1/packages/<pkg>/<ver>/download" (one per package).
+- Error dialog 1 (exact): "An error occurred while collecting items to be installed:
+  Artifact not found: .../packages/com.qnx.qnx800/8.0.0.00141T202311271501L/download.
+  Artifact not found: .../packages/com.qnx.qnx800.eula.qdl/0.4.0.00135T202311191043L/download. ... (231 total)"
+- Error dialog 2 (exact): "Installation job failed or cancelled. Empty installation is removed."
+- Earlier in the log (09:49 session start): LicenseOwnership "Clearing license ownership data because of errors"
+  (ownership.signature / heartbeats.signature missing) - may or may not be related.
+
+Interpretation (not proven)
+- Metadata/catalogue listing works (authenticated, 200) but artifact DOWNLOADS return 403 for every package,
+  including the baseline itself. 403 on download = entitlement/licence authorisation problem (licence not
+  deployed/accepted server-side, or licence ownership data invalid), not a network or disk problem.
+
+State after
+- ~/qnx800 REMOVED by QSC ("Empty installation is removed"); no qnxsdp-env.sh; SDP NOT installed.
+~/qnx800 exists: NO
+profiles: 
+qnxsdp-env.sh: 0 found
+- No -cleanInstall/-uninstall used. Gate remains BLOCKED. qcc / environment_check not run (nothing to run).

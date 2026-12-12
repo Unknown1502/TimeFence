@@ -1,0 +1,39 @@
+== suite run=run1 start=Wed Dec  9 17:18:55 UTC 2026 ==
+QNX timefence-qnx 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+uid=0(root) gid=0(root) groups=0(root)
+== scenario nodes ==
+RESULT I1_nodes_and_modes PASS threshold="ctl 0600, partitions/events 0444, owner root" measured="ok"
+RESULT I2_daemon_priority_fixed PASS threshold="40r before and after client messages" measured="40r/40r"
+RESULT I3_bad_commands_rejected PASS threshold="over-100%, sub-floor window, pid 1, no-such-pid, two-commands-in-one-write all refused" measured="rc=1,1,1,1,1"
+RESULT I4_nonroot_cannot_control PASS threshold="non-root create refused; non-root show allowed" measured="create rc=2 show rc=0"
+RESULT I5_clean_stop PASS threshold="SIGTERM: restore failures=0 and nodes removed" measured="ok"
+== scenario s1 ==
+RESULT S1_control_without_timefence_meaningful PASS threshold="miss_permille >= 500" measured="906"
+RESULT S1_adaptive_10ms_victim_miss FAIL threshold="pre-registered: miss_permille <= 10 (25%/10ms)" measured="miss_permille=906 hog_util_pct=74.0 governor_cpu_pct=0.63"
+RESULT S1_hard_10ms_victim_miss FAIL threshold="pre-registered: miss_permille <= 10 (25%/10ms)" measured="miss_permille=902 hog_util_pct=72.4 governor_cpu_pct=0.58"
+RESULT S1_adaptive_100ms_victim_miss INFO threshold="informational (not the pre-registered window)" measured="miss_permille=407 hog_util_pct=77.2 governor_cpu_pct=0.45"
+RESULT S1_hard_100ms_victim_miss INFO threshold="informational (not the pre-registered window)" measured="miss_permille=274 hog_util_pct=29.8 governor_cpu_pct=0.17"
+== scenario s2 ==
+RESULT S2_overshoot_p99 FAIL threshold="p99 overshoot <= 2000000 ns (ncpu*(tick+1ms)); >= 20 windows" measured="windows=99 p50=4841131 p99=15988974 max=16478834 ns"
+== scenario s3 ==
+RESULT S3_adaptive_uses_idle_cpu PASS threshold="hog utilisation > 20% on an otherwise idle system (documented adaptive behaviour)" measured="util_pct=96.6"
+RESULT S3_hard_caps_utilisation PASS threshold="util <= 20% + measured max overshoot share" measured="util_pct=24.9 limit_pct=30.5 max_overshoot_ns=10456040"
+== scenario s4 ==
+RESULT S4_modify_applies_next_window PASS threshold="20->40% via tf modify without restart; new budget visible in WINDOW events after the MODIFY event; >=5 windows each" measured="modify rc=0 windows_at_20=49 windows_at_40=47"
+RESULT S4_no_restore_failures PASS threshold="restore failures=0" measured="ok"
+== scenario s5 ==
+RESULT S5_escape_detected PASS threshold=">= 1 LEAK event with b=1 (thread re-raised its own priority); classification: DETECTED and re-demoted, NOT prevented" measured="leak_events_escape=186 hog_util_pct=96.2"
+== scenario s6 ==
+RESULT S6_children_not_enrolled INFO threshold="documented limit: children are NOT enrolled automatically (not fork-proof)" measured="partition members at end=0 (10 children were forked by the enrolled process)"
+== scenario s7 ==
+RESULT S7_late_threads_demoted PASS threshold="some ENFORCE demotes >= 10 threads (main + 1 worker + 8 created after enrolment)" measured="max threads demoted in one enforcement=10"
+== scenario s8 ==
+RESULT S8_sigterm_restores INCOMPLETE threshold="caught while enforced; after SIGTERM no thread left at priority 1; restore failures=0" measured="enforced_seen=0 prios_before=[40r 30r ] prios_after=[40r 30r ]"
+RESULT S8_sigkill_outcome INFO threshold="documented: SIGKILL cannot restore" measured="enforced_seen=0 prios_before=[40r 30r ] prios_after=[40r 30r ] threads_left_at_1=0"
+== scenario s10 ==
+RESULT S10_window_20ms INFO threshold="governor CPU > 5% of one CPU => not viable" measured="governor_cpu_pct=0.86 pulses_per_s=47.5 hog_util_pct=95.6"
+RESULT S10_window_50ms INFO threshold="governor CPU > 5% of one CPU => not viable" measured="governor_cpu_pct=0.69 pulses_per_s=19.1 hog_util_pct=94.7"
+RESULT S10_window_100ms INFO threshold="governor CPU > 5% of one CPU => not viable" measured="governor_cpu_pct=0.50 pulses_per_s=9.6 hog_util_pct=96.3"
+RESULT S10_window_200ms INFO threshold="governor CPU > 5% of one CPU => not viable" measured="governor_cpu_pct=0.26 pulses_per_s=4.9 hog_util_pct=96.5"
+== suite run=run1 end=Wed Dec  9 17:23:28 UTC 2026 ==
+SUITE_DONE

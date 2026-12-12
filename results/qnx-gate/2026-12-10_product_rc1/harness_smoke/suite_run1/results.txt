@@ -1,0 +1,5 @@
+RESULT I1_nodes_and_modes PASS threshold="ctl 0600, partitions/events 0444, owner root" measured="ok"
+RESULT I2_daemon_priority_fixed PASS threshold="40r before and after client messages" measured="40r/40r"
+RESULT I3_bad_commands_rejected PASS threshold="over-100%, sub-floor window, pid 1, no-such-pid, two-commands-in-one-write all refused" measured="rc=1,1,1,1,1"
+RESULT I4_nonroot_cannot_control PASS threshold="non-root create refused; non-root show allowed" measured="create rc=2 show rc=0"
+RESULT I5_clean_stop PASS threshold="SIGTERM: restore failures=0 and nodes removed" measured="ok"

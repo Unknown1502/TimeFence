@@ -1,0 +1,3 @@
+tf_hog pid=26267680 threads=1 seconds=10 prio=30
+tf_hog done pid=26267680 self_cpu_ns=7194812988
+OK joined hogs

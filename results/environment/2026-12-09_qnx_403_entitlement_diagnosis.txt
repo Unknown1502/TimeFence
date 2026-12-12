@@ -1,0 +1,58 @@
+TimeFence - QNX HTTP 403 entitlement diagnosis (2026-12-09 ~12:00-12:50Z). READ-ONLY. No install, no download, no deploy/activate/revoke.
+Redacted: licence key/serial, account identity, cookies, tokens. QSC 2.0.4, WSL kinwise-ubuntu, one GUI instance.
+
+A. Licence as seen by QSC (Preferences > License Keys and Activation > Properties)
+- Product: QNX SDP 8.0 - Perpetual - Developer License - Non-Commercial Single-User License (Non-Commercial/Academic Class), ver 8.0
+- Status field: "Enabled"; Expiry: Perpetual (No Expiry). (QNX 1.x technote wording says "Activated"; 2.0.4 UI shows "Enabled".)
+- Install wizard: "Variant: Development Seat (determined by License Key selection)".
+- Licence-server heartbeat (POST /api/1/heartbeat/poller.php -> 200), twice (09:51, 11:20): status_code=0,
+  activation_status="not_applicable", next_send 2027-01-08. No error. ownership/heartbeats signature files present and rewritten.
+- The 09:49 "ownership.signature / heartbeats.signature missing" errors were first-start only; resolved 09:50:46.
+- Licence activation per QNX docs is a per-host step for older dev seats; for this licence the server reports activation not applicable.
+
+B. Check Why (Add Installation wizard > row > Properties > General Information; Next NOT pressed; no profile created)
+- com.qnx.qnx800 8.0.0.00141T202311271501L: listed "Stable (8.0 Build 141)", NOT red/INACCESSIBLE; General Information has no
+  "Inaccessible" row; Release Folder "General Availability [8.0]". Check Why not offered (nothing inaccessible).
+- com.qnx.qnx800.patchset806 8.0.6.00398T202611040724L: listed "Stable (GA8.0.6)", Nov 12 2026, NOT inaccessible; no "Inaccessible" row;
+  Release Folder "General Availability [8.0]". Patchsets 8.0.2-8.0.5 also listed as accessible.
+- Contrast: QNX OS for Safety 8.0.2/8.0.4 (+updates) and FVSP show "INACCESSIBLE ... Insufficient Entitlements or Missing Click-through
+  Agreements" - QSC does flag unentitled packages; ours are not flagged. => catalogue accessible != download authorised.
+
+C. 403 path (filtered log, 11:15-11:25)
+- Chain per artifact: GET www.qnx.com/swcenter/api/1/packages/<id>/<ver>/download -> 302 -> www.qnx.com/download/download/<n>/ ->
+  302 -> support7.qnx.com/download/download/<n>/ -> 403 text/html "Server: QNX" (QNX Download Center file host).
+- 231 distinct packages, 232 x 403, 464 x 302, 0 x 401, 0 downloaded. Baseline and all dependencies identical. Same path for all.
+- Logins (/account/plogin.html, /swcenter/login) 200; catalogue/assetDescriptor/licenseKeys 200. No explicit licence/entitlement/policy
+  text anywhere in the log (403 response body is not logged).
+
+D. QSC catalogue state: PASS. 3 repos enabled; qnx800 repo content.xml 7.5 MB / 1319 units, seeds 74 units; baseline and patchset806
+  units present; content.xml well-formed, packages.json valid; one GUI instance; profile registry empty; 4 stale -temp- registrations remain;
+  ~/qnx800 does not exist (QSC removed it on rollback; not touched by us).
+
+E. Not determinable locally: Download Center Usage Policy acceptance (no local record; I have no authenticated browser and did not use the
+  user's); myQNX registered-product / support-plan server state. Public QNX docs: Usage Policy and incomplete registration cause
+  "package can't be accessed"; free non-commercial SDP 8.0 licence is documented as giving QSC access; no public doc says an absent/expired
+  support plan blocks a non-commercial licence's downloads (but support plan can gate updates for commercial perpetual licences).
+- Exposure notes: this session displayed the licence key/serial in GUI screenshots viewed by the assistant, and a window title carrying the key
+  appeared once in tool output; account-name fragment appeared once in a directory listing. Nothing written to files.
+Root cause: UNRESOLVED / MOST LIKELY server-side Download Center authorisation (usage-policy click-through or file-level entitlement). Gate BLOCKED.
+
+==== ADDENDUM 2026-12-09: official QSC technote cross-check (docs only; no install, no download, no account action) ====
+Sources read live (maxAge 0):
+  https://www.qnx.com/developers/docs/qsc/com.qnx.doc.qsc.technotes/topic/access_packages.html  (page updated 2025-02-04)
+  https://www.qnx.com/developers/docs/qsc/com.qnx.doc.qsc.technotes/topic/activate_key.html     (page updated 2025-02-04)
+  https://www.qnx.com/developers/docs/qsc/com.qnx.doc.qsc.technotes/topic/finish_installation.html
+  https://www.qnx.com/developers/docs/qsc/com.qnx.doc.qsc.technotes/topic/general_workarounds.html
+Findings:
+  1. "Cannot access packages": a package can be unreachable if the user has NOT agreed to the Download Center Usage Policy.
+     Documented workaround: log into the QNX website, go to the QNX Software Center download area
+     (https://www.qnx.com/download/group.html?programid=29178) and click through / agree to the Usage Policy.
+     Other listed causes: no licence assigned; no support plan registered; not entitled for the package -> contact QNX Technical Support.
+  2. "License registration is incomplete": account may be in an incorrect state if QSC was NOT downloaded from the QNX website;
+     documented solution: log into the QNX website and agree to the EULA.
+  3. "Cannot finish installation": HTTP 403 in the session log is attributed there to an HTTP proxy. Our evidence: no proxy
+     in Windows/WSL/QSC, and the 403 is returned by support7.qnx.com itself (Server: QNX) -> this cause does not match.
+     Session expiry (>30 min idle) fixed in QSC 1.2.1; we run 2.0.4 -> does not apply.
+  4. The documented usage-policy / EULA step is the only documented cause we have NOT yet ruled out. It is a user-side
+     click-through (legal agreement) and must be done by the user personally.
+Status: root cause still UNRESOLVED (not confirmed). Gate stays BLOCKED.

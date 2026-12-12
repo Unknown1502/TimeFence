@@ -1,0 +1,45 @@
+AR-1 MINIMAL deployment plan (guest alias: tf-qnx)
+host files (sha256 verified against the canonical values):
+  64c8eec2f95780cc8008c50b9568df8dbb7d00877b41dc39a783dee08c3f8b74  timer_probe2     (cksum 243745138 56456)   from /c/tf-qnx/build/blocker_prepared
+  be11abb3d2775f53e362286a9d70c36c8e1725736ae634c15c061b4f0dfa3a29  probe_remote.sh  (cksum 3906291794 9272)   from /c/Users/prajw/OneDrive/Desktop/QNX GLOBAL/timefence/results/qnx-gate/2026-12-10_product_rc1/blocker_resolution/ar1_minimal/../prepared/target_scripts
+NOT copied: c4_matrix, s11_apply.
+guest changes, in order (nothing is started or executed from /tmp/tf-blocker):
+  1. ssh -F "C:/tf-qnx/keys/ssh_config" -o ConnectTimeout=15 -o BatchMode=yes tf-qnx 'if [ -e /tmp/tf-blocker/timer_probe2 ] || [ -e /tmp/tf-blocker/probe_remote.sh ]; then echo AR1_TARGET_EXISTS; exit 3; fi; mkdir -p /tmp/tf-blocker && echo AR1_MKDIR_OK'
+       creates directory /tmp/tf-blocker only if neither target file exists; stops with AR1_TARGET_EXISTS otherwise
+  2. (cd "/c/tf-qnx/build/blocker_prepared" && timeout 120 scp -F "C:/tf-qnx/keys/ssh_config" -o ConnectTimeout=15 -o BatchMode=yes timer_probe2 tf-qnx:/tmp/tf-blocker/)
+     (cd "/c/Users/prajw/OneDrive/Desktop/QNX GLOBAL/timefence/results/qnx-gate/2026-12-10_product_rc1/blocker_resolution/ar1_minimal/../prepared/target_scripts" && timeout 120 scp -F "C:/tf-qnx/keys/ssh_config" -o ConnectTimeout=15 -o BatchMode=yes probe_remote.sh tf-qnx:/tmp/tf-blocker/)
+       creates two files: /tmp/tf-blocker/timer_probe2 and /tmp/tf-blocker/probe_remote.sh (mode as created by sftp, made explicit in step 3)
+  3. ssh -F "C:/tf-qnx/keys/ssh_config" -o ConnectTimeout=15 -o BatchMode=yes tf-qnx 'chmod 755 /tmp/tf-blocker/timer_probe2 /tmp/tf-blocker/probe_remote.sh && cksum /tmp/tf-blocker/timer_probe2 /tmp/tf-blocker/probe_remote.sh && ls -l /tmp/tf-blocker'
+       permission change: chmod 755 on exactly those two files; then cksum of both and a directory listing (read-only)
+  4. host: compares each guest 'cksum size' with the host values above; prints DEPLOY OK or DEPLOY FAILED
+privileges: the existing ssh login only (key file C:/tf-qnx/keys/ssh_config); no sudo, no new user, no system setting.
+host files created in --execute mode: <evidence-dir>/deploy.txt and <evidence-dir>/SHA256SUMS (directory must be new).
+cleanup (optional, NOT run by this script): ssh -F "C:/tf-qnx/keys/ssh_config" -o ConnectTimeout=15 -o BatchMode=yes tf-qnx 'rm /tmp/tf-blocker/timer_probe2 /tmp/tf-blocker/probe_remote.sh; rmdir /tmp/tf-blocker'
+
+[step 1 rc=0] AR1_MKDIR_OK
+[step 2a rc=0] 
+[step 2b rc=0] 
+[step 3 rc=0]
+243745138 56456 /tmp/tf-blocker/timer_probe2
+3906291794 9272 /tmp/tf-blocker/probe_remote.sh
+total 128
+-rwxr-xr-x  1 root root  9272 2026-12-11 07:44 probe_remote.sh
+-rwxr-xr-x  1 root root 56456 2026-12-11 07:44 timer_probe2
+DEPLOY OK
+
+[independent guest verification]
+TCP_forward=PASS (127.0.0.1:2222)
+SSH_identity=PASS (QNX timefence-qnx 8.0.0; BootTime Dec 11 07:44:39 UTC 2026)
+timer_probe2_sha256=64c8eec2f95780cc8008c50b9568df8dbb7d00877b41dc39a783dee08c3f8b74
+probe_remote_sha256=be11abb3d2775f53e362286a9d70c36c8e1725736ae634c15c061b4f0dfa3a29
+pidin_ar_process_identity=PASS (no probe or TimeFence argv0 basenames)
+dev_timefence=ABSENT
+pre_AR3_TimeFence_free_gate=PASS
+details=AR1_VERIFICATION.txt
+
+[wrapper upgrade after QNX shell incompatibility found before any probe sample]
+old_wrapper_sha256=be11abb3d2775f53e362286a9d70c36c8e1725736ae634c15c061b4f0dfa3a29
+new_wrapper_sha256=0c21d874df8bccf752fd141a8ae2ff5623c7ef4017bf3898939d96d627397b64
+QNX_shell_field_parser_test=PASS
+upgrade=PASS (old/new hashes verified; atomic replacement; no TimeFence run)
+details=AR1_WRAPPER_UPGRADE.txt

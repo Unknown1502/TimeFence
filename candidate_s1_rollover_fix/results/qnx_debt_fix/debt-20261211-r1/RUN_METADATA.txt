@@ -1,0 +1,24 @@
+Run tag: debt-20261211-r1
+Date: 2026-12-11
+Guest: QNX 8.0.0 x86_64; one VirtualBox vCPU
+TCP 127.0.0.1:2222 before runs: True
+SSH health probes during each test: all returned SSH_POLL_OK; TCP stayed True.
+Workload watchdog: 35 s; guest run timeout bound: 55 s; each workload duration: 10 s; sequential, not concurrent.
+S1 configuration: adaptive/hard; 10 ms window; 25% budget; periodic victim period=10 ms, work=2 ms, priority=2; tf_hog priority=9; daemon priority=40; enforcement priority=1.
+S2 configuration: hard; 100 ms window; 25% budget; tf_hog priority=9; no periodic victim.
+Priority deviation: SSH-safe victim/hog priorities 2/9 instead of frozen absolute 20/30; diagnostic, not strict workload acceptance.
+Adaptive initial full run: 116/1000 misses; normalized-harness clean retry (reported): 106/1000 misses.
+Hard: 76/1000 misses. S2: 99 windows, p50=233104 ns, p95=7011607 ns, p99=8548023 ns, max=8937147 ns.
+QNX target governor regression: 2965 checks, 0 failures.
+Backend: VirtualBox NEM/WHP, not HM; GIP u32UpdateHz=93, u32UpdateIntervalNS=10741500; fSupportsTscDeadline=false.
+VM: running; cpus=1; hpet=off; apic=on; ioapic=on; x2apic=off; NAT 127.0.0.1:2222 -> guest port 22.
+Before each test timefenced was absent; after the last run no timefenced/tf_hog/tf_periodic/tf_ipc process remained.
+Guest output path: /tmp/timefence-candidate-s1-debt-20261211-r1
+Host raw output path: C:\Users\prajw\OneDrive\Desktop\QNX GLOBAL\timefence\candidate_s1_rollover_fix\results\qnx_debt_fix\debt-20261211-r1
+Frozen evidence/binaries and thresholds unchanged; no VM or Windows hypervisor settings modified.
+VBoxManage settings: cpus=1; hpet="off"; apic="on"; x2apic="off"; ioapic="on"; VMState="running"; Forwarding(0)="ssh,tcp,127.0.0.1,2222,,22"
+VBox.log evidence:
+00:00:01.276684 NEM: Successfully set up partition (device handle 0000000000000ae9, partition ID 0x0)
+00:00:01.299073 TM: GIP - u32Mode=3 (Invariant) u32UpdateHz=93 u32UpdateIntervalNS=10741500 enmUseTscDelta=2 (Practically Zero) fGetGipCpu=0x1b cCpus=8
+00:00:01.925866 APIC: fPostedIntrsEnabled=false fVirtApicRegsEnabled=false fSupportsTscDeadline=false
+Dedicated guest /tmp candidate tree was removed after all raw logs were pulled and hashed; post-cleanup SSH remained reachable and no candidate/test process remained.

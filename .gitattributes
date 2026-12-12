@@ -1,0 +1,7 @@
+# Scripts and sources run inside WSL/QNX: CRLF breaks bash ("$'\r': command not found").
+* text=auto eol=lf
+*.sh text eol=lf
+
+# Evidence is hashed in SHA256SUMS manifests: store it byte-for-byte, never normalise line endings.
+results/** -text
+candidate_s1_rollover_fix/** -text

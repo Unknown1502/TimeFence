@@ -1,0 +1,43 @@
+QNX timefence-qnx 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+Wed Dec  9 16:49:50 UTC 2026
+== target_test_budget ==
+  arm_share_floors_at_tick                         ok
+  arm_share_rejects_bad_input                      ok
+  arm_share_never_overcommits                      ok
+test_budget: 45 checks, 0 failures
+EXIT target_test_budget=0
+== target_test_acct ==
+  pending_increase_reserves_budget                 ok
+  sums_saturate_instead_of_wrapping                ok
+  get_rejects_bad_ids                              ok
+test_acct: 217 checks, 0 failures
+EXIT target_test_acct=0
+== target_test_config ==
+  rejects_with_reason                              ok
+  range_errors                                     ok
+  long_line_rejected_and_err_bounded               ok
+test_config: 115 checks, 0 failures
+EXIT target_test_config=0
+== target_test_parser_audit ==
+  null_arguments_are_rejected                      ok
+  characterise_partition_id_reuse                  ok
+  characterise_sub_tick_budget_is_accepted         ok
+test_parser_audit: 889 checks, 0 failures
+EXIT target_test_parser_audit=0
+== target_test_spike_criteria ==
+  c1_requires_exactly_threads_plus_one             ok
+  c1_requires_the_enumeration_to_end_with_esrch    ok
+  c1_fails_closed_on_invalid_input                 ok
+test_spike_criteria: 133 checks, 0 failures
+EXIT target_test_spike_criteria=0
+== target_test_governor ==
+  partitions_text                                  ok
+  next_deadline_none_when_empty                    ok
+  late_timer_rolls_once                            ok
+test_governor: 871 checks, 0 failures
+EXIT target_test_governor=0
+== target_test_properties (small iteration budget) ==
+  run_p5                                           ok
+  parser inputs: 60000 (parsed OK 22027, rejected 37973); engine ops: 20008 (rejected 17179)
+test_properties: 5402453 checks, 0 failures
+EXIT target_test_properties=0

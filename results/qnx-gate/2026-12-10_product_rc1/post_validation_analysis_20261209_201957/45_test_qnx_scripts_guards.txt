@@ -1,0 +1,18 @@
+PASS run_qemu without mkqnximage on PATH (rc=2)
+PASS run_qemu bad subcommand (rc=2)
+PASS run_qemu refuses a foreign non-empty dir (rc=2)
+PASS foreign directory untouched
+PASS run_qemu start (stub) (rc=0)
+PASS start passes type/arch/extra opts then --run=-h
+PASS start asks for the ip
+PASS run_qemu start again in an mkqnximage dir (rc=0)
+PASS run_qemu no ip -> failure (rc=1)
+PASS run_qemu bad timeout (rc=2)
+PASS run_qemu missing ssh ident (rc=2)
+PASS run_qemu stop (rc=0)
+PASS stop passes --stop
+PASS build_qnx without QNX env (rc=2)
+PASS build_qnx env set but no qcc (rc=2)
+PASS build_qnx refuses when the variant is not listed (rc=2)
+failures: 0
+rc=0

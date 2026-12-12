@@ -1,0 +1,3 @@
+[timefenced 760.544] own priority=40/policy 2
+[timefenced 760.545] started: no partitions, no members; online CPUs=1
+[timefenced 760.545] clock tick ns=1000000

@@ -1,0 +1,1258 @@
+static_check_core.sh  2026-12-09T18:15:01Z  gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+files: src/core/budget.c src/core/acct.c src/core/config.c src/core/governor.c src/common/utils.c
+d33406373d394641bb86b7c892e0bb9cbd88cce2f65037a490bac8f0cb769186  src/core/budget.c
+bbcb6b8531e7b1967e64863c904bcc548614a4cb46b553167597741647437ddf  src/core/acct.c
+6a5594ed997d93c29f227d937fda66167d761b07cb46798a7528cd4e7b2c399f  src/core/config.c
+71847caa2a92824d16d6998e566b66cad0d51df8aed695e57bbd79b247719639  src/core/governor.c
+a3206bc4c9c2fb22b03f11ebb6010a314ab0327ef8d25b8fa31d39293e0b34c2  src/common/utils.c
+src/core/acct.c: In function ‘tf_acct_get’:
+src/core/acct.c:205:21: error: cast discards ‘const’ qualifier from pointer target type [-Werror=cast-qual]
+  205 |     return part_ptr((tf_acct_t *)a, part);
+      |                     ^
+src/core/acct.c: In function ‘tf_acct_part_of’:
+src/core/acct.c:239:21: error: cast discards ‘const’ qualifier from pointer target type [-Werror=cast-qual]
+  239 |     if (find_member((tf_acct_t *)a, pid, &p, &idx) == NULL) {
+      |                     ^
+cc1: all warnings being treated as errors
+FAIL warnings -O0 src/core/acct.c
+src/core/config.c: In function ‘fail’:
+src/core/config.c:27:38: error: ‘snprintf’ output may be truncated before the last format character [-Werror=format-truncation=]
+   27 |             snprintf(err, errlen, "%s", what);
+      |                                      ^
+src/core/config.c:27:13: note: ‘snprintf’ output 1 or more bytes (assuming 2) into a destination of size 1
+   27 |             snprintf(err, errlen, "%s", what);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/core/config.c:25:39: error: ‘ '’ directive output truncated writing 2 bytes into a region of size between 0 and 1 [-Werror=format-truncation=]
+   25 |             snprintf(err, errlen, "%s '%s'", what, detail);
+      |                                      ~^
+src/core/config.c:25:35: note: assuming directive output of 1 byte
+   25 |             snprintf(err, errlen, "%s '%s'", what, detail);
+      |                                   ^~~~~~~~~
+src/core/config.c:25:13: note: ‘snprintf’ output 4 or more bytes (assuming 6) into a destination of size 1
+   25 |             snprintf(err, errlen, "%s '%s'", what, detail);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/core/config.c: In function ‘tf_cmd_parse_buf’:
+src/core/config.c:330:41: error: ‘illegal byte 0x’ directive output truncated writing 15 bytes into a region of size 1 [-Werror=format-truncation=]
+  330 |                 snprintf(err, errlen, "illegal byte 0x%02x at offset %zu", (unsigned)c, i);
+      |                                        ~^~~~~~~~~~~~~~
+src/core/config.c:330:39: note: directive argument in the range [1, 255]
+  330 |                 snprintf(err, errlen, "illegal byte 0x%02x at offset %zu", (unsigned)c, i);
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/core/config.c:330:39: note: directive argument in the range [0, 255]
+src/core/config.c:330:17: note: ‘snprintf’ output between 30 and 32 bytes into a destination of size 1
+  330 |                 snprintf(err, errlen, "illegal byte 0x%02x at offset %zu", (unsigned)c, i);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/core/config.c:324:41: error: ‘NUL byte in command at offse..’ directive output truncated writing 30 bytes into a region of size 1 [-Werror=format-truncation=]
+  324 |                 snprintf(err, errlen, "NUL byte in command at offset %zu", i);
+      |                                        ~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/core/config.c:324:39: note: directive argument in the range [0, 255]
+  324 |                 snprintf(err, errlen, "NUL byte in command at offset %zu", i);
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/core/config.c:324:17: note: ‘snprintf’ output between 32 and 34 bytes into a destination of size 1
+  324 |                 snprintf(err, errlen, "NUL byte in command at offset %zu", i);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+FAIL warnings -O0 src/core/config.c
+src/core/governor.c: In function ‘tf_event_format’:
+src/core/governor.c:77:34: error: ‘seq=’ directive output truncated writing 4 bytes into a region of size 1 [-Werror=format-truncation=]
+   77 |     int n = snprintf(buf, len, "seq=%llu t=%llu ev=%s part=%s pid=%d err=%d a=%llu b=%llu c=%llu\n",
+      |                                 ~^~~
+src/core/governor.c:77:32: note: assuming directive output of 1 byte
+   77 |     int n = snprintf(buf, len, "seq=%llu t=%llu ev=%s part=%s pid=%d err=%d a=%llu b=%llu c=%llu\n",
+      |                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/core/governor.c:77:13: note: ‘snprintf’ output 45 or more bytes (assuming 61) into a destination of size 1
+   77 |     int n = snprintf(buf, len, "seq=%llu t=%llu ev=%s part=%s pid=%d err=%d a=%llu b=%llu c=%llu\n",
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   78 |                      (unsigned long long)ev->seq, (unsigned long long)ev->ts_ns, tf_ev_name(ev->kind),
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   79 |                      ev->part[0] != '\0' ? ev->part : "-", (int)ev->pid, (int)ev->err, (unsigned long long)ev->a,
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   80 |                      (unsigned long long)ev->b, (unsigned long long)ev->c);
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/core/governor.c: In function ‘reply_text’:
+src/core/governor.c:412:20: error: ‘ ’ directive output may be truncated writing 1 byte into a region of size between 0 and 1 [-Werror=format-truncation=]
+  412 |     if (len > 0 && snprintf(reply, len, "%s %s", head, tail) < 0) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/core/governor.c:412:20: note: assuming directive output of 1 byte
+src/core/governor.c:412:20: note: ‘snprintf’ output 2 or more bytes (assuming 4) into a destination of size 1
+  412 |     if (len > 0 && snprintf(reply, len, "%s %s", head, tail) < 0) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+FAIL warnings -O0 src/core/governor.c
+PASS-OR-RECORDED warnings -O0
+src/core/acct.c: In function ‘tf_acct_get’:
+src/core/acct.c:205:21: error: cast discards ‘const’ qualifier from pointer target type [-Werror=cast-qual]
+  205 |     return part_ptr((tf_acct_t *)a, part);
+      |                     ^
+src/core/acct.c: In function ‘tf_acct_part_of’:
+src/core/acct.c:239:21: error: cast discards ‘const’ qualifier from pointer target type [-Werror=cast-qual]
+  239 |     if (find_member((tf_acct_t *)a, pid, &p, &idx) == NULL) {
+      |                     ^
+cc1: all warnings being treated as errors
+FAIL warnings -O2 src/core/acct.c
+src/core/config.c: In function ‘parse_validated’:
+src/core/config.c:27:36: error: ‘%s’ directive output truncated writing 18 bytes into a region of size 1 [-Werror=format-truncation=]
+   27 |             snprintf(err, errlen, "%s", what);
+      |                                    ^~
+......
+  238 |             return fail(TF_EINVAL, err, errlen, "too many arguments", NULL);
+      |                                                 ~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/stdio.h:980,
+                 from src/core/config.c:3:
+In function ‘snprintf’,
+    inlined from ‘fail’ at src/core/config.c:27:13,
+    inlined from ‘fail’ at src/core/config.c:21:20,
+    inlined from ‘parse_validated’ at src/core/config.c:238:20:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin_snprintf’ output 19 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+src/core/config.c: In function ‘parse_validated’:
+src/core/config.c:25:36: error: ‘%s’ directive output truncated writing 33 bytes into a region of size 1 [-Werror=format-truncation=]
+   25 |             snprintf(err, errlen, "%s '%s'", what, detail);
+      |                                    ^~
+......
+  196 |         return st == TF_OK ? TF_OK : fail(st, err, errlen, "window must be <n>ns|us|ms|s, got", val);
+      |                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In function ‘fail’,
+    inlined from ‘fail’ at src/core/config.c:21:20,
+    inlined from ‘apply_kv’ at src/core/config.c:196:38,
+    inlined from ‘parse_validated’ at src/core/config.c:272:26:
+src/core/config.c:25:35: note: assuming directive output of 1 byte
+   25 |             snprintf(err, errlen, "%s '%s'", what, detail);
+      |                                   ^~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘fail’ at src/core/config.c:25:13,
+    inlined from ‘fail’ at src/core/config.c:21:20,
+    inlined from ‘apply_kv’ at src/core/config.c:196:38,
+    inlined from ‘parse_validated’ at src/core/config.c:272:26:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output 37 or more bytes (assuming 38) into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+src/core/config.c: In function ‘parse_validated’:
+src/core/config.c:25:36: error: ‘%s’ directive output truncated writing 51 bytes into a region of size 1 [-Werror=format-truncation=]
+   25 |             snprintf(err, errlen, "%s '%s'", what, detail);
+      |                                    ^~
+......
+  192 |         return st == TF_OK ? TF_OK : fail(st, err, errlen, "budget must be a percent 0.01-100 (2 decimals), got", val);
+      |                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In function ‘fail’,
+    inlined from ‘fail’ at src/core/config.c:21:20,
+    inlined from ‘apply_kv’ at src/core/config.c:192:38,
+    inlined from ‘parse_validated’ at src/core/config.c:272:26:
+src/core/config.c:25:35: note: assuming directive output of 1 byte
+   25 |             snprintf(err, errlen, "%s '%s'", what, detail);
+      |                                   ^~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘fail’ at src/core/config.c:25:13,
+    inlined from ‘fail’ at src/core/config.c:21:20,
+    inlined from ‘apply_kv’ at src/core/config.c:192:38,
+    inlined from ‘parse_validated’ at src/core/config.c:272:26:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output 55 or more bytes (assuming 56) into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+src/core/config.c: In function ‘parse_validated’:
+src/core/config.c:25:36: error: ‘%s’ directive output truncated writing 30 bytes into a region of size 1 [-Werror=format-truncation=]
+   25 |             snprintf(err, errlen, "%s '%s'", what, detail);
+      |                                    ^~
+......
+  210 |         return st == TF_OK ? TF_OK : fail(st, err, errlen, "pid must be 1..2147483647, got", val);
+      |                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In function ‘fail’,
+    inlined from ‘fail’ at src/core/config.c:21:20,
+    inlined from ‘apply_kv’ at src/core/config.c:210:38,
+    inlined from ‘parse_validated’ at src/core/config.c:272:26:
+src/core/config.c:25:35: note: assuming directive output of 1 byte
+   25 |             snprintf(err, errlen, "%s '%s'", what, detail);
+      |                                   ^~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘fail’ at src/core/config.c:25:13,
+    inlined from ‘fail’ at src/core/config.c:21:20,
+    inlined from ‘apply_kv’ at src/core/config.c:210:38,
+    inlined from ‘parse_validated’ at src/core/config.c:272:26:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output 34 or more bytes (assuming 35) into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+src/core/config.c: In function ‘parse_validated’:
+src/core/config.c:27:36: error: ‘%s’ directive output truncated writing 13 bytes into a region of size 1 [-Werror=format-truncation=]
+   27 |             snprintf(err, errlen, "%s", what);
+      |                                    ^~
+......
+  246 |         return fail(TF_EINVAL, err, errlen, "empty command", NULL);
+      |                                             ~~~~~~~~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘fail’ at src/core/config.c:27:13,
+    inlined from ‘fail’ at src/core/config.c:21:20,
+    inlined from ‘parse_validated’ at src/core/config.c:246:16:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin_snprintf’ output 14 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+src/core/config.c: In function ‘tf_cmd_parse_buf’:
+src/core/config.c:27:36: error: ‘%s’ directive output truncated writing 13 bytes into a region of size 1 [-Werror=format-truncation=]
+   27 |             snprintf(err, errlen, "%s", what);
+      |                                    ^~
+......
+  315 |         return fail(TF_EINVAL, err, errlen, "empty command", NULL);
+      |                                             ~~~~~~~~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘fail’ at src/core/config.c:27:13,
+    inlined from ‘fail’ at src/core/config.c:21:20,
+    inlined from ‘tf_cmd_parse_buf’ at src/core/config.c:315:16:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin_snprintf’ output 14 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+src/core/config.c: In function ‘tf_cmd_parse_buf’:
+src/core/config.c:27:36: error: ‘%s’ directive output truncated writing 10 bytes into a region of size 1 [-Werror=format-truncation=]
+   27 |             snprintf(err, errlen, "%s", what);
+      |                                    ^~
+......
+  312 |         return fail(TF_EINVAL, err, errlen, "null input", NULL);
+      |                                             ~~~~~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘fail’ at src/core/config.c:27:13,
+    inlined from ‘fail’ at src/core/config.c:21:20,
+    inlined from ‘tf_cmd_parse_buf’ at src/core/config.c:312:16:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin_snprintf’ output 11 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+src/core/config.c: In function ‘tf_cmd_parse_buf’:
+src/core/config.c:27:36: error: ‘%s’ directive output truncated writing 11 bytes into a region of size 1 [-Werror=format-truncation=]
+   27 |             snprintf(err, errlen, "%s", what);
+      |                                    ^~
+......
+  307 |         return fail(TF_EINVAL, err, errlen, "null output", NULL);
+      |                                             ~~~~~~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘fail’ at src/core/config.c:27:13,
+    inlined from ‘fail’ at src/core/config.c:21:20,
+    inlined from ‘tf_cmd_parse_buf’ at src/core/config.c:307:16:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin_snprintf’ output 12 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+src/core/config.c: In function ‘tf_cmd_parse_buf’:
+src/core/config.c:330:41: error: ‘illegal byte 0x’ directive output truncated writing 15 bytes into a region of size 1 [-Werror=format-truncation=]
+  330 |                 snprintf(err, errlen, "illegal byte 0x%02x at offset %zu", (unsigned)c, i);
+      |                                        ~^~~~~~~~~~~~~~
+src/core/config.c:330:39: note: directive argument in the range [1, 255]
+  330 |                 snprintf(err, errlen, "illegal byte 0x%02x at offset %zu", (unsigned)c, i);
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/core/config.c:330:39: note: directive argument in the range [0, 254]
+In function ‘snprintf’,
+    inlined from ‘tf_cmd_parse_buf’ at src/core/config.c:330:17:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 30 and 32 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+src/core/config.c: In function ‘tf_cmd_parse_buf’:
+src/core/config.c:324:41: error: ‘NUL byte in command at offse..’ directive output truncated writing 30 bytes into a region of size 1 [-Werror=format-truncation=]
+  324 |                 snprintf(err, errlen, "NUL byte in command at offset %zu", i);
+      |                                        ~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/core/config.c:324:39: note: directive argument in the range [0, 254]
+  324 |                 snprintf(err, errlen, "NUL byte in command at offset %zu", i);
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘tf_cmd_parse_buf’ at src/core/config.c:324:17:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 32 and 34 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+src/core/config.c: In function ‘tf_cmd_parse_buf’:
+src/core/config.c:27:36: error: ‘%s’ directive output truncated writing 16 bytes into a region of size 1 [-Werror=format-truncation=]
+   27 |             snprintf(err, errlen, "%s", what);
+      |                                    ^~
+......
+  318 |         return fail(TF_EINVAL, err, errlen, "command too long", NULL);
+      |                                             ~~~~~~~~~~~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘fail’ at src/core/config.c:27:13,
+    inlined from ‘fail’ at src/core/config.c:21:20,
+    inlined from ‘tf_cmd_parse_buf’ at src/core/config.c:318:16:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin_snprintf’ output 17 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+FAIL warnings -O2 src/core/config.c
+src/core/governor.c: In function ‘tf_event_format’:
+src/core/governor.c:77:34: error: ‘seq=’ directive output truncated writing 4 bytes into a region of size 1 [-Werror=format-truncation=]
+   77 |     int n = snprintf(buf, len, "seq=%llu t=%llu ev=%s part=%s pid=%d err=%d a=%llu b=%llu c=%llu\n",
+      |                                 ~^~~
+src/core/governor.c:77:32: note: assuming directive output of 1 byte
+   77 |     int n = snprintf(buf, len, "seq=%llu t=%llu ev=%s part=%s pid=%d err=%d a=%llu b=%llu c=%llu\n",
+      |                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/stdio.h:980,
+                 from src/core/governor.c:4:
+In function ‘snprintf’,
+    inlined from ‘tf_event_format’ at src/core/governor.c:77:13:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output 45 or more bytes (assuming 61) into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+In function ‘reply_text’,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:507:9:
+src/core/governor.c:412:20: error: ‘%s’ directive output truncated writing 10 bytes into a region of size 1 [-Werror=format-truncation=]
+  412 |     if (len > 0 && snprintf(reply, len, "%s %s", head, tail) < 0) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+......
+  507 |         reply_text(reply, reply_len, "OK removed", c.name);
+      |                                      ~~~~~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘reply_text’ at src/core/governor.c:412:20,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:507:9:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 12 and 27 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+In function ‘reply_text’,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:538:9:
+src/core/governor.c:412:20: error: ‘%s’ directive output truncated writing 9 bytes into a region of size 1 [-Werror=format-truncation=]
+  412 |     if (len > 0 && snprintf(reply, len, "%s %s", head, tail) < 0) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+......
+  538 |         reply_text(reply, reply_len, "OK joined", c.name);
+      |                                      ~~~~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘reply_text’ at src/core/governor.c:412:20,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:538:9:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 11 and 26 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+In function ‘reply_text’,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:471:9:
+src/core/governor.c:412:20: error: ‘%s’ directive output truncated writing 10 bytes into a region of size 1 [-Werror=format-truncation=]
+  412 |     if (len > 0 && snprintf(reply, len, "%s %s", head, tail) < 0) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+......
+  471 |         reply_text(reply, reply_len, "OK created", c.name);
+      |                                      ~~~~~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘reply_text’ at src/core/governor.c:412:20,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:471:9:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 12 and 27 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+In function ‘reply_text’,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:492:9:
+src/core/governor.c:412:20: error: ‘%s’ directive output truncated writing 11 bytes into a region of size 1 [-Werror=format-truncation=]
+  412 |     if (len > 0 && snprintf(reply, len, "%s %s", head, tail) < 0) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+......
+  492 |         reply_text(reply, reply_len, "OK modified", c.name);
+      |                                      ~~~~~~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘reply_text’ at src/core/governor.c:412:20,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:492:9:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 13 and 28 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+FAIL warnings -O2 src/core/governor.c
+PASS-OR-RECORDED warnings -O2
+src/core/acct.c: In function ‘tf_acct_get’:
+src/core/acct.c:205:21: error: cast discards ‘const’ qualifier from pointer target type [-Werror=cast-qual]
+  205 |     return part_ptr((tf_acct_t *)a, part);
+      |                     ^
+src/core/acct.c: In function ‘tf_acct_part_of’:
+src/core/acct.c:239:21: error: cast discards ‘const’ qualifier from pointer target type [-Werror=cast-qual]
+  239 |     if (find_member((tf_acct_t *)a, pid, &p, &idx) == NULL) {
+      |                     ^
+cc1: all warnings being treated as errors
+FAIL warnings -O3 src/core/acct.c
+src/core/config.c: In function ‘parse_validated’:
+src/core/config.c:27:36: error: ‘%s’ directive output truncated writing 18 bytes into a region of size 1 [-Werror=format-truncation=]
+   27 |             snprintf(err, errlen, "%s", what);
+      |                                    ^~
+......
+  238 |             return fail(TF_EINVAL, err, errlen, "too many arguments", NULL);
+      |                                                 ~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/stdio.h:980,
+                 from src/core/config.c:3:
+In function ‘snprintf’,
+    inlined from ‘fail’ at src/core/config.c:27:13,
+    inlined from ‘fail’ at src/core/config.c:21:20,
+    inlined from ‘parse_validated’ at src/core/config.c:238:20:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin_snprintf’ output 19 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+src/core/config.c: In function ‘parse_validated’:
+src/core/config.c:25:36: error: ‘%s’ directive output truncated writing 15 bytes into a region of size 1 [-Werror=format-truncation=]
+   25 |             snprintf(err, errlen, "%s '%s'", what, detail);
+      |                                    ^~
+......
+  260 |         return fail(TF_EINVAL, err, errlen, "unknown command", tok[0]);
+      |                                             ~~~~~~~~~~~~~~~~~
+In function ‘fail’,
+    inlined from ‘parse_validated’ at src/core/config.c:260:16:
+src/core/config.c:25:35: note: assuming directive output of 1 byte
+   25 |             snprintf(err, errlen, "%s '%s'", what, detail);
+      |                                   ^~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘fail’ at src/core/config.c:25:13,
+    inlined from ‘parse_validated’ at src/core/config.c:260:16:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output 19 or more bytes (assuming 20) into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+src/core/config.c: In function ‘parse_validated’:
+src/core/config.c:25:36: error: ‘%s’ directive output truncated writing 11 bytes into a region of size 1 [-Werror=format-truncation=]
+   25 |             snprintf(err, errlen, "%s '%s'", what, detail);
+      |                                    ^~
+......
+  177 |         return fail(TF_EINVAL, err, errlen, "unknown key", key);
+      |                                             ~~~~~~~~~~~~~
+In function ‘fail’,
+    inlined from ‘apply_kv’ at src/core/config.c:177:16,
+    inlined from ‘parse_validated’ at src/core/config.c:272:26:
+src/core/config.c:25:35: note: assuming directive output of 1 byte
+   25 |             snprintf(err, errlen, "%s '%s'", what, detail);
+      |                                   ^~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘fail’ at src/core/config.c:25:13,
+    inlined from ‘apply_kv’ at src/core/config.c:177:16,
+    inlined from ‘parse_validated’ at src/core/config.c:272:26:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output 15 or more bytes (assuming 16) into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+src/core/config.c: In function ‘parse_validated’:
+src/core/config.c:25:36: error: ‘%s’ directive output truncated writing 33 bytes into a region of size 1 [-Werror=format-truncation=]
+   25 |             snprintf(err, errlen, "%s '%s'", what, detail);
+      |                                    ^~
+......
+  196 |         return st == TF_OK ? TF_OK : fail(st, err, errlen, "window must be <n>ns|us|ms|s, got", val);
+      |                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In function ‘fail’,
+    inlined from ‘apply_kv’ at src/core/config.c:196:38,
+    inlined from ‘parse_validated’ at src/core/config.c:272:26:
+src/core/config.c:25:35: note: assuming directive output of 1 byte
+   25 |             snprintf(err, errlen, "%s '%s'", what, detail);
+      |                                   ^~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘fail’ at src/core/config.c:25:13,
+    inlined from ‘apply_kv’ at src/core/config.c:196:38,
+    inlined from ‘parse_validated’ at src/core/config.c:272:26:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output 37 or more bytes (assuming 38) into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+src/core/config.c: In function ‘parse_validated’:
+src/core/config.c:25:36: error: ‘%s’ directive output truncated writing 34 bytes into a region of size 1 [-Werror=format-truncation=]
+   25 |             snprintf(err, errlen, "%s '%s'", what, detail);
+      |                                    ^~
+......
+  203 |             return fail(TF_EINVAL, err, errlen, "mode must be adaptive or hard, got", val);
+      |                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In function ‘fail’,
+    inlined from ‘apply_kv’ at src/core/config.c:203:20,
+    inlined from ‘parse_validated’ at src/core/config.c:272:26:
+src/core/config.c:25:35: note: assuming directive output of 1 byte
+   25 |             snprintf(err, errlen, "%s '%s'", what, detail);
+      |                                   ^~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘fail’ at src/core/config.c:25:13,
+    inlined from ‘apply_kv’ at src/core/config.c:203:20,
+    inlined from ‘parse_validated’ at src/core/config.c:272:26:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output 38 or more bytes (assuming 39) into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+src/core/config.c: In function ‘parse_validated’:
+src/core/config.c:25:36: error: ‘%s’ directive output truncated writing 51 bytes into a region of size 1 [-Werror=format-truncation=]
+   25 |             snprintf(err, errlen, "%s '%s'", what, detail);
+      |                                    ^~
+......
+  192 |         return st == TF_OK ? TF_OK : fail(st, err, errlen, "budget must be a percent 0.01-100 (2 decimals), got", val);
+      |                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In function ‘fail’,
+    inlined from ‘apply_kv’ at src/core/config.c:192:38,
+    inlined from ‘parse_validated’ at src/core/config.c:272:26:
+src/core/config.c:25:35: note: assuming directive output of 1 byte
+   25 |             snprintf(err, errlen, "%s '%s'", what, detail);
+      |                                   ^~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘fail’ at src/core/config.c:25:13,
+    inlined from ‘apply_kv’ at src/core/config.c:192:38,
+    inlined from ‘parse_validated’ at src/core/config.c:272:26:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output 55 or more bytes (assuming 56) into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+src/core/config.c: In function ‘parse_validated’:
+src/core/config.c:25:36: error: ‘%s’ directive output truncated writing 30 bytes into a region of size 1 [-Werror=format-truncation=]
+   25 |             snprintf(err, errlen, "%s '%s'", what, detail);
+      |                                    ^~
+......
+  210 |         return st == TF_OK ? TF_OK : fail(st, err, errlen, "pid must be 1..2147483647, got", val);
+      |                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In function ‘fail’,
+    inlined from ‘apply_kv’ at src/core/config.c:210:38,
+    inlined from ‘parse_validated’ at src/core/config.c:272:26:
+src/core/config.c:25:35: note: assuming directive output of 1 byte
+   25 |             snprintf(err, errlen, "%s '%s'", what, detail);
+      |                                   ^~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘fail’ at src/core/config.c:25:13,
+    inlined from ‘apply_kv’ at src/core/config.c:210:38,
+    inlined from ‘parse_validated’ at src/core/config.c:272:26:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output 34 or more bytes (assuming 35) into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+src/core/config.c: In function ‘parse_validated’:
+src/core/config.c:25:36: error: ‘%s’ directive output truncated writing 13 bytes into a region of size 1 [-Werror=format-truncation=]
+   25 |             snprintf(err, errlen, "%s '%s'", what, detail);
+      |                                    ^~
+......
+  183 |         return fail(TF_EINVAL, err, errlen, "duplicate key", key);
+      |                                             ~~~~~~~~~~~~~~~
+In function ‘fail’,
+    inlined from ‘apply_kv’ at src/core/config.c:183:16,
+    inlined from ‘parse_validated’ at src/core/config.c:272:26:
+src/core/config.c:25:35: note: assuming directive output of 1 byte
+   25 |             snprintf(err, errlen, "%s '%s'", what, detail);
+      |                                   ^~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘fail’ at src/core/config.c:25:13,
+    inlined from ‘apply_kv’ at src/core/config.c:183:16,
+    inlined from ‘parse_validated’ at src/core/config.c:272:26:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output 17 or more bytes (assuming 18) into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+src/core/config.c: In function ‘parse_validated’:
+src/core/config.c:25:36: error: ‘%s’ directive output truncated writing 31 bytes into a region of size 1 [-Werror=format-truncation=]
+   25 |             snprintf(err, errlen, "%s '%s'", what, detail);
+      |                                    ^~
+......
+  180 |         return fail(TF_EINVAL, err, errlen, "key not valid for this command:", key);
+      |                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In function ‘fail’,
+    inlined from ‘apply_kv’ at src/core/config.c:180:16,
+    inlined from ‘parse_validated’ at src/core/config.c:272:26:
+src/core/config.c:25:35: note: assuming directive output of 1 byte
+   25 |             snprintf(err, errlen, "%s '%s'", what, detail);
+      |                                   ^~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘fail’ at src/core/config.c:25:13,
+    inlined from ‘apply_kv’ at src/core/config.c:180:16,
+    inlined from ‘parse_validated’ at src/core/config.c:272:26:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output 35 or more bytes (assuming 36) into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+src/core/config.c: In function ‘parse_validated’:
+src/core/config.c:25:36: error: ‘%s’ directive output truncated writing 23 bytes into a region of size 1 [-Werror=format-truncation=]
+   25 |             snprintf(err, errlen, "%s '%s'", what, detail);
+      |                                    ^~
+......
+  163 |         return fail(TF_EINVAL, err, errlen, "expected key=value, got", tok);
+      |                                             ~~~~~~~~~~~~~~~~~~~~~~~~~
+In function ‘fail’,
+    inlined from ‘apply_kv’ at src/core/config.c:163:16,
+    inlined from ‘parse_validated’ at src/core/config.c:272:26:
+src/core/config.c:25:35: note: assuming directive output of 1 byte
+   25 |             snprintf(err, errlen, "%s '%s'", what, detail);
+      |                                   ^~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘fail’ at src/core/config.c:25:13,
+    inlined from ‘apply_kv’ at src/core/config.c:163:16,
+    inlined from ‘parse_validated’ at src/core/config.c:272:26:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output 27 or more bytes (assuming 28) into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+src/core/config.c: In function ‘parse_validated’:
+src/core/config.c:27:36: error: ‘%s’ directive output truncated writing 69 bytes into a region of size 1 [-Werror=format-truncation=]
+   27 |             snprintf(err, errlen, "%s", what);
+      |                                    ^~
+......
+  266 |         return fail(TF_EINVAL, err, errlen, "invalid partition name (1-15 of A-Z a-z 0-9 _ -, not starting with -)", tok[1]);
+      |                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘fail’ at src/core/config.c:27:13,
+    inlined from ‘fail’ at src/core/config.c:21:20,
+    inlined from ‘parse_validated’ at src/core/config.c:266:16:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin_snprintf’ output 70 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+src/core/config.c: In function ‘parse_validated’:
+src/core/config.c:25:36: error: ‘%s’ directive output truncated writing 69 bytes into a region of size 1 [-Werror=format-truncation=]
+   25 |             snprintf(err, errlen, "%s '%s'", what, detail);
+      |                                    ^~
+......
+  266 |         return fail(TF_EINVAL, err, errlen, "invalid partition name (1-15 of A-Z a-z 0-9 _ -, not starting with -)", tok[1]);
+      |                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In function ‘fail’,
+    inlined from ‘parse_validated’ at src/core/config.c:266:16:
+src/core/config.c:25:35: note: assuming directive output of 1 byte
+   25 |             snprintf(err, errlen, "%s '%s'", what, detail);
+      |                                   ^~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘fail’ at src/core/config.c:25:13,
+    inlined from ‘parse_validated’ at src/core/config.c:266:16:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output 73 or more bytes (assuming 74) into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+src/core/config.c: In function ‘parse_validated’:
+src/core/config.c:25:36: error: ‘%s’ directive output truncated writing 28 bytes into a region of size 1 [-Werror=format-truncation=]
+   25 |             snprintf(err, errlen, "%s '%s'", what, detail);
+      |                                    ^~
+......
+  263 |         return fail(TF_EINVAL, err, errlen, "missing partition name after", tok[0]);
+      |                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In function ‘fail’,
+    inlined from ‘parse_validated’ at src/core/config.c:263:16:
+src/core/config.c:25:35: note: assuming directive output of 1 byte
+   25 |             snprintf(err, errlen, "%s '%s'", what, detail);
+      |                                   ^~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘fail’ at src/core/config.c:25:13,
+    inlined from ‘parse_validated’ at src/core/config.c:263:16:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output 32 or more bytes (assuming 33) into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+src/core/config.c: In function ‘parse_validated’:
+src/core/config.c:27:36: error: ‘%s’ directive output truncated writing 13 bytes into a region of size 1 [-Werror=format-truncation=]
+   27 |             snprintf(err, errlen, "%s", what);
+      |                                    ^~
+......
+  246 |         return fail(TF_EINVAL, err, errlen, "empty command", NULL);
+      |                                             ~~~~~~~~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘fail’ at src/core/config.c:27:13,
+    inlined from ‘fail’ at src/core/config.c:21:20,
+    inlined from ‘parse_validated’ at src/core/config.c:246:16:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin_snprintf’ output 14 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+src/core/config.c: In function ‘tf_cmd_parse_buf’:
+src/core/config.c:27:36: error: ‘%s’ directive output truncated writing 13 bytes into a region of size 1 [-Werror=format-truncation=]
+   27 |             snprintf(err, errlen, "%s", what);
+      |                                    ^~
+......
+  315 |         return fail(TF_EINVAL, err, errlen, "empty command", NULL);
+      |                                             ~~~~~~~~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘fail’ at src/core/config.c:27:13,
+    inlined from ‘fail’ at src/core/config.c:21:20,
+    inlined from ‘tf_cmd_parse_buf’ at src/core/config.c:315:16:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin_snprintf’ output 14 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+src/core/config.c: In function ‘tf_cmd_parse_buf’:
+src/core/config.c:27:36: error: ‘%s’ directive output truncated writing 10 bytes into a region of size 1 [-Werror=format-truncation=]
+   27 |             snprintf(err, errlen, "%s", what);
+      |                                    ^~
+......
+  312 |         return fail(TF_EINVAL, err, errlen, "null input", NULL);
+      |                                             ~~~~~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘fail’ at src/core/config.c:27:13,
+    inlined from ‘fail’ at src/core/config.c:21:20,
+    inlined from ‘tf_cmd_parse_buf’ at src/core/config.c:312:16:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin_snprintf’ output 11 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+src/core/config.c: In function ‘tf_cmd_parse_buf’:
+src/core/config.c:27:36: error: ‘%s’ directive output truncated writing 11 bytes into a region of size 1 [-Werror=format-truncation=]
+   27 |             snprintf(err, errlen, "%s", what);
+      |                                    ^~
+......
+  307 |         return fail(TF_EINVAL, err, errlen, "null output", NULL);
+      |                                             ~~~~~~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘fail’ at src/core/config.c:27:13,
+    inlined from ‘fail’ at src/core/config.c:21:20,
+    inlined from ‘tf_cmd_parse_buf’ at src/core/config.c:307:16:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin_snprintf’ output 12 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+src/core/config.c: In function ‘tf_cmd_parse_buf’:
+src/core/config.c:330:41: error: ‘illegal byte 0x’ directive output truncated writing 15 bytes into a region of size 1 [-Werror=format-truncation=]
+  330 |                 snprintf(err, errlen, "illegal byte 0x%02x at offset %zu", (unsigned)c, i);
+      |                                        ~^~~~~~~~~~~~~~
+src/core/config.c:330:39: note: directive argument in the range [1, 255]
+  330 |                 snprintf(err, errlen, "illegal byte 0x%02x at offset %zu", (unsigned)c, i);
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/core/config.c:330:39: note: directive argument in the range [0, 254]
+In function ‘snprintf’,
+    inlined from ‘tf_cmd_parse_buf’ at src/core/config.c:330:17:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 30 and 32 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+src/core/config.c: In function ‘tf_cmd_parse_buf’:
+src/core/config.c:324:41: error: ‘NUL byte in command at offse..’ directive output truncated writing 30 bytes into a region of size 1 [-Werror=format-truncation=]
+  324 |                 snprintf(err, errlen, "NUL byte in command at offset %zu", i);
+      |                                        ~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/core/config.c:324:39: note: directive argument in the range [0, 254]
+  324 |                 snprintf(err, errlen, "NUL byte in command at offset %zu", i);
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘tf_cmd_parse_buf’ at src/core/config.c:324:17:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 32 and 34 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+src/core/config.c: In function ‘tf_cmd_parse_buf’:
+src/core/config.c:27:36: error: ‘%s’ directive output truncated writing 16 bytes into a region of size 1 [-Werror=format-truncation=]
+   27 |             snprintf(err, errlen, "%s", what);
+      |                                    ^~
+......
+  318 |         return fail(TF_EINVAL, err, errlen, "command too long", NULL);
+      |                                             ~~~~~~~~~~~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘fail’ at src/core/config.c:27:13,
+    inlined from ‘fail’ at src/core/config.c:21:20,
+    inlined from ‘tf_cmd_parse_buf’ at src/core/config.c:318:16:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin_snprintf’ output 17 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+FAIL warnings -O3 src/core/config.c
+src/core/governor.c: In function ‘tf_event_format’:
+src/core/governor.c:77:34: error: ‘seq=’ directive output truncated writing 4 bytes into a region of size 1 [-Werror=format-truncation=]
+   77 |     int n = snprintf(buf, len, "seq=%llu t=%llu ev=%s part=%s pid=%d err=%d a=%llu b=%llu c=%llu\n",
+      |                                 ~^~~
+In file included from /usr/include/stdio.h:980,
+                 from src/core/governor.c:4:
+In function ‘snprintf’,
+    inlined from ‘tf_event_format’ at src/core/governor.c:77:13:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 49 and 182 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+In function ‘reply_text’,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘fail_reply’ at src/core/governor.c:422:9,
+    inlined from ‘fail_reply’ at src/core/governor.c:417:20,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:456:16:
+src/core/governor.c:412:20: error: ‘%s’ directive output may be truncated writing up to 79 bytes into a region of size 1 [-Werror=format-truncation=]
+  412 |     if (len > 0 && snprintf(reply, len, "%s %s", head, tail) < 0) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+......
+  422 |         reply_text(reply, len, head, why);
+      |                                ~~~~
+In function ‘snprintf’,
+    inlined from ‘reply_text’ at src/core/governor.c:412:20,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘fail_reply’ at src/core/governor.c:422:9,
+    inlined from ‘fail_reply’ at src/core/governor.c:417:20,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:456:16:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 2 and 176 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+In function ‘reply_text’,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:507:9:
+src/core/governor.c:412:20: error: ‘%s’ directive output truncated writing 10 bytes into a region of size 1 [-Werror=format-truncation=]
+  412 |     if (len > 0 && snprintf(reply, len, "%s %s", head, tail) < 0) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+......
+  507 |         reply_text(reply, reply_len, "OK removed", c.name);
+      |                                      ~~~~~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘reply_text’ at src/core/governor.c:412:20,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:507:9:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 12 and 27 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+In function ‘reply_text’,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘fail_reply’ at src/core/governor.c:422:9,
+    inlined from ‘fail_reply’ at src/core/governor.c:417:20,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:504:20:
+src/core/governor.c:412:20: error: ‘%s’ directive output may be truncated writing up to 79 bytes into a region of size 1 [-Werror=format-truncation=]
+  412 |     if (len > 0 && snprintf(reply, len, "%s %s", head, tail) < 0) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+......
+  422 |         reply_text(reply, len, head, why);
+      |                                ~~~~
+In function ‘snprintf’,
+    inlined from ‘reply_text’ at src/core/governor.c:412:20,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘fail_reply’ at src/core/governor.c:422:9,
+    inlined from ‘fail_reply’ at src/core/governor.c:417:20,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:504:20:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 2 and 96 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+In function ‘reply_text’,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘fail_reply’ at src/core/governor.c:422:9,
+    inlined from ‘fail_reply’ at src/core/governor.c:417:20,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:498:20:
+src/core/governor.c:412:20: error: ‘%s’ directive output may be truncated writing up to 79 bytes into a region of size 1 [-Werror=format-truncation=]
+  412 |     if (len > 0 && snprintf(reply, len, "%s %s", head, tail) < 0) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+......
+  422 |         reply_text(reply, len, head, why);
+      |                                ~~~~
+In function ‘snprintf’,
+    inlined from ‘reply_text’ at src/core/governor.c:412:20,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘fail_reply’ at src/core/governor.c:422:9,
+    inlined from ‘fail_reply’ at src/core/governor.c:417:20,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:498:20:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 2 and 96 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+In function ‘reply_text’,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘fail_reply’ at src/core/governor.c:422:9,
+    inlined from ‘fail_reply’ at src/core/governor.c:417:20,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:525:20:
+src/core/governor.c:412:20: error: ‘%s’ directive output may be truncated writing up to 79 bytes into a region of size 1 [-Werror=format-truncation=]
+  412 |     if (len > 0 && snprintf(reply, len, "%s %s", head, tail) < 0) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+......
+  422 |         reply_text(reply, len, head, why);
+      |                                ~~~~
+In function ‘snprintf’,
+    inlined from ‘reply_text’ at src/core/governor.c:412:20,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘fail_reply’ at src/core/governor.c:422:9,
+    inlined from ‘fail_reply’ at src/core/governor.c:417:20,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:525:20:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 19 and 98 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+In function ‘reply_text’,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:538:9:
+src/core/governor.c:412:20: error: ‘%s’ directive output truncated writing 9 bytes into a region of size 1 [-Werror=format-truncation=]
+  412 |     if (len > 0 && snprintf(reply, len, "%s %s", head, tail) < 0) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+......
+  538 |         reply_text(reply, reply_len, "OK joined", c.name);
+      |                                      ~~~~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘reply_text’ at src/core/governor.c:412:20,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:538:9:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 11 and 26 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+In function ‘reply_text’,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘fail_reply’ at src/core/governor.c:422:9,
+    inlined from ‘fail_reply’ at src/core/governor.c:417:20,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:531:20:
+src/core/governor.c:412:20: error: ‘%s’ directive output may be truncated writing up to 79 bytes into a region of size 1 [-Werror=format-truncation=]
+  412 |     if (len > 0 && snprintf(reply, len, "%s %s", head, tail) < 0) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+......
+  422 |         reply_text(reply, len, head, why);
+      |                                ~~~~
+In function ‘snprintf’,
+    inlined from ‘reply_text’ at src/core/governor.c:412:20,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘fail_reply’ at src/core/governor.c:422:9,
+    inlined from ‘fail_reply’ at src/core/governor.c:417:20,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:531:20:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 40 and 119 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+In function ‘reply_text’,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘fail_reply’ at src/core/governor.c:422:9,
+    inlined from ‘fail_reply’ at src/core/governor.c:417:20,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:521:20:
+src/core/governor.c:412:20: error: ‘%s’ directive output may be truncated writing up to 79 bytes into a region of size 1 [-Werror=format-truncation=]
+  412 |     if (len > 0 && snprintf(reply, len, "%s %s", head, tail) < 0) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+......
+  422 |         reply_text(reply, len, head, why);
+      |                                ~~~~
+In function ‘snprintf’,
+    inlined from ‘reply_text’ at src/core/governor.c:412:20,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘fail_reply’ at src/core/governor.c:422:9,
+    inlined from ‘fail_reply’ at src/core/governor.c:417:20,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:521:20:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 41 and 120 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+In function ‘reply_text’,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘fail_reply’ at src/core/governor.c:422:9,
+    inlined from ‘fail_reply’ at src/core/governor.c:417:20,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:516:20:
+src/core/governor.c:412:20: error: ‘%s’ directive output may be truncated writing up to 79 bytes into a region of size 1 [-Werror=format-truncation=]
+  412 |     if (len > 0 && snprintf(reply, len, "%s %s", head, tail) < 0) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+......
+  422 |         reply_text(reply, len, head, why);
+      |                                ~~~~
+In function ‘snprintf’,
+    inlined from ‘reply_text’ at src/core/governor.c:412:20,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘fail_reply’ at src/core/governor.c:422:9,
+    inlined from ‘fail_reply’ at src/core/governor.c:417:20,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:516:20:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 59 and 138 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+In function ‘reply_text’,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘fail_reply’ at src/core/governor.c:422:9,
+    inlined from ‘fail_reply’ at src/core/governor.c:417:20,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:513:20:
+src/core/governor.c:412:20: error: ‘%s’ directive output may be truncated writing up to 79 bytes into a region of size 1 [-Werror=format-truncation=]
+  412 |     if (len > 0 && snprintf(reply, len, "%s %s", head, tail) < 0) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+......
+  422 |         reply_text(reply, len, head, why);
+      |                                ~~~~
+In function ‘snprintf’,
+    inlined from ‘reply_text’ at src/core/governor.c:412:20,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘fail_reply’ at src/core/governor.c:422:9,
+    inlined from ‘fail_reply’ at src/core/governor.c:417:20,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:513:20:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 2 and 96 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+In function ‘reply_text’,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:471:9:
+src/core/governor.c:412:20: error: ‘%s’ directive output truncated writing 10 bytes into a region of size 1 [-Werror=format-truncation=]
+  412 |     if (len > 0 && snprintf(reply, len, "%s %s", head, tail) < 0) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+......
+  471 |         reply_text(reply, reply_len, "OK created", c.name);
+      |                                      ~~~~~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘reply_text’ at src/core/governor.c:412:20,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:471:9:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 12 and 27 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+In function ‘reply_text’,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘fail_reply’ at src/core/governor.c:422:9,
+    inlined from ‘fail_reply’ at src/core/governor.c:417:20,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:466:20:
+src/core/governor.c:412:20: error: ‘%s’ directive output may be truncated writing up to 79 bytes into a region of size 1 [-Werror=format-truncation=]
+  412 |     if (len > 0 && snprintf(reply, len, "%s %s", head, tail) < 0) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+......
+  422 |         reply_text(reply, len, head, why);
+      |                                ~~~~
+In function ‘snprintf’,
+    inlined from ‘reply_text’ at src/core/governor.c:412:20,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘fail_reply’ at src/core/governor.c:422:9,
+    inlined from ‘fail_reply’ at src/core/governor.c:417:20,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:466:20:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 2 and 96 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+In function ‘reply_text’,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘fail_reply’ at src/core/governor.c:422:9,
+    inlined from ‘fail_reply’ at src/core/governor.c:417:20,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:462:20:
+src/core/governor.c:412:20: error: ‘%s’ directive output may be truncated writing up to 79 bytes into a region of size 1 [-Werror=format-truncation=]
+  412 |     if (len > 0 && snprintf(reply, len, "%s %s", head, tail) < 0) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+......
+  422 |         reply_text(reply, len, head, why);
+      |                                ~~~~
+In function ‘snprintf’,
+    inlined from ‘reply_text’ at src/core/governor.c:412:20,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘fail_reply’ at src/core/governor.c:422:9,
+    inlined from ‘fail_reply’ at src/core/governor.c:417:20,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:462:20:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 34 and 113 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+In function ‘reply_text’,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘fail_reply’ at src/core/governor.c:422:9,
+    inlined from ‘fail_reply’ at src/core/governor.c:417:20,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:485:24:
+src/core/governor.c:412:20: error: ‘%s’ directive output may be truncated writing up to 79 bytes into a region of size 1 [-Werror=format-truncation=]
+  412 |     if (len > 0 && snprintf(reply, len, "%s %s", head, tail) < 0) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+......
+  422 |         reply_text(reply, len, head, why);
+      |                                ~~~~
+In function ‘snprintf’,
+    inlined from ‘reply_text’ at src/core/governor.c:412:20,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘fail_reply’ at src/core/governor.c:422:9,
+    inlined from ‘fail_reply’ at src/core/governor.c:417:20,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:485:24:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 2 and 96 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+In function ‘reply_text’,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:492:9:
+src/core/governor.c:412:20: error: ‘%s’ directive output truncated writing 11 bytes into a region of size 1 [-Werror=format-truncation=]
+  412 |     if (len > 0 && snprintf(reply, len, "%s %s", head, tail) < 0) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+......
+  492 |         reply_text(reply, reply_len, "OK modified", c.name);
+      |                                      ~~~~~~~~~~~~~
+In function ‘snprintf’,
+    inlined from ‘reply_text’ at src/core/governor.c:412:20,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:492:9:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 13 and 28 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+In function ‘reply_text’,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘fail_reply’ at src/core/governor.c:422:9,
+    inlined from ‘fail_reply’ at src/core/governor.c:417:20,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:477:20:
+src/core/governor.c:412:20: error: ‘%s’ directive output may be truncated writing up to 79 bytes into a region of size 1 [-Werror=format-truncation=]
+  412 |     if (len > 0 && snprintf(reply, len, "%s %s", head, tail) < 0) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+......
+  422 |         reply_text(reply, len, head, why);
+      |                                ~~~~
+In function ‘snprintf’,
+    inlined from ‘reply_text’ at src/core/governor.c:412:20,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘fail_reply’ at src/core/governor.c:422:9,
+    inlined from ‘fail_reply’ at src/core/governor.c:417:20,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:477:20:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 2 and 96 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+In function ‘reply_text’,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘fail_reply’ at src/core/governor.c:422:9,
+    inlined from ‘fail_reply’ at src/core/governor.c:417:20,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:544:12:
+src/core/governor.c:412:20: error: ‘%s’ directive output may be truncated writing up to 79 bytes into a region of size 1 [-Werror=format-truncation=]
+  412 |     if (len > 0 && snprintf(reply, len, "%s %s", head, tail) < 0) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+......
+  422 |         reply_text(reply, len, head, why);
+      |                                ~~~~
+In function ‘snprintf’,
+    inlined from ‘reply_text’ at src/core/governor.c:412:20,
+    inlined from ‘reply_text’ at src/core/governor.c:410:13,
+    inlined from ‘fail_reply’ at src/core/governor.c:422:9,
+    inlined from ‘fail_reply’ at src/core/governor.c:417:20,
+    inlined from ‘tf_gov_command’ at src/core/governor.c:544:12:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: ‘__builtin___snprintf_chk’ output between 17 and 96 bytes into a destination of size 1
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+FAIL warnings -O3 src/core/governor.c
+PASS-OR-RECORDED warnings -O3
+RESULT static_check_core FAIL (rc=1)

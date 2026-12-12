@@ -1,0 +1,16 @@
+﻿2-vCPU timer-stall diagnostic - 2026-12-10 - verdict: STILL BLOCKED (root cause not found; no multi-CPU claim)
+
+Setup: throw-away clone timefence-qnx-2vcpu-diag of the known-good 1-vCPU VM (never the original). Probe: clkprobe (3 s spin in main thread, second thread nanosleep 8x100 ms), expected first sleep ~100 ms.
+Variants are listed in diag-summary.tsv; raw output in diag-<variant>.txt.
+ - base2 (2 vCPU)        STALL (sleep took ~3 s)    - reproduces the earlier defect
+ - nested-off            STALL
+ - hpet-on               STALL
+ - x2apic-off            NOBOOT (VBoxManage: "Cannot disable the APIC for a 64-bit guest"): the clone was already x2apic=off, so this variant did not test anything.
+ - pv-hyperv/legacy/minimal NOBOOT. NOT CLEAN: my 'undo' of the previous variant had set x2apic=on, so the base config differed from base2 when these ran.
+   (Earlier, on the original VM, 'paravirt none' failed with "init_qtime.c:34 ASSERT ... No system clock" - QNX needs the kvm paravirt clock.) The clone was restored to x2apic=off, kvm afterwards.
+Established facts (earlier, results/qnx-gate/2026-12-09_win_vbox_run1/diag_2vcpu_timer_wakeup_stall.txt):
+ * independent of TimeFence code: plain 'sleep 1' hangs while a hog spins on the other CPU; two spinning threads run in parallel (SMP works); CLOCK_MONOTONIC advances correctly.
+ * a hog at lower priority or pinned to either CPU (on -C) does not help; the sleeper is woken only when the spinner ends or another interrupt (e.g. network) arrives.
+Hypothesis (unproven): a wake-up (IPI/timer) aimed at a halted vCPU is not delivered while the other vCPU executes without VM exits under VirtualBox NEM/WHP on this host.
+Spike sources were audited: the spike programs are not involved (the stall reproduces with sleep(1)).
+Not tried (needs a decision or privilege): native VT-x (would need disabling Hyper-V/VBS - forbidden), other hypervisor, QEMU/WHPX, hardware. Next honest step: test on another host or hypervisor.

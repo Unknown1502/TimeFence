@@ -1,0 +1,336 @@
+====================================================================================================
+RUN run1
+--- s1_adaptive_10ms window=10 ms budget=2.50 ms
+  windows=757 pulses=253  pulses/window=0.334
+  pulse lateness (consumed-at-pulse minus budget): n=253 min=-2.500 p50=6.322 p90=6.706 p99=7.453 max=7.677 (ms)
+    early pulses (consumed < budget): 1
+  window overshoot (consumed-at-roll minus budget): n=757 min=0.485 p50=7.021 p90=7.767 p99=16.258 max=18.146 (ms)
+  WINDOW spacing minus nominal window (deadline timer lateness incl. roll drift): n=756 min=0.004 p50=1.000 p90=9.590 p99=10.958 max=20.562 (ms)
+  PULSE->ENFORCE event timestamp gap (governor processing incl. demote/stop): n=252 min=0.026 p50=0.047 p90=0.072 p99=0.432 max=0.664 (ms)
+  PULSE arrival after window start: n=253 min=0.005 p50=9.257 p90=10.136 p99=10.497 max=10.748 (ms)
+  periodicity of PULSE timestamps: best period 10.38 ms resultant length R=0.643 (N=253; R>0.17 is p<0.001 under uniform phase)
+  periodicity of WINDOW timestamps: best period 10.38 ms R=0.625 (N=757)
+--- s1_hard_10ms window=10 ms budget=2.50 ms
+  windows=765 pulses=255  pulses/window=0.333
+  pulse lateness (consumed-at-pulse minus budget): n=255 min=0.001 p50=6.266 p90=6.717 p99=7.376 max=7.484 (ms)
+    early pulses (consumed < budget): 0
+  window overshoot (consumed-at-roll minus budget): n=765 min=0.002 p50=6.984 p90=7.675 p99=14.443 max=20.311 (ms)
+  WINDOW spacing minus nominal window (deadline timer lateness incl. roll drift): n=764 min=0.024 p50=0.989 p90=9.512 p99=10.504 max=54.151 (ms)
+  PULSE->ENFORCE event timestamp gap (governor processing incl. demote/stop): n=255 min=0.003 p50=0.007 p90=0.008 p99=0.016 max=0.036 (ms)
+  PULSE arrival after window start: n=255 min=2.637 p50=9.159 p90=10.047 p99=10.369 max=10.716 (ms)
+  periodicity of PULSE timestamps: best period 10.38 ms resultant length R=0.675 (N=255; R>0.16 is p<0.001 under uniform phase)
+  periodicity of WINDOW timestamps: best period 10.38 ms R=0.545 (N=765)
+--- s1_adaptive_100ms window=100 ms budget=25.00 ms
+  windows=96 pulses=96  pulses/window=1.000
+  pulse lateness (consumed-at-pulse minus budget): n=96 min=3.269 p50=5.091 p90=5.653 p99=5.984 max=15.462 (ms)
+    early pulses (consumed < budget): 0
+  window overshoot (consumed-at-roll minus budget): n=96 min=48.042 p50=54.150 p90=64.092 p99=76.767 max=77.188 (ms)
+  WINDOW spacing minus nominal window (deadline timer lateness incl. roll drift): n=95 min=1.441 p50=3.731 p90=4.841 p99=13.582 max=14.239 (ms)
+  PULSE->ENFORCE event timestamp gap (governor processing incl. demote/stop): n=96 min=0.043 p50=0.048 p90=0.081 p99=0.381 max=0.655 (ms)
+  PULSE arrival after window start: n=96 min=29.286 p50=31.042 p90=31.713 p99=32.074 max=41.538 (ms)
+  periodicity of PULSE timestamps: best period 11.53 ms resultant length R=0.704 (N=96; R>0.27 is p<0.001 under uniform phase)
+  periodicity of WINDOW timestamps: best period 11.53 ms R=0.723 (N=96)
+--- s1_hard_100ms window=100 ms budget=25.00 ms
+  windows=99 pulses=99  pulses/window=1.000
+  pulse lateness (consumed-at-pulse minus budget): n=99 min=0.087 p50=5.056 p90=8.652 p99=9.752 max=9.846 (ms)
+    early pulses (consumed < budget): 0
+  window overshoot (consumed-at-roll minus budget): n=99 min=0.088 p50=5.056 p90=8.653 p99=9.753 max=9.847 (ms)
+  WINDOW spacing minus nominal window (deadline timer lateness incl. roll drift): n=98 min=0.100 p50=1.078 p90=1.903 p99=2.596 max=16.645 (ms)
+  PULSE->ENFORCE event timestamp gap (governor processing incl. demote/stop): n=99 min=0.004 p50=0.008 p90=0.010 p99=0.017 max=0.022 (ms)
+  PULSE arrival after window start: n=99 min=25.801 p50=30.754 p90=34.603 p99=35.686 max=36.064 (ms)
+  periodicity of PULSE timestamps: best period 10.41 ms resultant length R=0.632 (N=99; R>0.26 is p<0.001 under uniform phase)
+  periodicity of WINDOW timestamps: best period 16.86 ms R=0.962 (N=99)
+--- s2_hard window=100 ms budget=25.00 ms
+  windows=99 pulses=99  pulses/window=1.000
+  pulse lateness (consumed-at-pulse minus budget): n=99 min=0.178 p50=5.593 p90=9.049 p99=10.260 max=11.422 (ms)
+    early pulses (consumed < budget): 0
+  window overshoot (consumed-at-roll minus budget): n=99 min=0.179 p50=5.594 p90=9.049 p99=10.261 max=11.423 (ms)
+  WINDOW spacing minus nominal window (deadline timer lateness incl. roll drift): n=98 min=0.343 p50=1.039 p90=1.680 p99=2.152 max=2.163 (ms)
+  PULSE->ENFORCE event timestamp gap (governor processing incl. demote/stop): n=99 min=0.006 p50=0.008 p90=0.011 p99=0.012 max=0.019 (ms)
+  PULSE arrival after window start: n=99 min=25.627 p50=31.210 p90=35.637 p99=36.797 max=37.390 (ms)
+  periodicity of PULSE timestamps: best period 11.64 ms resultant length R=0.548 (N=99; R>0.26 is p<0.001 under uniform phase)
+  periodicity of WINDOW timestamps: best period 20.22 ms R=0.918 (N=99)
+--- s3_adaptive window=100 ms budget=20.00 ms
+  windows=96 pulses=97  pulses/window=1.010
+  pulse lateness (consumed-at-pulse minus budget): n=97 min=0.005 p50=1.316 p90=10.007 p99=10.407 max=10.428 (ms)
+    early pulses (consumed < budget): 0
+  window overshoot (consumed-at-roll minus budget): n=96 min=75.072 p50=80.524 p90=81.615 p99=91.634 max=91.867 (ms)
+  WINDOW spacing minus nominal window (deadline timer lateness incl. roll drift): n=95 min=1.317 p50=3.726 p90=4.655 p99=13.823 max=14.770 (ms)
+  PULSE->ENFORCE event timestamp gap (governor processing incl. demote/stop): n=97 min=0.042 p50=0.049 p90=0.226 p99=0.536 max=0.537 (ms)
+  PULSE arrival after window start: n=97 min=20.489 p50=21.890 p90=31.121 p99=31.842 max=31.896 (ms)
+  periodicity of PULSE timestamps: best period 11.52 ms resultant length R=0.801 (N=97; R>0.27 is p<0.001 under uniform phase)
+  periodicity of WINDOW timestamps: best period 12.96 ms R=0.882 (N=96)
+--- s3_hard window=100 ms budget=20.00 ms
+  windows=99 pulses=99  pulses/window=1.000
+  pulse lateness (consumed-at-pulse minus budget): n=99 min=0.225 p50=4.972 p90=9.365 p99=10.143 max=10.241 (ms)
+    early pulses (consumed < budget): 0
+  window overshoot (consumed-at-roll minus budget): n=99 min=0.226 p50=4.972 p90=9.365 p99=10.144 max=10.242 (ms)
+  WINDOW spacing minus nominal window (deadline timer lateness incl. roll drift): n=98 min=0.155 p50=1.181 p90=1.821 p99=2.667 max=2.754 (ms)
+  PULSE->ENFORCE event timestamp gap (governor processing incl. demote/stop): n=99 min=0.004 p50=0.008 p90=0.010 p99=0.022 max=0.027 (ms)
+  PULSE arrival after window start: n=99 min=20.559 p50=25.577 p90=30.329 p99=30.936 max=31.046 (ms)
+  periodicity of PULSE timestamps: best period 13.13 ms resultant length R=0.734 (N=99; R>0.26 is p<0.001 under uniform phase)
+  periodicity of WINDOW timestamps: best period 20.24 ms R=0.962 (N=99)
+--- s10_20ms window=20 ms budget=5.00 ms
+  windows=380 pulses=376  pulses/window=0.989
+  pulse lateness (consumed-at-pulse minus budget): n=376 min=1.799 p50=5.043 p90=5.349 p99=5.522 max=7.540 (ms)
+    early pulses (consumed < budget): 0
+  window overshoot (consumed-at-roll minus budget): n=380 min=4.866 p50=15.040 p90=15.466 p99=24.097 max=25.706 (ms)
+  WINDOW spacing minus nominal window (deadline timer lateness incl. roll drift): n=379 min=0.035 p50=0.814 p90=1.280 p99=10.165 max=11.415 (ms)
+  PULSE->ENFORCE event timestamp gap (governor processing incl. demote/stop): n=376 min=0.036 p50=0.055 p90=0.227 p99=0.573 max=0.994 (ms)
+  PULSE arrival after window start: n=376 min=6.979 p50=10.426 p90=10.760 p99=11.578 max=13.128 (ms)
+  periodicity of PULSE timestamps: best period 10.41 ms resultant length R=0.811 (N=376; R>0.14 is p<0.001 under uniform phase)
+  periodicity of WINDOW timestamps: best period 10.41 ms R=0.800 (N=380)
+--- s10_50ms window=50 ms budget=12.50 ms
+  windows=153 pulses=153  pulses/window=1.000
+  pulse lateness (consumed-at-pulse minus budget): n=153 min=3.003 p50=7.657 p90=8.031 p99=8.358 max=8.435 (ms)
+    early pulses (consumed < budget): 0
+  window overshoot (consumed-at-roll minus budget): n=153 min=34.231 p50=37.460 p90=38.262 p99=42.934 max=47.781 (ms)
+  WINDOW spacing minus nominal window (deadline timer lateness incl. roll drift): n=152 min=0.975 p50=2.052 p90=2.792 p99=3.311 max=12.610 (ms)
+  PULSE->ENFORCE event timestamp gap (governor processing incl. demote/stop): n=153 min=0.045 p50=0.054 p90=0.129 p99=0.392 max=0.541 (ms)
+  PULSE arrival after window start: n=153 min=16.049 p50=20.791 p90=21.344 p99=21.884 max=22.065 (ms)
+  periodicity of PULSE timestamps: best period 10.43 ms resultant length R=0.707 (N=153; R>0.21 is p<0.001 under uniform phase)
+  periodicity of WINDOW timestamps: best period 10.43 ms R=0.701 (N=153)
+--- s10_100ms window=100 ms budget=25.00 ms
+  windows=76 pulses=77  pulses/window=1.013
+  pulse lateness (consumed-at-pulse minus budget): n=77 min=3.988 p50=5.217 p90=5.533 p99=5.944 max=10.045 (ms)
+    early pulses (consumed < budget): 0
+  window overshoot (consumed-at-roll minus budget): n=76 min=73.338 p50=75.809 p90=76.724 p99=77.254 max=80.394 (ms)
+  WINDOW spacing minus nominal window (deadline timer lateness incl. roll drift): n=75 min=1.964 p50=4.006 p90=4.965 p99=5.391 max=6.759 (ms)
+  PULSE->ENFORCE event timestamp gap (governor processing incl. demote/stop): n=77 min=0.046 p50=0.056 p90=0.123 p99=0.635 max=0.755 (ms)
+  PULSE arrival after window start: n=77 min=30.233 p50=31.255 p90=31.684 p99=32.454 max=36.171 (ms)
+  periodicity of PULSE timestamps: best period 20.80 ms resultant length R=0.821 (N=77; R>0.30 is p<0.001 under uniform phase)
+  periodicity of WINDOW timestamps: best period 20.80 ms R=0.823 (N=76)
+--- s10_200ms window=200 ms budget=50.00 ms
+  windows=38 pulses=39  pulses/window=1.026
+  pulse lateness (consumed-at-pulse minus budget): n=39 min=0.036 p50=0.547 p90=9.936 p99=20.499 max=20.499 (ms)
+    early pulses (consumed < budget): 0
+  window overshoot (consumed-at-roll minus budget): n=38 min=100.550 p50=151.336 p90=153.024 p99=154.125 max=154.125 (ms)
+  WINDOW spacing minus nominal window (deadline timer lateness incl. roll drift): n=37 min=0.203 p50=7.841 p90=9.031 p99=10.236 max=10.236 (ms)
+  PULSE->ENFORCE event timestamp gap (governor processing incl. demote/stop): n=39 min=0.047 p50=0.056 p90=0.098 p99=0.424 max=0.424 (ms)
+  PULSE arrival after window start: n=39 min=51.322 p50=52.152 p90=62.092 p99=72.262 max=72.262 (ms)
+  periodicity of PULSE timestamps: best period 9.91 ms resultant length R=0.616 (N=39; R>0.42 is p<0.001 under uniform phase)
+  periodicity of WINDOW timestamps: best period 18.91 ms R=0.815 (N=38)
+====================================================================================================
+RUN run2
+--- s1_adaptive_10ms window=10 ms budget=2.50 ms
+  windows=762 pulses=235  pulses/window=0.308
+  pulse lateness (consumed-at-pulse minus budget): n=235 min=0.391 p50=6.325 p90=6.699 p99=7.402 max=7.581 (ms)
+    early pulses (consumed < budget): 0
+  window overshoot (consumed-at-roll minus budget): n=762 min=0.578 p50=7.047 p90=7.702 p99=16.208 max=17.792 (ms)
+  WINDOW spacing minus nominal window (deadline timer lateness incl. roll drift): n=761 min=0.000 p50=0.995 p90=9.592 p99=10.652 max=20.633 (ms)
+  PULSE->ENFORCE event timestamp gap (governor processing incl. demote/stop): n=235 min=0.030 p50=0.047 p90=0.067 p99=0.401 max=1.471 (ms)
+  PULSE arrival after window start: n=235 min=3.101 p50=9.330 p90=9.982 p99=10.446 max=10.702 (ms)
+  periodicity of PULSE timestamps: best period 10.39 ms resultant length R=0.489 (N=235; R>0.17 is p<0.001 under uniform phase)
+  periodicity of WINDOW timestamps: best period 10.39 ms R=0.462 (N=762)
+--- s1_hard_10ms window=10 ms budget=2.50 ms
+  windows=768 pulses=233  pulses/window=0.303
+  pulse lateness (consumed-at-pulse minus budget): n=233 min=-2.500 p50=6.219 p90=6.724 p99=7.691 max=7.744 (ms)
+    early pulses (consumed < budget): 1
+  window overshoot (consumed-at-roll minus budget): n=768 min=0.057 p50=6.996 p90=7.731 p99=16.492 max=18.139 (ms)
+  WINDOW spacing minus nominal window (deadline timer lateness incl. roll drift): n=767 min=0.007 p50=1.000 p90=9.547 p99=10.927 max=22.123 (ms)
+  PULSE->ENFORCE event timestamp gap (governor processing incl. demote/stop): n=232 min=0.003 p50=0.007 p90=0.009 p99=0.016 max=0.028 (ms)
+  PULSE arrival after window start: n=233 min=0.008 p50=9.192 p90=10.031 p99=10.614 max=10.637 (ms)
+  periodicity of PULSE timestamps: best period 10.40 ms resultant length R=0.664 (N=233; R>0.17 is p<0.001 under uniform phase)
+  periodicity of WINDOW timestamps: best period 10.40 ms R=0.598 (N=768)
+--- s1_adaptive_100ms window=100 ms budget=25.00 ms
+  windows=96 pulses=96  pulses/window=1.000
+  pulse lateness (consumed-at-pulse minus budget): n=96 min=3.738 p50=5.006 p90=5.436 p99=6.094 max=7.888 (ms)
+    early pulses (consumed < budget): 0
+  window overshoot (consumed-at-roll minus budget): n=96 min=49.167 p50=54.562 p90=57.965 p99=76.116 max=76.772 (ms)
+  WINDOW spacing minus nominal window (deadline timer lateness incl. roll drift): n=95 min=2.471 p50=3.808 p90=4.581 p99=5.704 max=14.390 (ms)
+  PULSE->ENFORCE event timestamp gap (governor processing incl. demote/stop): n=96 min=0.042 p50=0.053 p90=0.091 p99=0.433 max=0.542 (ms)
+  PULSE arrival after window start: n=96 min=29.889 p50=31.003 p90=31.536 p99=32.254 max=33.881 (ms)
+  periodicity of PULSE timestamps: best period 12.98 ms resultant length R=0.897 (N=96; R>0.27 is p<0.001 under uniform phase)
+  periodicity of WINDOW timestamps: best period 12.98 ms R=0.888 (N=96)
+--- s1_hard_100ms window=100 ms budget=25.00 ms
+  windows=99 pulses=99  pulses/window=1.000
+  pulse lateness (consumed-at-pulse minus budget): n=99 min=0.131 p50=4.830 p90=8.907 p99=10.109 max=17.248 (ms)
+    early pulses (consumed < budget): 0
+  window overshoot (consumed-at-roll minus budget): n=99 min=0.132 p50=4.831 p90=8.908 p99=10.110 max=17.249 (ms)
+  WINDOW spacing minus nominal window (deadline timer lateness incl. roll drift): n=98 min=0.083 p50=1.076 p90=1.838 p99=2.940 max=3.070 (ms)
+  PULSE->ENFORCE event timestamp gap (governor processing incl. demote/stop): n=99 min=0.006 p50=0.008 p90=0.011 p99=0.018 max=0.020 (ms)
+  PULSE arrival after window start: n=99 min=25.714 p50=30.396 p90=34.958 p99=36.027 max=43.958 (ms)
+  periodicity of PULSE timestamps: best period 10.41 ms resultant length R=0.681 (N=99; R>0.26 is p<0.001 under uniform phase)
+  periodicity of WINDOW timestamps: best period 20.24 ms R=0.963 (N=99)
+--- s2_hard window=100 ms budget=25.00 ms
+  windows=99 pulses=99  pulses/window=1.000
+  pulse lateness (consumed-at-pulse minus budget): n=99 min=0.389 p50=5.438 p90=8.979 p99=9.654 max=9.788 (ms)
+    early pulses (consumed < budget): 0
+  window overshoot (consumed-at-roll minus budget): n=99 min=0.390 p50=5.439 p90=8.979 p99=9.655 max=9.789 (ms)
+  WINDOW spacing minus nominal window (deadline timer lateness incl. roll drift): n=98 min=0.152 p50=1.190 p90=1.770 p99=2.401 max=2.418 (ms)
+  PULSE->ENFORCE event timestamp gap (governor processing incl. demote/stop): n=99 min=0.006 p50=0.007 p90=0.009 p99=0.017 max=0.025 (ms)
+  PULSE arrival after window start: n=99 min=25.858 p50=31.211 p90=35.109 p99=36.070 max=36.711 (ms)
+  periodicity of PULSE timestamps: best period 13.16 ms resultant length R=0.774 (N=99; R>0.26 is p<0.001 under uniform phase)
+  periodicity of WINDOW timestamps: best period 16.87 ms R=0.963 (N=99)
+--- s3_adaptive window=100 ms budget=20.00 ms
+  windows=95 pulses=96  pulses/window=1.011
+  pulse lateness (consumed-at-pulse minus budget): n=96 min=0.028 p50=5.637 p90=10.002 p99=10.207 max=10.212 (ms)
+    early pulses (consumed < budget): 0
+  window overshoot (consumed-at-roll minus budget): n=95 min=73.303 p50=80.660 p90=81.899 p99=91.030 max=101.011 (ms)
+  WINDOW spacing minus nominal window (deadline timer lateness incl. roll drift): n=94 min=2.450 p50=4.127 p90=4.841 p99=14.951 max=26.358 (ms)
+  PULSE->ENFORCE event timestamp gap (governor processing incl. demote/stop): n=96 min=0.044 p50=0.057 p90=0.232 p99=0.541 max=0.742 (ms)
+  PULSE arrival after window start: n=96 min=20.522 p50=26.756 p90=31.092 p99=31.520 max=32.863 (ms)
+  periodicity of PULSE timestamps: best period 11.55 ms resultant length R=0.545 (N=96; R>0.27 is p<0.001 under uniform phase)
+  periodicity of WINDOW timestamps: best period 20.83 ms R=0.652 (N=95)
+--- s3_hard window=100 ms budget=20.00 ms
+  windows=99 pulses=99  pulses/window=1.000
+  pulse lateness (consumed-at-pulse minus budget): n=99 min=0.161 p50=4.576 p90=8.194 p99=9.666 max=10.004 (ms)
+    early pulses (consumed < budget): 0
+  window overshoot (consumed-at-roll minus budget): n=99 min=0.162 p50=4.577 p90=8.194 p99=9.667 max=10.005 (ms)
+  WINDOW spacing minus nominal window (deadline timer lateness incl. roll drift): n=98 min=0.193 p50=1.142 p90=1.884 p99=2.712 max=3.191 (ms)
+  PULSE->ENFORCE event timestamp gap (governor processing incl. demote/stop): n=99 min=0.006 p50=0.007 p90=0.008 p99=0.011 max=0.011 (ms)
+  PULSE arrival after window start: n=99 min=20.567 p50=25.165 p90=29.396 p99=30.572 max=30.659 (ms)
+  periodicity of PULSE timestamps: best period 10.44 ms resultant length R=0.572 (N=99; R>0.26 is p<0.001 under uniform phase)
+  periodicity of WINDOW timestamps: best period 20.24 ms R=0.947 (N=99)
+--- s10_20ms window=20 ms budget=5.00 ms
+  windows=380 pulses=375  pulses/window=0.987
+  pulse lateness (consumed-at-pulse minus budget): n=375 min=3.679 p50=5.036 p90=5.310 p99=5.485 max=5.520 (ms)
+    early pulses (consumed < budget): 0
+  window overshoot (consumed-at-roll minus budget): n=380 min=4.638 p50=15.061 p90=15.468 p99=25.531 max=25.945 (ms)
+  WINDOW spacing minus nominal window (deadline timer lateness incl. roll drift): n=379 min=0.008 p50=0.740 p90=1.252 p99=11.259 max=11.910 (ms)
+  PULSE->ENFORCE event timestamp gap (governor processing incl. demote/stop): n=375 min=0.032 p50=0.047 p90=0.092 p99=0.488 max=0.752 (ms)
+  PULSE arrival after window start: n=375 min=8.848 p50=10.365 p90=10.680 p99=11.177 max=11.907 (ms)
+  periodicity of PULSE timestamps: best period 10.38 ms resultant length R=0.664 (N=375; R>0.14 is p<0.001 under uniform phase)
+  periodicity of WINDOW timestamps: best period 10.38 ms R=0.678 (N=380)
+--- s10_50ms window=50 ms budget=12.50 ms
+  windows=153 pulses=154  pulses/window=1.007
+  pulse lateness (consumed-at-pulse minus budget): n=154 min=3.589 p50=7.649 p90=7.975 p99=8.273 max=8.381 (ms)
+    early pulses (consumed < budget): 0
+  window overshoot (consumed-at-roll minus budget): n=153 min=34.078 p50=37.510 p90=38.275 p99=43.126 max=48.782 (ms)
+  WINDOW spacing minus nominal window (deadline timer lateness incl. roll drift): n=152 min=0.885 p50=1.912 p90=2.632 p99=4.369 max=13.296 (ms)
+  PULSE->ENFORCE event timestamp gap (governor processing incl. demote/stop): n=154 min=0.042 p50=0.048 p90=0.228 p99=0.534 max=0.564 (ms)
+  PULSE arrival after window start: n=154 min=16.592 p50=20.774 p90=21.185 p99=21.506 max=21.715 (ms)
+  periodicity of PULSE timestamps: best period 12.99 ms resultant length R=0.757 (N=154; R>0.21 is p<0.001 under uniform phase)
+  periodicity of WINDOW timestamps: best period 12.99 ms R=0.756 (N=153)
+--- s10_100ms window=100 ms budget=25.00 ms
+  windows=77 pulses=77  pulses/window=1.000
+  pulse lateness (consumed-at-pulse minus budget): n=77 min=3.870 p50=5.185 p90=5.880 p99=8.083 max=15.349 (ms)
+    early pulses (consumed < budget): 0
+  window overshoot (consumed-at-roll minus budget): n=77 min=64.000 p50=75.884 p90=77.049 p99=78.121 max=85.438 (ms)
+  WINDOW spacing minus nominal window (deadline timer lateness incl. roll drift): n=76 min=0.515 p50=3.910 p90=4.857 p99=7.298 max=14.308 (ms)
+  PULSE->ENFORCE event timestamp gap (governor processing incl. demote/stop): n=77 min=0.031 p50=0.053 p90=0.223 p99=0.386 max=0.543 (ms)
+  PULSE arrival after window start: n=77 min=30.201 p50=31.100 p90=31.843 p99=34.366 max=41.666 (ms)
+  periodicity of PULSE timestamps: best period 12.98 ms resultant length R=0.842 (N=77; R>0.30 is p<0.001 under uniform phase)
+  periodicity of WINDOW timestamps: best period 14.83 ms R=0.834 (N=77)
+--- s10_200ms window=200 ms budget=50.00 ms
+  windows=38 pulses=39  pulses/window=1.026
+  pulse lateness (consumed-at-pulse minus budget): n=39 min=0.053 p50=1.081 p90=9.840 p99=10.116 max=10.116 (ms)
+    early pulses (consumed < budget): 0
+  window overshoot (consumed-at-roll minus budget): n=38 min=112.466 p50=151.751 p90=153.090 p99=153.165 max=153.165 (ms)
+  WINDOW spacing minus nominal window (deadline timer lateness incl. roll drift): n=37 min=0.455 p50=7.542 p90=8.499 p99=9.529 max=9.529 (ms)
+  PULSE->ENFORCE event timestamp gap (governor processing incl. demote/stop): n=39 min=0.042 p50=0.050 p90=0.246 p99=0.714 max=0.714 (ms)
+  PULSE arrival after window start: n=39 min=51.404 p50=52.358 p90=62.054 p99=62.277 max=62.277 (ms)
+  periodicity of PULSE timestamps: best period 9.89 ms resultant length R=0.782 (N=39; R>0.42 is p<0.001 under uniform phase)
+  periodicity of WINDOW timestamps: best period 23.04 ms R=0.842 (N=38)
+====================================================================================================
+RUN run3
+--- s1_adaptive_10ms window=10 ms budget=2.50 ms
+  windows=762 pulses=245  pulses/window=0.322
+  pulse lateness (consumed-at-pulse minus budget): n=245 min=-2.500 p50=6.329 p90=6.733 p99=7.499 max=7.780 (ms)
+    early pulses (consumed < budget): 1
+  window overshoot (consumed-at-roll minus budget): n=762 min=0.403 p50=7.024 p90=7.677 p99=16.013 max=18.207 (ms)
+  WINDOW spacing minus nominal window (deadline timer lateness incl. roll drift): n=761 min=0.010 p50=1.001 p90=9.555 p99=10.660 max=20.917 (ms)
+  PULSE->ENFORCE event timestamp gap (governor processing incl. demote/stop): n=244 min=0.027 p50=0.047 p90=0.059 p99=0.365 max=0.738 (ms)
+  PULSE arrival after window start: n=245 min=0.127 p50=9.308 p90=10.056 p99=10.409 max=10.469 (ms)
+  periodicity of PULSE timestamps: best period 10.38 ms resultant length R=0.540 (N=245; R>0.17 is p<0.001 under uniform phase)
+  periodicity of WINDOW timestamps: best period 10.38 ms R=0.523 (N=762)
+--- s1_hard_10ms window=10 ms budget=2.50 ms
+  windows=771 pulses=264  pulses/window=0.342
+  pulse lateness (consumed-at-pulse minus budget): n=264 min=0.142 p50=6.243 p90=6.792 p99=7.414 max=7.752 (ms)
+    early pulses (consumed < budget): 0
+  window overshoot (consumed-at-roll minus budget): n=771 min=0.143 p50=7.000 p90=7.701 p99=9.984 max=26.964 (ms)
+  WINDOW spacing minus nominal window (deadline timer lateness incl. roll drift): n=770 min=0.014 p50=0.992 p90=9.512 p99=10.333 max=20.021 (ms)
+  PULSE->ENFORCE event timestamp gap (governor processing incl. demote/stop): n=264 min=0.003 p50=0.006 p90=0.008 p99=0.016 max=0.023 (ms)
+  PULSE arrival after window start: n=264 min=2.795 p50=9.155 p90=10.061 p99=10.453 max=10.750 (ms)
+  periodicity of PULSE timestamps: best period 10.37 ms resultant length R=0.503 (N=264; R>0.16 is p<0.001 under uniform phase)
+  periodicity of WINDOW timestamps: best period 10.37 ms R=0.650 (N=771)
+--- s1_adaptive_100ms window=100 ms budget=25.00 ms
+  windows=96 pulses=97  pulses/window=1.010
+  pulse lateness (consumed-at-pulse minus budget): n=97 min=3.235 p50=5.235 p90=5.697 p99=15.140 max=15.614 (ms)
+    early pulses (consumed < budget): 0
+  window overshoot (consumed-at-roll minus budget): n=96 min=30.597 p50=54.548 p90=56.238 p99=76.106 max=84.875 (ms)
+  WINDOW spacing minus nominal window (deadline timer lateness incl. roll drift): n=95 min=1.889 p50=3.812 p90=5.094 p99=6.005 max=12.912 (ms)
+  PULSE->ENFORCE event timestamp gap (governor processing incl. demote/stop): n=97 min=0.043 p50=0.050 p90=0.225 p99=0.563 max=0.937 (ms)
+  PULSE arrival after window start: n=97 min=29.010 p50=31.106 p90=31.617 p99=41.229 max=41.753 (ms)
+  periodicity of PULSE timestamps: best period 20.77 ms resultant length R=0.827 (N=97; R>0.27 is p<0.001 under uniform phase)
+  periodicity of WINDOW timestamps: best period 20.77 ms R=0.877 (N=96)
+--- s1_hard_100ms window=100 ms budget=25.00 ms
+  windows=99 pulses=99  pulses/window=1.000
+  pulse lateness (consumed-at-pulse minus budget): n=99 min=0.117 p50=5.535 p90=9.646 p99=15.812 max=16.508 (ms)
+    early pulses (consumed < budget): 0
+  window overshoot (consumed-at-roll minus budget): n=99 min=0.118 p50=5.536 p90=9.647 p99=15.812 max=16.508 (ms)
+  WINDOW spacing minus nominal window (deadline timer lateness incl. roll drift): n=98 min=0.076 p50=1.099 p90=1.972 p99=2.714 max=2.929 (ms)
+  PULSE->ENFORCE event timestamp gap (governor processing incl. demote/stop): n=99 min=0.006 p50=0.007 p90=0.010 p99=0.023 max=0.024 (ms)
+  PULSE arrival after window start: n=99 min=25.498 p50=31.281 p90=35.576 p99=42.052 max=42.673 (ms)
+  periodicity of PULSE timestamps: best period 10.42 ms resultant length R=0.733 (N=99; R>0.26 is p<0.001 under uniform phase)
+  periodicity of WINDOW timestamps: best period 20.24 ms R=0.906 (N=99)
+--- s2_hard window=100 ms budget=25.00 ms
+  windows=99 pulses=99  pulses/window=1.000
+  pulse lateness (consumed-at-pulse minus budget): n=99 min=0.081 p50=5.288 p90=8.742 p99=9.557 max=16.221 (ms)
+    early pulses (consumed < budget): 0
+  window overshoot (consumed-at-roll minus budget): n=99 min=0.082 p50=5.289 p90=8.742 p99=9.558 max=16.222 (ms)
+  WINDOW spacing minus nominal window (deadline timer lateness incl. roll drift): n=98 min=0.198 p50=1.165 p90=1.973 p99=2.417 max=2.822 (ms)
+  PULSE->ENFORCE event timestamp gap (governor processing incl. demote/stop): n=99 min=0.006 p50=0.007 p90=0.008 p99=0.012 max=0.013 (ms)
+  PULSE arrival after window start: n=99 min=25.664 p50=30.898 p90=35.005 p99=36.002 max=43.722 (ms)
+  periodicity of PULSE timestamps: best period 11.61 ms resultant length R=0.844 (N=99; R>0.26 is p<0.001 under uniform phase)
+  periodicity of WINDOW timestamps: best period 20.25 ms R=0.882 (N=99)
+--- s3_adaptive window=100 ms budget=20.00 ms
+  windows=96 pulses=97  pulses/window=1.010
+  pulse lateness (consumed-at-pulse minus budget): n=97 min=0.010 p50=9.295 p90=10.069 p99=10.364 max=10.441 (ms)
+    early pulses (consumed < budget): 0
+  window overshoot (consumed-at-roll minus budget): n=96 min=74.621 p50=80.675 p90=81.717 p99=82.463 max=86.931 (ms)
+  WINDOW spacing minus nominal window (deadline timer lateness incl. roll drift): n=95 min=1.491 p50=3.720 p90=4.847 p99=6.243 max=12.762 (ms)
+  PULSE->ENFORCE event timestamp gap (governor processing incl. demote/stop): n=97 min=0.041 p50=0.049 p90=0.102 p99=0.877 max=0.914 (ms)
+  PULSE arrival after window start: n=97 min=20.505 p50=30.362 p90=31.022 p99=32.075 max=32.769 (ms)
+  periodicity of PULSE timestamps: best period 11.53 ms resultant length R=0.736 (N=97; R>0.27 is p<0.001 under uniform phase)
+  periodicity of WINDOW timestamps: best period 17.28 ms R=0.783 (N=96)
+--- s3_hard window=100 ms budget=20.00 ms
+  windows=99 pulses=99  pulses/window=1.000
+  pulse lateness (consumed-at-pulse minus budget): n=99 min=0.073 p50=5.434 p90=9.457 p99=13.624 max=17.270 (ms)
+    early pulses (consumed < budget): 0
+  window overshoot (consumed-at-roll minus budget): n=99 min=0.075 p50=5.435 p90=9.458 p99=13.625 max=17.271 (ms)
+  WINDOW spacing minus nominal window (deadline timer lateness incl. roll drift): n=98 min=0.352 p50=1.216 p90=2.096 p99=2.468 max=2.556 (ms)
+  PULSE->ENFORCE event timestamp gap (governor processing incl. demote/stop): n=99 min=0.006 p50=0.007 p90=0.008 p99=0.012 max=0.016 (ms)
+  PULSE arrival after window start: n=99 min=20.407 p50=25.908 p90=30.230 p99=34.948 max=37.944 (ms)
+  periodicity of PULSE timestamps: best period 11.62 ms resultant length R=0.883 (N=99; R>0.26 is p<0.001 under uniform phase)
+  periodicity of WINDOW timestamps: best period 20.26 ms R=0.948 (N=99)
+--- s10_20ms window=20 ms budget=5.00 ms
+  windows=378 pulses=376  pulses/window=0.995
+  pulse lateness (consumed-at-pulse minus budget): n=376 min=3.423 p50=5.039 p90=5.356 p99=5.536 max=8.083 (ms)
+    early pulses (consumed < budget): 0
+  window overshoot (consumed-at-roll minus budget): n=378 min=5.257 p50=15.094 p90=15.592 p99=25.708 max=44.027 (ms)
+  WINDOW spacing minus nominal window (deadline timer lateness incl. roll drift): n=377 min=0.021 p50=0.779 p90=1.254 p99=11.319 max=30.076 (ms)
+  PULSE->ENFORCE event timestamp gap (governor processing incl. demote/stop): n=376 min=0.027 p50=0.050 p90=0.219 p99=0.559 max=0.690 (ms)
+  PULSE arrival after window start: n=376 min=8.571 p50=10.350 p90=10.748 p99=11.918 max=13.577 (ms)
+  periodicity of PULSE timestamps: best period 10.40 ms resultant length R=0.554 (N=376; R>0.14 is p<0.001 under uniform phase)
+  periodicity of WINDOW timestamps: best period 10.40 ms R=0.559 (N=378)
+--- s10_50ms window=50 ms budget=12.50 ms
+  windows=152 pulses=153  pulses/window=1.007
+  pulse lateness (consumed-at-pulse minus budget): n=153 min=5.640 p50=7.617 p90=7.987 p99=8.368 max=17.867 (ms)
+    early pulses (consumed < budget): 0
+  window overshoot (consumed-at-roll minus budget): n=152 min=34.672 p50=37.379 p90=38.358 p99=48.201 max=48.820 (ms)
+  WINDOW spacing minus nominal window (deadline timer lateness incl. roll drift): n=151 min=0.285 p50=1.864 p90=2.829 p99=13.135 max=13.502 (ms)
+  PULSE->ENFORCE event timestamp gap (governor processing incl. demote/stop): n=153 min=0.038 p50=0.049 p90=0.225 p99=0.422 max=0.587 (ms)
+  PULSE arrival after window start: n=153 min=18.627 p50=20.733 p90=21.212 p99=22.154 max=31.127 (ms)
+  periodicity of PULSE timestamps: best period 12.94 ms resultant length R=0.635 (N=153; R>0.21 is p<0.001 under uniform phase)
+  periodicity of WINDOW timestamps: best period 12.94 ms R=0.626 (N=152)
+--- s10_100ms window=100 ms budget=25.00 ms
+  windows=77 pulses=77  pulses/window=1.000
+  pulse lateness (consumed-at-pulse minus budget): n=77 min=3.384 p50=4.994 p90=5.484 p99=6.093 max=15.898 (ms)
+    early pulses (consumed < budget): 0
+  window overshoot (consumed-at-roll minus budget): n=77 min=72.642 p50=75.328 p90=76.605 p99=77.864 max=87.183 (ms)
+  WINDOW spacing minus nominal window (deadline timer lateness incl. roll drift): n=76 min=2.268 p50=3.608 p90=4.439 p99=5.479 max=14.757 (ms)
+  PULSE->ENFORCE event timestamp gap (governor processing incl. demote/stop): n=77 min=0.044 p50=0.048 p90=0.080 p99=0.550 max=0.688 (ms)
+  PULSE arrival after window start: n=77 min=29.233 p50=30.938 p90=31.451 p99=32.110 max=41.876 (ms)
+  periodicity of PULSE timestamps: best period 8.64 ms resultant length R=0.775 (N=77; R>0.30 is p<0.001 under uniform phase)
+  periodicity of WINDOW timestamps: best period 12.95 ms R=0.759 (N=77)
+--- s10_200ms window=200 ms budget=50.00 ms
+  windows=38 pulses=39  pulses/window=1.026
+  pulse lateness (consumed-at-pulse minus budget): n=39 min=0.030 p50=0.902 p90=9.728 p99=9.967 max=9.967 (ms)
+    early pulses (consumed < budget): 0
+  window overshoot (consumed-at-roll minus budget): n=38 min=108.167 p50=152.167 p90=153.619 p99=162.730 max=162.730 (ms)
+  WINDOW spacing minus nominal window (deadline timer lateness incl. roll drift): n=37 min=0.782 p50=7.537 p90=8.913 p99=18.527 max=18.527 (ms)
+  PULSE->ENFORCE event timestamp gap (governor processing incl. demote/stop): n=39 min=0.045 p50=0.049 p90=0.231 p99=0.552 max=0.552 (ms)
+  PULSE arrival after window start: n=39 min=51.317 p50=52.108 p90=61.548 p99=62.461 max=62.461 (ms)
+  periodicity of PULSE timestamps: best period 10.94 ms resultant length R=0.749 (N=39; R>0.42 is p<0.001 under uniform phase)
+  periodicity of WINDOW timestamps: best period 12.99 ms R=0.782 (N=38)

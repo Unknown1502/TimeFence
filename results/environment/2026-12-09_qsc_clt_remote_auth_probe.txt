@@ -1,0 +1,25 @@
+---- -testConnections (stdin closed)
+Connection Test: Pass
+Info: Working with installation with profile id com.qnx.qnx800_1 at /home/kinwise/qnx800
+rc=0
+---- -listAccessible (stdin closed; output counted, head only)
+rc=0
+total lines: 1215
+first 6 lines (redacted):
+Info: Working with installation with profile id com.qnx.qnx800_1 at /home/kinwise/qnx800
+Info: Calling p2 director: -list Q:select(x | x.properties['unavailable.type'] == null) -repository file:/home/kinwise/.qnx/swupdate/server-cache/seeds-q2-repo-<acct>-www_qnx_com_80_swcenter/ -repository file:/home/kinwi
+com.ferrous.qnx800.host.linux.x86_64.rust=26.8.0.00014T202610271355L
+com.ferrous.qnx800.host.win.x86_64.rust=26.8.0.00014T202610271355L
+com.ferrous.qnx800.host.x86_64.rust.group=26.8.0.00014T202610271355L
+com.qnx.qnx800=8.0.0.00141T202311271501L
+auth/login-related lines:
+com.qnx.qnx800.bsp.hw.nxp_imx8mp_evk=0.0.2.00094T202401181553L
+com.qnx.qnx800.bsp.hw.nxp_imx8qm_mek=0.0.2.00090T202401181556L
+com.qnx.qnx800.bsp.hw.ti_j721e_tda4vm_sk=0.0.2.00092T202401181555L
+com.qnx.qnx800.bsp.hw.xilinx_zynq_zcu104=0.3.0.00005T202604011402L
+com.qnx.qnx800.host.linux.x86_64.gcc=12.2.0.00021T202311181403L
+com.qnx.qnx800.host.win.x86_64.gcc=12.2.0.00021T202311181403L
+com.qnx.qnx800.target.base.libexpat=2.7.1.00346T202504030847L
+com.qnx.qnx800.target.drivers.flash=0.0.2.00717T202401151556L
+lines mentioning patchset806 / com.qnx.qnx800 base:
+com.qnx.qnx800.patchset806=8.0.6.00398T202611040724L

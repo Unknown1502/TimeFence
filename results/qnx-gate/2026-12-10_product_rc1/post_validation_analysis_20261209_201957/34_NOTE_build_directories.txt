@@ -1,0 +1,13 @@
+Build directories in this analysis folder (all compile-only; nothing was deployed or run on the guest)
+
+build_post_validation_repro/      CANONICAL. Built from the repository root with the default StageDir. All 11 frozen
+                                  binaries (timefenced, tf, tf_hog, tf_periodic and the 7 target unit tests) are
+                                  byte-identical to three_run_evidence_20261209_234906/build_final (see
+                                  33_binary_identity_vs_frozen_build_final.txt). tf_ipc is new (S9), not in the frozen set.
+build_post_validation/            EXPLORATORY (StageDir ...\product_post, cwd = repo's results\...\product_rc1 folder)
+build_post_validation_samestage/  EXPLORATORY (default StageDir, cwd = results\...\product_rc1 folder)
+
+The two exploratory builds differ from the frozen binaries only in the DWARF string that records the compiler's
+working directory / stage path (.debug_line_str; 40 bytes longer in tf_hog). Diagnosed by diffing the strings and the
+section table of tf_hog, then confirmed by the repro build above. The code is not different. They are kept (not deleted)
+for transparency; do not use them as release artifacts.

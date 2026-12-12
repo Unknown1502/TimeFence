@@ -1,0 +1,5 @@
+Source: C:\tf-qnx\vbox\local\vbox_files\timefence-qnx\Logs\VBox.log (current timefence-qnx boot)
+Line 493: 00:00:01.854009 HM: HMR3Init: Attempting fall back to NEM: VT-x is not available
+Line 494: 00:00:02.005162 NEM:  info: Found optional import WinHvPlatform.dll!WHvQueryGpaRangeDirtyBitmap.
+Line 508: 00:00:02.005357 NEM: WHvCapabilityCodeHypervisorPresent is TRUE, so this might work...
+Interpretation: VirtualBox used its NEM/Windows Hypervisor Platform path for this boot. This identifies the active backend; it does not by itself prove the backend caused the timer delay.

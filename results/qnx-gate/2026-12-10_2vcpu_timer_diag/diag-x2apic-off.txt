@@ -1,0 +1,3 @@
+﻿variant=x2apic-off utc=2026-12-09T16:29:50.9457128Z
+config: cpus=2 hpet="off" x2apic="off" paravirtprovider="kvm"
+booted=False

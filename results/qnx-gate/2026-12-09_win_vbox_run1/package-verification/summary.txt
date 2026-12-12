@@ -1,0 +1,4 @@
+patchset: com.qnx.qnx800.patchset806 8.0.6.00398T202611040724L (type=patchset)
+requirement lines: 261; verdict counts: {"N/A": 28, "PASS": 233}
+aggregate marker: in catalogue=True, on disk=False, in profile=False
+hashing: SHA-512 of every asset

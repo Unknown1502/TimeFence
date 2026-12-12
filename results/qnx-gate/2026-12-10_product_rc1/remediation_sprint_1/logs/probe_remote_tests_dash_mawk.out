@@ -1,0 +1,1 @@
+PROBE_REMOTE_TESTS sh=/bin/dash awk=mawk checks=150 failed=0

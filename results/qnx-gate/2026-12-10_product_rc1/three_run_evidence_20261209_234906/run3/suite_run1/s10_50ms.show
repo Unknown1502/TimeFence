@@ -1,0 +1,1 @@
+hogs budget=25.00% window_ns=50000000 mode=adaptive members=0 consumed_ns=20001641 budget_ns=12500000 windows=152 overruns=152 max_overshoot_ns=48820106 enforced=0 incomplete=1

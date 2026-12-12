@@ -1,0 +1,22 @@
+TimeFence - Oracle VirtualBox installed on the Windows host via WinGet (user-authorised; user approved the UAC/installer)
+Date: 2026-12-09. No VM created or booted. No Windows feature, Hyper-V, Memory Integrity, WSL or BCD setting changed. Source code and A2/B2/C1 untouched.
+
+Package verification (winget search/show, source=winget): Id Oracle.VirtualBox, version 7.2.22, Author Oracle Corporation, publisher "Oracle and/or its affiliates",
+  installer exe from https://download.virtualbox.org/virtualbox/7.2.22/VirtualBox-7.2.22-175245-Win.exe, manifest SHA256 afd0ff16...1713f ("Successfully verified installer hash").
+  Dependency Microsoft.VCRedist.2015+.x64: already installed (14.44.35211) - nothing extra installed. Extension Pack: NOT installed.
+Install: winget install --id Oracle.VirtualBox --exact --source winget --interactive -> "Successfully installed", exit 0. No reboot requested
+  (no CBS/WindowsUpdate reboot flag; PendingFileRenameOperations key exists, common and not attributed to VirtualBox).
+Verified: winget list shows Oracle VirtualBox 7.2.22; VBoxManage --version = 7.2.22r175245; C:\Program Files\Oracle\VirtualBox\VBoxManage.exe
+  Authenticode Valid, signer Oracle America, Inc.; service VBoxSDS Running; VirtualBox Host-Only Ethernet Adapter added (normal).
+Host (VBoxManage list hostinfo): 8 logical / 4 cores, HW virtualization yes, nested paging yes, unrestricted guest NO, nested HW virt NO, 20174 MB RAM (3725 MB available at that moment).
+Preflight: Windows 11 Home build 26300, HypervisorPresent=True, VBS Running, Memory integrity (HVCI) Enabled=1, WSL2 running (kinwise-ubuntu), docker-desktop distro stopped. C: free 23.2 GB.
+Pre-existing: VirtualBox listed one older user VM (SIFT-Workstation) from the user's profile; not touched.
+Backend: NOT YET OBSERVED for this install. Older logs of that existing VM (June 2026) show both modes at different times: native VT-x (HM) and
+  fallback to Windows Hypervisor Platform (NEM). With Hyper-V/VBS active now, NEM is expected but that is an expectation, not evidence. The real backend
+  will be read from the QNX VM's VBox.log after the first boot (lines "Using execution engine", "HM:"/"NEM:").
+QNX readiness (read-only): qnxsdp-env.bat, qcc.exe, mkqnximage(.bat), bash/make/sed/grep (SDP msys) present. mkqnximage.bat = `bash -c "mkqnximage %*"`.
+  vbox_postbuild finds VBoxManage on PATH or at /cygdrive/c/Program Files/Oracle/VirtualBox/ (default install path matches). vbox validate: arch must be x86_64 and
+  lib/dll/pci/pci_hw-Intel_x86.so must exist (present). `mkqnximage --help=brief` runs; options --arch and --build exist.
+Planned (NOT run): mkqnximage --type=vbox --arch=x86_64 --build   (run after sourcing qnxsdp-env.bat, in a space-free work dir)
+Remaining blockers: patchset 8.0.6 not installed in Windows QSC; image not built; no target execution; backend/timing behaviour unknown; Windows adaptation of scripts/build_qnx.sh and deploy_qemu.sh.
+Gate: BLOCKED.

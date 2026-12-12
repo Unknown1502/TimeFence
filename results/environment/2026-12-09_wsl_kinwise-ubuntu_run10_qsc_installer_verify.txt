@@ -1,0 +1,12 @@
+== source
+-rwxrwxrwx 1 kinwise kinwise 104701288 Dec  9 09:30 /mnt/d/MAIN ALL DOWNLOAD CHROME/qnx-setup-2.0.4-202501021438-linux (1).run
+readable: yes
+source size: 104701288
+== copy
+-rwxr-xr-x 1 kinwise kinwise 104701288 Dec  9 09:42 qnx-setup-2.0.4-202501021438-linux.run
+size : 104701288  (want 104701288)
+cksum: 3909697355 104701288 qnx-setup-2.0.4-202501021438-linux.run  (want 3909697355 104701288)
+md5  : bca161a97ab3e14189cf8e7c8227fb7d  qnx-setup-2.0.4-202501021438-linux.run  (want bca161a97ab3e14189cf8e7c8227fb7d)
+sha256 (informational, not an official QNX value): 5695a0ec8a1fd91840753b2cba86a9325f6052d4f69c757166cc61b09bcbe507
+original download still present: yes
+VERIFY: PASS

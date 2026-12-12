@@ -1,0 +1,33 @@
+---- -listProfiles
+Info: Working with installation with profile id com.qnx.qnx800_1 at /home/kinwise/qnx800
+<agent>;file:///home/kinwise/.qnx/swupdate/swupdate_profiles/;SW Center Agent
+com.qnx.qnx800_1;/home/kinwise/qnx800;qnx800
+rc=0
+---- -listInstalledRoots
+Info: Working with installation with profile id com.qnx.qnx800_1 at /home/kinwise/qnx800
+Info: Calling p2 director: -listInstalledRoots -repository file:/home/kinwise/.qnx/swupdate/server-cache/seeds-q2-repo-<acct>-www_qnx_com_80_swcenter/ -repository file:/home/kinwise/.qnx/swupdate/dropins-repo -repository file:/home/kinwise/.qnx/swupdate/server-cache/qnx800-q2-repo-<acct>-www_qnx_com_80_swcenter/ -profile com.qnx.qnx800_1
+Info: Operation completed in 12 ms.
+rc=0
+---- -listInstalled
+Info: Working with installation with profile id com.qnx.qnx800_1 at /home/kinwise/qnx800
+rc=0
+---- -listInstallationProperties
+Info: Working with installation with profile id com.qnx.qnx800_1 at /home/kinwise/qnx800
+com.qnx.profile.status=new
+org.eclipse.equinox.p2.cache=/home/kinwise/.qnx/swupdate/cache/
+org.eclipse.equinox.p2.description=QNX® Software Development Platform 8.0
+org.eclipse.equinox.p2.environments=osgi.os=linux,osgi.ws=gtk,osgi.arch=x86_64,qnx.dev=false,qnx.lic.product=12,qnx.exp=false,locked.variants.label=Development Seat,qnx.baseline=qnx800,qnx.licenseType=p12_t4,lic.floating=false,locked.variants=lic.buildserver,qnx.debug=true,qnx.target.aarch64le=false,lic.ide=true,qnx.productNumber=12,qnx.lic.type=4,lic.buildserver=false,id=com.qnx.qnx800_1,qnx.autopatch=true,qnx.target.x86_64=true
+org.eclipse.equinox.p2.name=qnx800
+com.qnx.locked=false
+org.eclipse.equinox.p2.installFolder=/home/kinwise/qnx800
+org.eclipse.equinox.p2.director.optimizationType=conservative
+com.qnx.baseline.archlist=x86_64,aarch64le
+rc=0
+---- -listLicenseKeys (COUNT ONLY, content not printed)
+rc=0
+lines: 2
+entries that look like keys: 0
+non-key lines (redacted):
+License Directory: /home/kinwise/.qnx/license/
+Info: Working with installation with profile id com.qnx.qnx800_1 at /home/kinwise/qnx800
+field names present (no values):

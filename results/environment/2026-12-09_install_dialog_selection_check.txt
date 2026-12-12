@@ -1,0 +1,11 @@
+original phantom plan (requests 10:04-10:10): 231
+connectivity.can           in original plan: ['com.qnx.qnx800.target.connectivity.can', 'com.qnx.qnx800.target.connectivity.can.utils']
+connectivity.characters    in original plan: NO
+target.text.charconv       in original plan: ['com.qnx.qnx800.target.text.charconv']
+bsp.i2c                    in original plan: ['com.qnx.qnx800.target.bsp.i2c', 'com.qnx.qnx800.target.bsp.i2c.utils']
+bsp.spi                    in original plan: ['com.qnx.qnx800.target.bsp.spi']
+target.base.libarchive     in original plan: NO
+image.codecs               in original plan: NO
+cached descriptor ids: 703 | of which not in original plan: 472
+examples not in plan: ['com.qnx.qnx800.target.utils.base.coreutils', 'com.qnx.qnx800.target.hypervisor.core.__unavail__89085', 'com.qnx.qnx800.target.screen.board.vmwgfx', 'com.qnx.qnx800.custom.target.fvsp.net.devsddk.__unavail__84116', 'com.qnx.qnx800.target.pci.hw.bcm2711', 'com.qnx.qnx800.target.pm.tmdll.j7.__unavail__89240', 'com.qnx.qnx800.target.screen.board.imx93.gpu', 'com.qnx.qnx800.target.mm.strm']
+sizing events after 10:40: ['10:45:54', '10:45:55', '10:45:56', '10:45:56', '10:45:57', '10:46:09']

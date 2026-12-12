@@ -1,0 +1,16 @@
+KILLED:   B: part_consumed > client  ->  >=
+KILLED:   B: part_consumed > client  ->  <
+KILLED:   A: server < work  ->  <=
+KILLED:   A: server < work  ->  >
+KILLED:   A: ms to ns factor 1e6 -> 1e5
+KILLED:   served != requests check dropped
+KILLED:   demoted_seen < 1 check dropped
+KILLED:   demoted_seen < 1  ->  < 0
+KILLED:   FAIL branch never taken
+KILLED:   numeric check disabled
+KILLED:   numeric check accepts letters
+KILLED:   required key demoted_seen not required
+KILLED:   required key part_consumed_ns not required
+KILLED:   escape threshold prio > 1  ->  > 30
+s9_eval mutation: 14 mutants, 14 killed, 0 not killed
+rc=0

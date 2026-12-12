@@ -1,0 +1,14 @@
+#!/bin/sh
+# HOST-TEST FAKE probe program
+echo "$0 $*" > "$FAKE_STATE/probe.cmdline"
+echo probe >> "$FAKE_STATE/order"
+echo "$$ $0" >> "$FAKE_STATE/procs"
+echo "probe stdout line"
+echo "probe stderr line" >&2
+case "${FAKE_PROBE_MODE:-ok}" in
+  fail) exit 7 ;;
+  hang) while :; do sleep 50; done ;;
+  slow) sleep 30; exit 0 ;;
+  leak) /bin/sleep 30 & echo "$! $0" >> "$FAKE_STATE/procs"; echo "$!" > "$FAKE_STATE/leak.pid"; exit 0 ;;
+  *)    sleep 5; exit 0 ;;
+esac

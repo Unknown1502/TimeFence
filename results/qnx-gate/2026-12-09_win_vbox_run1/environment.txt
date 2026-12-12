@@ -1,0 +1,10 @@
+﻿TimeFence QNX run environment - 2026-12-09T16:12:44.3814401Z
+Host OS: Microsoft Windows 11 Home Single Language build 26300; CPU: 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz (4C/8T); RAM total 19.7 GB, free 4.1 GB
+HypervisorPresent: True
+VirtualBox: 7.2.22r175245 ; extension pack: none installed
+VM list (names only): "SIFT-Workstation" {7687cfa6-d213-43e4-8233-16b11f08cd2c}; "timefence-qnx" {b439226e-3fec-4ad6-8d7a-5617bc539ba7}
+QSC 2.0.4; SDP root C:\Users\prajw\qnx800; baseline com.qnx.qnx800 8.0.0.00141T202311271501L; patchset806 aggregate NOT registered (see package-verification\summary.txt: 233/233 applicable pins PASS)
+Booted kernel: QNX timefence-qnx 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64 -- procnto-smp-instr comes from package com.qnx.qnx800.target.microkernel.core 2.8.0.00047T202610300907L (pinned by patchset806)
+VM: timefence-qnx, mkqnximage --type=vbox --arch=x86_64, ram 1G, formal runs with 1 vCPU, NAT + port-forward 127.0.0.1:2222->22 (host-only attach failed: VERR_INTNET_FLT_IF_NOT_FOUND), paravirt kvm
+Execution backend (VBox.log): 00:00:01.336094 HM: HMR3Init: Attempting fall back to NEM: VT-x is not available
+Hyper-V / VBS / Memory Integrity / WSL / VMP / WHP: not changed by this work.

@@ -1,0 +1,10 @@
+﻿variant=hpet-on utc=2026-12-09T16:28:36.6008780Z
+config: cpus=2 hpet="on" x2apic="off" paravirtprovider="kvm"
+booted=True
+host_ms=3155 timeout=False exit=0
+start mono=9896453417 cycles=32345012750
+spin done: mono_elapsed=3000000329 cycles_elapsed=7250498323 iters=88604193 max_gap_ns=373056
+sleep100ms #0 actual=3013992793 ns (mono 12910730396)
+
+Warning: Permanently added '[127.0.0.1]:2223' (ED25519) to the list of known hosts.
+

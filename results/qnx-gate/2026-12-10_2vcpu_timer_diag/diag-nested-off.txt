@@ -1,0 +1,10 @@
+﻿variant=nested-off utc=2026-12-09T16:28:08.3613991Z
+config: cpus=2 hpet="off" x2apic="off" paravirtprovider="kvm"
+booted=True
+host_ms=3147 timeout=False exit=0
+start mono=9848594572 cycles=32393504310
+spin done: mono_elapsed=3000001692 cycles_elapsed=7258842851 iters=90047529 max_gap_ns=690670
+sleep100ms #0 actual=3013677058 ns (mono 12862565721)
+
+Warning: Permanently added '[127.0.0.1]:2223' (ED25519) to the list of known hosts.
+

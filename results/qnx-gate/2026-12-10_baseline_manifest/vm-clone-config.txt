@@ -1,0 +1,5 @@
+﻿memory=1024
+cpus=1
+paravirtprovider="kvm"
+"IDE-0-0"="C:\\Users\\prajw\\VirtualBox VMs\\timefence-qnx-baseline-1vcpu\\timefence-qnx-baseline-1vcpu-disk1.vmdk"
+nic1="nat"

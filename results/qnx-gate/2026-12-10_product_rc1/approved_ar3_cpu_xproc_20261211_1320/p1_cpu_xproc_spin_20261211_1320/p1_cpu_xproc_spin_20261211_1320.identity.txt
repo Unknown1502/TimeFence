@@ -1,0 +1,11 @@
+wrapper=probe_remote.sh v2 (remediation_sprint_1)
+label=p1_cpu_xproc_spin_20261211_1320
+tool=timer_probe2
+args=--probe cpu-xproc --load spin
+start_utc=2026-12-11T07:52:43Z
+QNX timefence-qnx 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+CPU:X86_64 Release:8.0.0  FreeMem:861MB/1023MB BootTime:Dec 11 07:44:39 UTC 2026
+Processes: 25, Threads: 99
+Processor1: 524974 Intel 686 F6M140S1 2414MHz FPU 
+processor_lines=1
+uid=0(root) gid=0(root) groups=0(root)

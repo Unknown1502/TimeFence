@@ -1,0 +1,21 @@
+AR-1 MINIMAL deployment plan (guest alias: tf-qnx)
+host files (sha256 verified against the canonical values):
+  64c8eec2f95780cc8008c50b9568df8dbb7d00877b41dc39a783dee08c3f8b74  timer_probe2     (cksum 243745138 56456)   from /c/tf-qnx/build/blocker_prepared
+  be11abb3d2775f53e362286a9d70c36c8e1725736ae634c15c061b4f0dfa3a29  probe_remote.sh  (cksum 3906291794 9272)   from /c/Users/prajw/OneDrive/Desktop/QNX GLOBAL/timefence/results/qnx-gate/2026-12-10_product_rc1/blocker_resolution/ar1_minimal/../prepared/target_scripts
+NOT copied: c4_matrix, s11_apply.
+guest changes, in order (nothing is started or executed from /tmp/tf-blocker):
+  1. ssh -F "C:/tf-qnx/keys/ssh_config" -o ConnectTimeout=15 -o BatchMode=yes tf-qnx 'if [ -e /tmp/tf-blocker/timer_probe2 ] || [ -e /tmp/tf-blocker/probe_remote.sh ]; then echo AR1_TARGET_EXISTS; exit 3; fi; mkdir -p /tmp/tf-blocker && echo AR1_MKDIR_OK'
+       creates directory /tmp/tf-blocker only if neither target file exists; stops with AR1_TARGET_EXISTS otherwise
+  2. (cd "/c/tf-qnx/build/blocker_prepared" && timeout 120 scp -F "C:/tf-qnx/keys/ssh_config" -o ConnectTimeout=15 -o BatchMode=yes timer_probe2 tf-qnx:/tmp/tf-blocker/)
+     (cd "/c/Users/prajw/OneDrive/Desktop/QNX GLOBAL/timefence/results/qnx-gate/2026-12-10_product_rc1/blocker_resolution/ar1_minimal/../prepared/target_scripts" && timeout 120 scp -F "C:/tf-qnx/keys/ssh_config" -o ConnectTimeout=15 -o BatchMode=yes probe_remote.sh tf-qnx:/tmp/tf-blocker/)
+       creates two files: /tmp/tf-blocker/timer_probe2 and /tmp/tf-blocker/probe_remote.sh (mode as created by sftp, made explicit in step 3)
+  3. ssh -F "C:/tf-qnx/keys/ssh_config" -o ConnectTimeout=15 -o BatchMode=yes tf-qnx 'chmod 755 /tmp/tf-blocker/timer_probe2 /tmp/tf-blocker/probe_remote.sh && cksum /tmp/tf-blocker/timer_probe2 /tmp/tf-blocker/probe_remote.sh && ls -l /tmp/tf-blocker'
+       permission change: chmod 755 on exactly those two files; then cksum of both and a directory listing (read-only)
+  4. host: compares each guest 'cksum size' with the host values above; prints DEPLOY OK or DEPLOY FAILED
+privileges: the existing ssh login only (key file C:/tf-qnx/keys/ssh_config); no sudo, no new user, no system setting.
+host files created in --execute mode: <evidence-dir>/deploy.txt and <evidence-dir>/SHA256SUMS (directory must be new).
+cleanup (optional, NOT run by this script): ssh -F "C:/tf-qnx/keys/ssh_config" -o ConnectTimeout=15 -o BatchMode=yes tf-qnx 'rm /tmp/tf-blocker/timer_probe2 /tmp/tf-blocker/probe_remote.sh; rmdir /tmp/tf-blocker'
+
+[step 1 rc=255] ssh: connect to host 127.0.0.1 port 2222: Connection refused
+STEP FAILED: step 1 (mkdir / existing-target check)
+DEPLOY FAILED (stopped; nothing retried; guest left as is; cleanup command is printed above)

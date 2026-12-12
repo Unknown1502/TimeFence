@@ -1,0 +1,90 @@
+# Official QNX documentation audit for the SDP install checklist (documentation only; nothing downloaded or installed)
+# Retrieved 2026-12-09 from the public pages below (live fetch, no login, no credentials). Quotes are short verbatim excerpts.
+# Classes: [D] official QNX product documentation; [B] QNX-published developer blog (guidance, not a support statement).
+# This file does not contain any QNX software, licence or account data. Earlier evidence files are untouched.
+
+## 1. [D] QNX SDP 8.0.6 Release Notes
+URL: https://developers.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html
+Page footer: "Page updated: December 07, 2026"
+- "Date of this edition: November 12, 2026"
+- "You must install QNX SDP 8.0.6 onto a development host with one of the following 64-bit operating systems: Microsoft Windows 11 / Ubuntu Desktop 24.04 LTS, Ubuntu Desktop 22.04 LTS, or Red Hat Enterprise Linux 9"
+- "QNX SDP isn't supported on host systems that use ARM processors or macOS."
+- "To use QNX SDP 8.0.6, you need to have QNX Software Center 2.0.4 or later."
+- "You install QNX SDP 8.0.6 as a new baseline product by installing QNX SDP 8.0.6 with the conservative installation policy selected. Currently, you cannot update an existing QNX SDP 8.0.x installation to QNX SDP 8.0.6 using a patch set."
+- Steps: "1. Open the QNX Software Center and click Add Installation. 2. In the New Installation Wizard, expand QNX Software Development Platform 8.0, select QNX Software Development Platform 8.0, and then click Next as needed to navigate to the Installation Properties page. 3. In the Installation Properties page, for Update Policy, select Conservative, and then complete the rest of the installation steps."
+- Warning: "QNX users must deploy the complete QNX 8.0.6 patch set, as several features introduced in version 8.0.6 rely on tightly coupled OS dependencies. Partial adoption of the patch set may result in incompatibilities or unsupported configurations."
+- Licensing: "QNX SDP will be available in the QNX Download Center and QNX Software Center as a new product baseline."
+- Keyword search of the full page text: "WSL" 0 hits, "Windows Subsystem" 0 hits, "QEMU" 0 hits.
+
+## 2. [D] Quickstart Guide, Installation (QNX SDP 8.0)
+URL: https://www.qnx.com/developers/docs/8.0/com.qnx.doc.qnxsdp.quickstart/topic/install_host.html   ("Page updated: November 05, 2026")
+- "You can install a QNX system on a Linux or Windows development host."
+- "QNX SDP isn't supported on host systems that use ARM processors." / "QNX SDP 8.0 doesn't support macOS."
+- Licence: "You'll need a myQNX account with a valid QNX SDP 8 license deployed to it ... you need to use the myQNX License Manager to accept the software license into your account and then deploy the license to your own account as a user."
+- Steps: install the QNX Software Center; "Create an installation of QNX SDP 8 using QNX Software Center"; "Install QNX Momentics IDE or QNX Toolkit for VS Code."
+- Target VM options named: VMware, VirtualBox, QEMU, qvm.
+
+## 3. [D] QNX Software Center User's Guide pages
+a) https://www.qnx.com/developers/docs/qsc/com.qnx.doc.qsc.user_guide/topic/install_qnx_sdp.html   ("Page updated: February 04, 2025")
+- "You need a valid license key to install QNX SDP. In most cases, the QNX Software Center automatically downloads the key that your license administrator has deployed to you."
+- Methods: standard installation ("click Add Installation"), offline installation, patch sets.
+b) https://www.qnx.com/developers/docs/qsc/com.qnx.doc.qsc.user_guide/topic/add_remove_installations.html   ("Page updated: February 04, 2025")
+- "Before adding an installation, make sure that your system has at least 4 GB of memory."
+- Wizard: "4. Choose a license key for the product being installed ... 5. Specify the installation folder, name, and other properties of your installation".
+- "Wait for the installation process to complete before attempting to add another installation. Otherwise, the installation wizard may freeze and the installation in progress may not complete successfully."
+- "the QNX Software Center may display a warning that it couldn't activate your product. If so, you may need to activate the product manually."
+- Does not state a default SDP installation folder.
+c) https://www.qnx.com/developers/docs/qsc/com.qnx.doc.qsc.user_guide/topic/edit_installation_properties.html   ("Page updated: February 04, 2025")
+- Update Policy options: Liberal, Conservative, Ultraconservative. Conservative: "Install all updates during the initial installation. When subsequently installing a package ... If a dependent package is already installed, use the existing version unless the package being added requires a newer version."
+- "Install experimental packages ... This property automatically resets to on after the baseline installation".
+d) https://www.qnx.com/developers/docs/qsc/com.qnx.doc.qsc.user_guide/topic/install_and_launch.html   ("Page updated: February 04, 2025")
+- Download path: myQNX account -> QNX Software Center link -> "installer link for your host OS" -> open the installation note.
+- Wording still says "SDP 7.*" in places; the 8.0.6 release notes point to this page for the install procedure.
+
+## 4. [D] QNX Software Center 2.0.x Installation Notes ("Date of this edition: February 11, 2025")
+URL: https://www.qnx.com/developers/articles/inst_6963_4.html
+- QSC hosts: "Microsoft Windows 11, or Windows 10" and "Ubuntu Desktop 24.04 LTS, Ubuntu Desktop 22.04 LTS, Ubuntu Desktop 20.04 LTS, or Red Hat Enterprise Linux 9. (The QNX Software Center doesn't run on ARM-based Linux hosts.)"
+- Linux installer name pattern in the note: qnx-setup-<build>-lin.run
+- "To ensure you are running the official installer, verify that the checksum of the downloaded file matches the checksum posted on the QNX website. (This step is required because Linux doesn't support automatic verification of binary signatures.)"
+- "When running the Linux installer, don't use sudo." / "You should install the QNX Software Center with the same user account that you will use for running it."
+- "We recommend you accept the default installation directory (qnx in your home directory)." -> QSC lands in qnx/qnxsoftwarecenter.
+- "During installation, the installer may ask for your administrator credentials to complete the installation."
+- "The Linux installer doesn't create shortcuts".
+- Relaunch: installation_directory/qnxsoftwarecenter/qnxsoftwarecenter
+- Windows hosts: default C:\QNX; "Do not install the QNX Software Center in a protected location, such as Program Files."
+
+## 5. [D] QNX Software Center download page (public view)
+URL: https://www.qnx.com/download/group.html?programid=29178
+- Lists "QNX Software Center 2.0.4 Build 202501021438 - Linux Hosts" (99.85 MB, file name in link: qnx-setup-2.0.4-202501021438-linux.run) and the Windows build (98.05 MB, ...-win.exe) as the current releases.
+- "IMPORTANT: Users will not be able to access the product until the manager/owner of the license has deployed it to them using myQNX License Manager."
+- Note: the three sources use three file-name patterns (-lin.run, -linux.run); use the exact name of the file downloaded.
+
+## 6. [D] mkqnximage reference (QNX SDP 8.0)
+URL: https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/m/mkqnximage.html
+- "Runs on: Linux, Microsoft Windows"
+- Supported combinations table: "VMware | Windows | x86-64", "VirtualBox | Windows | x86-64", "QEMU | Ubuntu | x86-64, AArch64"
+- "Preparing the virtualization environment" covers only the VirtualBox network and the Windows qnxsdp-env.bat; it lists NO host package requirements for QEMU.
+- Headless QEMU: "the console output is redirected to output/qemu.out"
+- Keyword search: "WSL" 0 hits, "KVM" 0 hits.
+
+## 7. [B] QNX-published developer blog "Using QNX SDP 8.0 with WSL2 on Windows"
+URL: https://qnx.software/en/blog/2026/using-qnx-sdp-with-wsl2-on-windows (also devblog.qnx.com/using-qnx-with-wsl2/); guest author from the QNX open-source team; page metadata: date 2025-06-04, modified 2026-03-31
+- "The sections below will walk you through setting up QNX inside an Ubuntu-based WSL2 environment."
+- "You can install QNX SDP 8 and the Momentics IDE (or use VS Code) directly on Windows. Since QNX supports Windows hosts natively ..."
+- CLI example: qnxsoftwarecenter_clt ... -addLicenseKey ... ; ... -cleanInstall -mirrorBaseline qnx800 -installBaseline com.qnx.qnx800 -destination ~/qnx800 (the example sets NO update-policy option; password is a command-line argument).
+- GUI: "to run the QNX Software Center or the Momentics IDE, you may need to install the JRE and a Java GUI toolkit": sudo apt install -y default-jre libswt-gtk-4-java
+- Check: source ./qnx800/qnxsdp-env.sh ; qcc -> "cc: no files to process"
+- "If you experience problems with SSH, please add your user to the kvm group"
+- QEMU: "Using QEMU is optional" ; sudo apt install -y qemu-system-x86 bridge-utils net-tools libvirt-clients libvirt-daemon-system ; images via Momentics IDE, VS Code toolkit, or mkqnximage.
+- It says nothing about SDP 8.0.6, the conservative policy, support level, KVM/nested virtualisation, or timing accuracy.
+- Not the same as a support statement: wording is "can" / "may need".
+
+## 8. [D, tangential] QNX Everywhere release notes (Raspberry Pi 5 product, not SDP x86_64)
+URL: https://www.qnx.com/developers/docs/qnxeverywhere/rel_notes.html
+- Search excerpt: "The Raspberry Pi 5 BSP fails to build using Windows Subsystem for Linux (WSL). (QNXE-1383)". Shows WSL is used in practice with known issues; not about this project's x86_64 QEMU target.
+
+## Conclusions (see docs/ENVIRONMENT_AUDIT.md section "Checklist audit against current official documentation")
+- Officially supported SDP 8.0.6 hosts: Windows 11, Ubuntu Desktop 24.04/22.04, RHEL 9. WSL2 is not listed in any official product document read.
+- The only QNX material on WSL2 is a developer blog; it is guidance, not a support statement, and predates or ignores 8.0.6.
+- The only host the official mkqnximage table pairs with QEMU is Ubuntu.
+- Not verified here: whether the free non-commercial licence entitles 8.0.6 (the licence page names "QNX SDP 8.0"); the algorithm of the posted installer checksum; the default SDP folder.

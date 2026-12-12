@@ -1,0 +1,10 @@
+﻿variant=base2 utc=2026-12-09T16:27:43.0597813Z
+config: cpus=2 hpet="off" x2apic="off" paravirtprovider="kvm"
+booted=True
+host_ms=3161 timeout=False exit=0
+start mono=18858728893 cycles=54407819067
+spin done: mono_elapsed=3000000384 cycles_elapsed=7284544421 iters=89471129 max_gap_ns=1904929
+sleep100ms #0 actual=3000421102 ns (mono 21859434594)
+
+Warning: Permanently added '[127.0.0.1]:2223' (ED25519) to the list of known hosts.
+

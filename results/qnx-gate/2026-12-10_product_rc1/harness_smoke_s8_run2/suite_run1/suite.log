@@ -1,0 +1,8 @@
+== suite run=run1 start=Wed Dec  9 17:31:15 UTC 2026 ==
+QNX timefence-qnx 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+uid=0(root) gid=0(root) groups=0(root)
+== scenario s8 ==
+RESULT S8_sigterm_restores INCOMPLETE threshold="caught enforced with a thread at prio 1; after SIGTERM no thread left at priority 1; restore failures=0" measured="enforced_seen=0 prio1_before=0 prios_before=[] prios_after=[40r 30r ]"
+RESULT S8_sigkill_outcome INFO threshold="documented: SIGKILL cannot restore" measured="enforced_seen=0 prio1_before=0 prios_before=[] prios_after=[40r 30r ] threads_left_at_1=0"
+== suite run=run1 end=Wed Dec  9 17:31:39 UTC 2026 ==
+SUITE_DONE

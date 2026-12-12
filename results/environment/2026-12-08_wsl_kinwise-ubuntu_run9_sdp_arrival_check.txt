@@ -1,0 +1,62 @@
+# run9: QNX SDP arrival check (Phase 4 resumption). READ-ONLY probe: nothing installed, downloaded, modified or executed from an SDP.
+# Probe time is the WSL clock in UTC (the session calendar date is 2026-12-09). Earlier run1-run8 logs are untouched.
+# Probe script: sdp_arrival.sh (kept outside the repo in the session scratchpad); commands are visible in the output headings.
+
+##### A. kinwise-ubuntu probe (raw output) #####
+wsl: Failed to start the systemd user session for 'kinwise'. See journalctl for more details.
+date_utc: 2026-12-08T20:36:49Z
+distro: Ubuntu 24.04.5 LTS  user=kinwise  HOME=/home/kinwise
+== candidate SDP locations ==
+absent  /home/kinwise/qnx800
+absent  /home/kinwise/qnx
+absent  /home/kinwise/qnx/qnxsoftwarecenter
+absent  /opt/qnx800
+absent  /opt/qnx
+absent  /usr/local/qnx
+== environment script ==
+MISSING /home/kinwise/qnx800/qnxsdp-env.sh
+== QNX environment variables in this shell ==
+QNX_HOST=unset QNX_TARGET=unset QNX_CONFIGURATION_EXCLUSIVE=unset
+== tools on PATH (before sourcing anything) ==
+qcc                             MISSING
+q++                             MISSING
+mkqnximage                      MISSING
+mkifs                           MISSING
+mkimage                         MISSING
+ntox86_64-gcc                   MISSING
+x86_64-pc-nto-qnx8.0.0-gcc      MISSING
+qemu-system-x86_64              /usr/bin/qemu-system-x86_64
+qemu-img                        MISSING
+== binaries inside a would-be SDP (only if the directory exists) ==
+== installer or archive in WSL (qnx-setup*.run, qnxsoftwarecenter*, *.bsp, qnx*.zip/tar) ==
+(end of installer search)
+== other prerequisites already present ==
+kvm: crw-rw---- 1 root kvm 10, 232 Dec  8 20:36 /dev/kvm
+groups: kinwise sudo kvm
+qemu: QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
+python3: Python 3.12.3
+== qnx.com reachable? (HEAD only, nothing downloaded) ==
+http=301
+
+##### B. other places an SDP could be (raw output; the Windows PATH dump of 'which' is omitted) #####
+== WSL distros ==
+  NAME              STATE           VERSION
+* docker-desktop    Stopped         2
+  kinwise-ubuntu    Stopped         2
+== Windows-side QNX candidates ==
+absent /c/Users/prajw/qnx800
+absent /c/Users/prajw/qnx
+absent /c/Program Files/QNX Software Systems
+absent /c/Program Files (x86)/QNX Software Systems
+absent /c/QNX
+absent /c/qnx800
+absent /c/Users/prajw/AppData/Local/QNX
+absent /c/Users/prajw/.qnx
+== installers in Windows Downloads/Desktop/Documents (depth 2) ==
+(none found)
+== Windows-side command -v ==
+qcc: MISSING
+mkqnximage: MISSING
+
+##### CONCLUSION: SDP ABSENT. qcc, mkqnximage, qnxsdp-env.sh, ~/qnx800 and any installer are missing in every location checked. #####
+##### Milestones still BLOCKED: environment init, qcc compile/link, spike cross-compile, image build, guest boot, spikes A-D, gate. #####

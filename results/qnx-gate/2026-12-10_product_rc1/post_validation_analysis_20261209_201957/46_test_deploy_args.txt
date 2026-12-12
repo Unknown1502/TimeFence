@@ -1,0 +1,26 @@
+PASS no target (rc=2)
+PASS no files (rc=2)
+PASS option-injection target (rc=2)
+PASS injection target never reached ssh
+PASS target with space (rc=2)
+PASS target with shell metachar (rc=2)
+PASS dir with quote (rc=2)
+PASS dir with dotdot (rc=2)
+PASS relative dir (rc=2)
+PASS missing file (rc=2)
+PASS port out of range (rc=2)
+PASS port not a number (rc=2)
+PASS bad -o token (rc=2)
+PASS bad -o token with metachar (rc=2)
+PASS leading-dash file name (rc=2)
+PASS colon in directory part is fine, in name is refused (rc=2)
+PASS valid call (rc=0)
+PASS scp argv: '--' before operands, absolute file, dest dir
+PASS ssh mkdir argv quoted
+PASS chmod issued
+PASS port: ssh uses -p, scp uses -P (rc=0)
+PASS port flags differ per tool
+PASS ident + -o options accepted (rc=0)
+PASS -o forwarded to both tools
+failures: 0
+rc=0

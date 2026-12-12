@@ -1,0 +1,5 @@
+QNX SDP 8.0 strict diagnostic probe build
+Command: qcc -Vgcc_ntox86_64 -std=gnu11 -Wall -Wextra -Werror -O2 -g -o clock_resolution_probe diagnostics/clock_resolution_probe.c
+Exit code: 0; no warnings or errors
+Host SHA256: E21EDB3B6F6063DC0EC30632CF83EA5F88A3CB9C3687B7A490ED2605CB0A1BBB
+Guest cksum: 4267388463 12368 /tmp/timefence-clock-trace-20261211-2030/clock_resolution_probe

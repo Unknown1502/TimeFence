@@ -1,0 +1,32 @@
+﻿spike=C tag=1vcpu-run1
+start_utc=2026-12-09T16:09:16.1831942Z end_utc=2026-12-09T16:09:22.1296766Z
+host_command=ssh.exe -F "C:\tf-qnx\keys\ssh_config" tf-qnx "cd /tmp/timefence; ./spike_hog --threads 2 --seconds 60 > hog-c.out 2>&1 & HP=$!; sleep 1; ./spike_sched $HP --threads 2; echo sched_exit=$?; kill $HP; wait $HP; echo hog_exit=$?; cat hog-c.out"
+ssh_exit=0 host_timeout=False timeout_s=240
+----- STDOUT -----
+ENV,spike,spike_sched
+ENV,uname,QNX 8.0.0 2026/10/30-09:10:05EDT x86pc
+ENV,clock_res_ns,1000000
+ENV,ncpu_online,1
+ENV,pid,1003545
+ENV,uid,0
+ENV,euid,0
+CSV,spike_sched,tid,policy,priority,real_priority,state
+CSV,spike_sched,1,2,10,10,12
+CSV,spike_sched,2,2,10,10,2
+CSV,spike_sched,3,2,10,10,2
+RESULT C1 PASS path=/proc/991256/ctl tids_found=3 tids_expected=3 (main + 2 workers) terminating_rc=3 (No such process)
+verify demote tid=1 want=1 SchedGet=1 procfs.real_priority=1 OK
+verify demote tid=2 want=1 SchedGet=1 procfs.real_priority=1 OK
+verify demote tid=3 want=1 SchedGet=1 procfs.real_priority=1 OK
+RESULT C2 PASS demoted 3/3 threads to 1
+verify restore tid=1 want=10 SchedGet=10 procfs.real_priority=10 OK
+verify restore tid=2 want=10 SchedGet=10 procfs.real_priority=10 OK
+verify restore tid=3 want=10 SchedGet=10 procfs.real_priority=10 OK
+RESULT C3 PASS restored 3 threads
+sched_exit=0
+hog_exit=143
+spike_hog pid=991256 threads=2 seconds=60 prio=-1
+
+----- STDERR -----
+Terminated 
+

@@ -1,0 +1,6 @@
+run1 adaptive pulse windows=252 | PULSE->WINDOW(roll) gap ms: p10=0.05 p50=10.18 p90=10.73 | arm->PULSE ms: p10=8.51 p50=9.26 p90=10.14 | window len ms: p10=10.35 p50=19.27 p90=20.09
+run1 hard     pulse windows=255 | PULSE->WINDOW(roll) gap ms: p10=0.01 p50=10.03 p90=10.66 | arm->PULSE ms: p10=6.79 p50=9.16 p90=10.05 | window len ms: p10=10.43 p50=19.21 p90=19.86
+run2 adaptive pulse windows=235 | PULSE->WINDOW(roll) gap ms: p10=0.06 p50=10.17 p90=10.73 | arm->PULSE ms: p10=8.55 p50=9.33 p90=9.98 | window len ms: p10=10.39 p50=19.34 p90=20.04
+run2 hard     pulse windows=232 | PULSE->WINDOW(roll) gap ms: p10=0.01 p50=10.13 p90=10.77 | arm->PULSE ms: p10=8.02 p50=9.19 p90=10.03 | window len ms: p10=10.43 p50=19.28 p90=19.97
+run3 adaptive pulse windows=244 | PULSE->WINDOW(roll) gap ms: p10=0.05 p50=10.20 p90=10.64 | arm->PULSE ms: p10=8.59 p50=9.31 p90=10.06 | window len ms: p10=10.19 p50=19.32 p90=19.91
+run3 hard     pulse windows=264 | PULSE->WINDOW(roll) gap ms: p10=0.01 p50=10.02 p90=10.59 | arm->PULSE ms: p10=6.29 p50=9.15 p90=10.06 | window len ms: p10=10.40 p50=19.20 p90=19.80

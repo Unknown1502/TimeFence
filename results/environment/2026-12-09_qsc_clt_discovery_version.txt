@@ -1,0 +1,16 @@
+== wrapper script
+#!/bin/sh
+here=$(dirname "$0")
+
+exec "$here/qnxsoftwarecenter" -application com.qnx.swupdate.core.commandline -nosplash "$@"
+
+== GUI QSC running now?
+your 131072x1 screen size is bogus. expect trouble
+  12241       31:51 /home/kinwise/qnx/qnxsoftwarecenter//features/com.
+== lock files held
+-rw-r--r-- 1 kinwise kinwise 0 Dec  9 09:49 /home/kinwise/.qnx/swupdate/.metadata/.lock
+== -version
+qnxsoftwarecenter_clt version 2.0.4:v202501021438
+Copyright (c) 2010, 2026 BlackBerry Limited. All Rights Reserved.
+Info: Working with installation with profile id com.qnx.qnx800_1 at /home/kinwise/qnx800
+rc=0

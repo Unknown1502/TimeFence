@@ -1,0 +1,24 @@
+== 1 user/home
+user=kinwise uid=1000 HOME=/home/kinwise
+kinwise:/home/kinwise
+== 2/3 /home/kinwise/qnx
+/home/kinwise/qnx: does not exist
+/home/kinwise/qnx800: does not exist
+/home/kinwise/.qnx: does not exist
+== 4 filesystem / space / write permission
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/sdd       ext4 1007G   12G  945G   2% /
+home dir: kinwise:kinwise mode 750
+writable (created /home/kinwise/.wtest.Akvv0F)
+inodes:
+/dev/sdd       67108864 168612 66940252    1% /
+free in MB: 966704
+== 5 reservation of qnx800
+ls: cannot access '/home/kinwise/qnx800': No such file or directory
+== installer still waiting?
+your 131072x1 screen size is bogus. expect trouble
+  11775       04:26 S+    |           \_ script -q -a /home/kinwise/run10_qsc_installer_interactive.log -c ./qnx-setup-2.0.4-202501021438-linux.run
+  11777       04:26 Ss+   |               \_ /bin/sh ./qnx-setup-2.0.4-202501021438-linux.run
+  11929       04:24 S+    |                   \_ bash start.sh
+== transcript
+-rw-r--r-- 1 kinwise kinwise 0 Dec  9 09:43 /home/kinwise/run10_qsc_installer_interactive.log

@@ -1,0 +1,10 @@
+﻿00:00:00.632625 VirtualBox VM 7.2.22 r175245 win.amd64 (Oct 19 2026 20:31:00) release log
+00:00:00.899361 Guest OS type: 'Other_64'
+00:00:01.243073 HM: HMR3Init: Attempting fall back to NEM: VT-x is not available
+00:00:01.395710 NEM:  info: Found optional import vid.dll!VidGetHvPartitionId.
+00:00:01.395715 NEM:  info: Found optional import vid.dll!VidGetPartitionProperty.
+00:00:01.398090 NEM: Created partition 000001d8f0192bf0. APIC emulation mode: VirtualBox
+00:00:01.398161 NEM:       making use of Hyper-V.  That is a moving target, so google how and carefully
+00:00:01.407145 NEM: Default XSAVE area returned by Hyper-V
+00:00:01.439462 CPUM: SetGuestCpuIdFeature: Enabled Hypervisor Present bit
+00:00:02.143158 VMEmt: Halt method global1 (5)

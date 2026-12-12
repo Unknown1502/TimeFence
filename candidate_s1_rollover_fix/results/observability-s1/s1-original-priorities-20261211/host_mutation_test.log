@@ -1,0 +1,3 @@
+KILLED: moving an active CPU deadline later is detected by rollover_does_not_postpone_late_unexpired_cpu_deadline.
+KILLED: discarding carried rollover debt is detected by delayed_pulse_preserves_overrun_debt_across_rollover.
+Mutation scope: isolated candidate sources only; frozen product sources and evidence were not edited.

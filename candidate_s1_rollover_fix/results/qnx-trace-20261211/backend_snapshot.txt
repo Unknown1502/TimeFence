@@ -1,0 +1,28 @@
+VirtualBox showvminfo (selected):
+cpus=1
+hpet="off"
+apic="on"
+x2apic="off"
+ioapic="on"
+biosapic="apic"
+VMState="running"
+VBox.log (selected):
+00:00:01.177234 NEM: NEMR3Init: Snail execution mode is active!
+00:00:01.203137 TM: GIP - u32Mode=3 (Invariant) u32UpdateHz=93 u32UpdateIntervalNS=10741500 enmUseTscDelta=2 (Practically Zero) fGetGipCpu=0x1b cCpus=8
+00:00:01.812886 APIC: fPostedIntrsEnabled=false fVirtApicRegsEnabled=false fSupportsTscDeadline=false
+systeminfo:
+Hyper-V Requirements:          A hypervisor has been detected. Features required for Hyper-V will not be displayed.
+Win32_DeviceGuard:
+
+
+VirtualizationBasedSecurityStatus : 2
+SecurityServicesConfigured        : {2}
+SecurityServicesRunning           : {2}
+
+
+
+
+Optional Windows features=UNAVAILABLE (Get-WindowsOptionalFeature requires elevation)
+BCD:
+hypervisorlaunchtype=NOT ESTABLISHED (no readable entry in this session)
+No host or VM settings were modified.

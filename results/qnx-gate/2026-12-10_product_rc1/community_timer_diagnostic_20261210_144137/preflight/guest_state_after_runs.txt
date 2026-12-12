@@ -1,0 +1,9 @@
+guest_utc=2026-12-10T09:19:17Z
+CPU:X86_64 Release:8.0.0  FreeMem:860MB/1023MB BootTime:Dec 09 17:28:17 UTC 2026
+Processes: 25, Threads: 104
+Processor1: 524974 Intel 686 F6M140S1 2416MHz FPU 
+n_timer_diag=0
+n_timefence_procs=0
+n_watchdog_sleep=0
+ls: /dev/timefence: No such file or directory
+busy_rep1 busy_rep2 busy_rep3 canary_busy canary_idle idle_rep1 idle_rep2 idle_rep3 host_utc=2026-12-10T09:18:05Z

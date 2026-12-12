@@ -1,0 +1,11 @@
+AR-1 guest verification
+target=tf-qnx (QNX 8.0.0, 1 vCPU)
+TCP_forward=PASS (127.0.0.1:2222)
+SSH_identity=PASS (QNX timefence-qnx; BootTime=Dec 11 07:44:39 UTC 2026)
+deployment=PASS (DEPLOY OK; guest cksum matched deployment script)
+timer_probe2_sha256=64c8eec2f95780cc8008c50b9568df8dbb7d00877b41dc39a783dee08c3f8b74
+probe_remote_sha256=be11abb3d2775f53e362286a9d70c36c8e1725736ae634c15c061b4f0dfa3a29
+pidin_ar_process_identity=PASS (no argv[0] basename timer_probe2, c4_matrix, timefenced, tf_hog, tf_periodic, or tf_ipc)
+dev_timefence=ABSENT
+pre_AR3_TimeFence_free_gate=PASS
+wrapper_self_match_test=will be confirmed by probe_remote.sh scan_before in the AR-3 run; direct pidin ar preflight is clean

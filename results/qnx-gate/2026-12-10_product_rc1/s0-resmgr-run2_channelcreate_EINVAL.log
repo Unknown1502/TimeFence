@@ -1,0 +1,70 @@
+QNX timefence-qnx 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+Wed Dec  9 16:53:13 UTC 2026
+uid=0(root) gid=0(root) groups=0(root)
+== daemon pid=4726809 alive? ==
+     pid tid name                         prio STATE          Blocked                     
+== nodes ==
+ls: /dev/timefence: No such file or directory
+== tf status ==
+timefenced: not running (/dev/timefence/ctl: No such file or directory)
+rc=1
+== daemon priority after status (fixed-priority channel?) ==
+     pid tid name                         prio STATE          Blocked                     
+== tf create/show/modify ==
+tf: cannot openrc=2
+rc=2
+ /dev/timefence/ctl: No such file or directory (is timefenced running, and are you root?)
+tf: cannot open /dev/timefence/ctl: No such file or directory (is timefenced running, and are you root?)
+tf: cannot open /dev/timefence/partitions: No such file or directory (is timefenced running?)
+rc=2
+tf: cannot open /dev/timefence/partitions: No such file or directory (is timefenced running?)
+rc=2
+tf: cannot open /dev/timefence/ctl: No such file or directory (is timefenced running, and are you root?)
+rc=2
+tf: cannot open /dev/timefence/ctl: No such file or directory (is timefenced running, and are you root?)
+rc=2
+tf: cannot open /dev/timefence/ctl: No such file or directory (is timefenced running, and are you roorc=2
+t?)
+== rejected commands ==
+tf: cannot open /dev/timefence/ctl: No such file or directory (is timefenced running, and are you root?)
+rc=2 (duplicate)
+tf: cannot open /dev/timefence/ctl: No such file or directory (is timefenced running, and are you root?)
+rc=2 (over 100%)
+tf: cannot open /dev/timefence/ctl: No such file or directory (is timefenced running, and are you root?)
+rc=2 (zero budget)
+tf: cannot open /dev/timefence/ctl: No such file or directory (is timefenced running, and are you root?)
+rc=2 (window below floor)
+tf: cannot open /dev/timefence/ctl: No such file or directory (is timefenced running, and are you root?)
+rc=2 (pid 1)
+tf: cannot open /dev/timefence/ctl: No such file or directory (is timefenced running, and are you root?)
+rc=2 (no such pid)
+tf: cannot open /dev/timefence/ctl: No such file or directory (is timefenced running, and are you root?)
+rc=2
+usage: tf create <name> <pct> <window> [adaptive|hard] | modify <name> [budget=..] [window=..] [mode=..]
+       tf mode <name> adaptive|hard | join <name> <pid> | remove <name> | show [name]
+       tf events [--follow] [--max-seconds N] | run <name> -- <command> [args...] | status
+rc=2 (CLI arg validation)
+== raw ctl write of an overlong / NUL-less garbage line ==
+rc=1 (two commands in one write)
+== non-root ==
+/tmp/timefence-rc1/s0_resmgr_remote.sh[30]: cannot create /dev/timefence/ctl: No such file or directory
+tf: cannot open /dev/timefence/partitions: No such file or directory (is timefenced running?)
+rc=0
+tf: cannot open /dev/timefence/ctl: No such file or directory (is timefenced running, and are you root?)
+rc=2 (must be refused)
+== daemon priority after many client messages ==
+     pid tid name                         prio STATE          Blocked                     
+== remove ==
+tf: cannot open /dev/timefence/ctl: No such file or directory (is timefenced running, and are you root?)
+rc=2
+tf: cannot open /dev/timefence/partitions: No such file or directory (is timefenced running?)
+== events ==
+tf: cannot open /dev/timefence/events: No such file or directory== daemon log ==
+
+[timefenced 1615.171] ChannelCreate failed: Invalid argument
+== stop daemon with SIGTERM ==
+/tmp/timefence-rc1/s0_resmgr_remote.sh[42]: kill: 4726809: No such process
+-- log after TERM --
+[timefenced 1615.171] ChannelCreate failed: Invalid argument
+ls: /dev/timefence: No such file or directory
+== done ==

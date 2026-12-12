@@ -1,0 +1,19 @@
+﻿A	A1	PASS	spike-a-1vcpu-run1.log	clock_getcpuclockid(868376) rc=0 errno=0 (No error) clockid=1075314688
+A	A2	PASS	spike-a-1vcpu-run1.log	samples=12 wall_span_ns=1150899791 (must be > 1000000000) cpu_delta_ns=1103974113 cpu_clock_tick_ns=1000000 (clock_getres rc=0 errno=0) ratio_permille=959 (needs 800..1000 + 1 tick)
+A	A3	PASS	spike-a-1vcpu-run1.log	invalid pid rejected rc=3 errno=0 (No error)
+A	A4	PASS	spike-a-1vcpu-run1.log	read after target exit fails errno=22 (Invalid argument) last_good_cpu_ns=11606189561
+B	B1	PASS	spike-b-1vcpu-run1.log	timer_create(cpu clock of pid 929816) rc=0 errno=0 (none)
+B	B2	PASS	spike-b-1vcpu-run1.log	relative arming: 20/20 pulses within 5000000000 ns watchdog (PASS needs all of >= 20 trials)
+B	B2abs	INFO	spike-b-1vcpu-run1.log	TIMER_ABSTIME arming: 20/20 pulses
+B	B6	INFO	spike-b-1vcpu-run1.log	mode=rel n=20 overshoot_ns min=138016 p50=9364505 p99=18746489 max=18746489
+B	B6	INFO	spike-b-1vcpu-run1.log	mode=abs n=20 overshoot_ns min=15135 p50=9240216 p99=17543987 max=17543987
+B	B3	PASS	spike-b-1vcpu-run1.log	second timer_create on same clock rc=-1 errno=11 (Resource temporarily unavailable)
+B	B4	PASS	spike-b-1vcpu-run1.log	timer_delete rc=0, re-create rc=0 errno=0
+B	B5	PASS	spike-b-1vcpu-run1.log	disarmed timer: arm=0 disarm=0 pulse=none target_burn_ns=194101520
+C	C1	PASS	spike-c-1vcpu-run1.log	path=/proc/991256/ctl tids_found=3 tids_expected=3 (main + 2 workers) terminating_rc=3 (No such process)
+C	C2	PASS	spike-c-1vcpu-run1.log	demoted 3/3 threads to 1
+C	C3	PASS	spike-c-1vcpu-run1.log	restored 3 threads
+C-nonroot	C1	FAIL	spike-c-nonroot-1vcpu-run1.log	cannot open /proc/1052696/{ctl,as}
+D	D1	PASS	spike-d-1vcpu-run1.log	create_handle=1 death_handle=2
+D	D2	PASS	spike-d-1vcpu-run1.log	child=1134617 create_pulses=1 death_pulses=1 unrelated=0
+D	D3	PASS	spike-d-1vcpu-run1.log	after delete (rc 0,0): child=1138713 pulses create=0 death=0 unrelated=0

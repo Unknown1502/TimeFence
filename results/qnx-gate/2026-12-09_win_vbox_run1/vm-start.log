@@ -1,0 +1,17 @@
+
+C:\Users\prajw\OneDrive\Desktop\QNX GLOBAL\timefence>cd /d C:\tf-qnx\vbox 
+
+C:\tf-qnx\vbox>echo COMMAND: mkqnximage --run=-h --noprompt 
+COMMAND: mkqnximage --run=-h --noprompt
+
+C:\tf-qnx\vbox>echo START: 09-12-2026 21:19:48.96 
+START: 09-12-2026 21:19:48.96
+
+C:\tf-qnx\vbox>call mkqnximage --run=-h --noprompt 
+VBoxManage reported errors, see output/vbox.log for details.
+
+C:\tf-qnx\vbox>echo EXIT_CODE: 0 
+EXIT_CODE: 0
+
+C:\tf-qnx\vbox>echo END: 09-12-2026 21:19:58.11 
+END: 09-12-2026 21:19:58.11

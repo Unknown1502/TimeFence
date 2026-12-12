@@ -1,0 +1,19 @@
+#!/bin/sh
+# HOST-TEST FAKE tracelogger.  Writes only the text FAKE_KEV_FIXTURE_NOT_A_TRACE; it never produces or imitates a real trace.
+echo "$0 $*" > "$FAKE_STATE/tl.cmdline"
+echo tl >> "$FAKE_STATE/order"
+f=; s=1
+while getopts 'f:s:k:S:F:A:rwv' o; do
+  case $o in f) f=$OPTARG ;; s) s=$OPTARG ;; esac
+done
+echo "$$ $0" >> "$FAKE_STATE/procs"
+trap 'exit 143' TERM
+case "${FAKE_TL_MODE:-ok}" in
+  fail)   echo "tracelogger: fake failure (mode fail)" >&2; exit 3 ;;
+  early)  echo FAKE_KEV_FIXTURE_NOT_A_TRACE > "$f"; exit 0 ;;
+  nokev)  sleep $((s * 4)); exit 0 ;;
+  hang)   echo FAKE_KEV_FIXTURE_NOT_A_TRACE > "$f"; while :; do sleep 50; done ;;
+  leak)   echo FAKE_KEV_FIXTURE_NOT_A_TRACE > "$f"; /bin/sleep 30 & echo "$! $0" >> "$FAKE_STATE/procs"; echo "$!" > "$FAKE_STATE/tlleak.pid"; sleep "$s"; exit 0 ;;
+  failmid) echo FAKE_KEV_FIXTURE_NOT_A_TRACE > "$f"; echo "tracelogger: fake late failure" >&2; sleep "$s"; exit 4 ;;
+  *)      echo FAKE_KEV_FIXTURE_NOT_A_TRACE > "$f"; echo "tracelogger: fake ok"; sleep "$s"; exit 0 ;;
+esac

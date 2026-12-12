@@ -1,0 +1,6 @@
+18:23:36 start (NO governor is started by this test)
+18:23:36 hog pid=23879705 started (20 s, prio 30); watchdog armed for 4 s
+18:23:38 t+2s hog alive: 2 thread rows
+18:23:43 t+7s hog alive: 0 thread rows (expect 0: killed by watchdog at ~4 s)
+18:23:43 hog log: tf_hog pid=23879705 threads=1 seconds=20 prio=30|
+18:23:43 WDTEST_DONE

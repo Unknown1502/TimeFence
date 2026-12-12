@@ -1,0 +1,30 @@
+# Three-run combined results (1 vCPU, VirtualBox 7.2.22 NEM/WHP, QNX 8.0.0 2026/10/30-09:10:05EDT)
+
+Generated from run1/run2/run3 summary.tsv; thresholds are the frozen pre-registered ones. Status per run, then measured values.
+
+| check | r1 | r2 | r3 | threshold | measured r1 | measured r2 | measured r3 |
+|---|---|---|---|---|---|---|---|
+| I1_nodes_and_modes | PASS | PASS | PASS | ctl 0600, partitions/events 0444, owner root | ok | ok | ok |
+| I2_daemon_priority_fixed | PASS | PASS | PASS | 40r before and after client messages | 40r/40r | 40r/40r | 40r/40r |
+| I3_bad_commands_rejected | PASS | PASS | PASS | over-100%, sub-floor window, pid 1, no-such-pid, two-commands-in-one-write all refused | rc=1,1,1,1,1 | rc=1,1,1,1,1 | rc=1,1,1,1,1 |
+| I4_nonroot_cannot_control | PASS | PASS | PASS | non-root create refused; non-root show allowed | create rc=2 show rc=0 | create rc=2 show rc=0 | create rc=2 show rc=0 |
+| I5_clean_stop | PASS | PASS | PASS | SIGTERM: restore failures=0 and nodes removed | ok | ok | ok |
+| S1_control_without_timefence_meaningful | PASS | PASS | PASS | miss_permille >= 500 | 905 | 908 | 905 |
+| S1_adaptive_10ms_victim_miss | FAIL | FAIL | FAIL | pre-registered: miss_permille <= 10 (25%/10ms) | miss_permille=884 hog_util_pct=73.4 governor_cpu_pct=0.56 | miss_permille=902 hog_util_pct=73.4 governor_cpu_pct=0.56 | miss_permille=904 hog_util_pct=73.5 governor_cpu_pct=0.55 |
+| S1_hard_10ms_victim_miss | FAIL | FAIL | FAIL | pre-registered: miss_permille <= 10 (25%/10ms) | miss_permille=895 hog_util_pct=71.9 governor_cpu_pct=0.55 | miss_permille=881 hog_util_pct=73.0 governor_cpu_pct=0.54 | miss_permille=897 hog_util_pct=72.3 governor_cpu_pct=0.50 |
+| S1_adaptive_100ms_victim_miss | INFO | INFO | INFO | informational (not the pre-registered window) | miss_permille=404 hog_util_pct=77.9 governor_cpu_pct=0.38 | miss_permille=409 hog_util_pct=77.8 governor_cpu_pct=0.39 | miss_permille=407 hog_util_pct=77.9 governor_cpu_pct=0.39 |
+| S1_hard_100ms_victim_miss | INFO | INFO | INFO | informational (not the pre-registered window) | miss_permille=271 hog_util_pct=29.5 governor_cpu_pct=0.16 | miss_permille=273 hog_util_pct=29.7 governor_cpu_pct=0.16 | miss_permille=273 hog_util_pct=30.2 governor_cpu_pct=0.15 |
+| S2_overshoot_p99 | FAIL | FAIL | FAIL | p99 overshoot <= 2000000 ns (ncpu*(tick+1ms)); >= 20 windows | windows=99 p50=5594029 p99=10260745 max=11422539 ns | windows=99 p50=5439121 p99=9655030 max=9788589 ns | windows=99 p50=5289283 p99=9557815 max=16221908 ns |
+| S3_adaptive_uses_idle_cpu | PASS | PASS | PASS | hog utilisation > 20% on an otherwise idle system (documented adaptive behaviour) | util_pct=96.9 | util_pct=96.4 | util_pct=96.9 |
+| S3_hard_caps_utilisation | PASS | PASS | PASS | util <= 20% + measured max overshoot share | util_pct=24.9 limit_pct=30.2 max_overshoot_ns=10241881 | util_pct=24.4 limit_pct=30.0 max_overshoot_ns=10004512 | util_pct=25.1 limit_pct=37.3 max_overshoot_ns=17271254 |
+| S4_modify_applies_next_window | PASS | PASS | PASS | 20->40% via tf modify without restart; new budget visible in WINDOW events after the MODIFY event; >=5 windows each | modify rc=0 windows_at_20=49 windows_at_40=47 | modify rc=0 windows_at_20=49 windows_at_40=46 | modify rc=0 windows_at_20=49 windows_at_40=47 |
+| S4_no_restore_failures | PASS | PASS | PASS | restore failures=0 | ok | ok | ok |
+| S5_escape_detected | PASS | PASS | PASS | >= 1 LEAK event with b=1 (thread re-raised its own priority); classification: DETECTED and re-demoted, NOT prevented | leak_events_escape=186 hog_util_pct=96.5 | leak_events_escape=187 hog_util_pct=96.5 | leak_events_escape=182 hog_util_pct=96.5 |
+| S6_children_not_enrolled | INFO | INFO | INFO | documented limit: children are NOT enrolled automatically (not fork-proof) | partition members at end=0 (10 children were forked by the enrolled process) | partition members at end=0 (10 children were forked by the enrolled process) | partition members at end=0 (10 children were forked by the enrolled process) |
+| S7_late_threads_demoted | PASS | PASS | PASS | some ENFORCE demotes >= 10 threads (main + 1 worker + 8 created after enrolment) | max threads demoted in one enforcement=10 | max threads demoted in one enforcement=10 | max threads demoted in one enforcement=10 |
+| S8_sigterm_restores | PASS | PASS | PASS | caught enforced with a thread at prio 1; after SIGTERM no thread left at priority 1; restore failures=0 | enforced_seen=1 prio1_before=2 prios_before=[1r 1r ] prios_after=[40r 30r ] | enforced_seen=1 prio1_before=2 prios_before=[1r 1r ] prios_after=[40r 30r ] | enforced_seen=1 prio1_before=2 prios_before=[1r 1r ] prios_after=[40r 30r ] |
+| S8_sigkill_outcome | INFO | INFO | INFO | documented: SIGKILL cannot restore | enforced_seen=1 prio1_before=2 prios_before=[1r 1r ] prios_after=[1r 1r ] threads_left_at_1=2 | enforced_seen=1 prio1_before=2 prios_before=[1r 1r ] prios_after=[1r 1r ] threads_left_at_1=2 | enforced_seen=1 prio1_before=2 prios_before=[1r 1r ] prios_after=[1r 1r ] threads_left_at_1=2 |
+| S10_window_20ms | INFO | INFO | INFO | governor CPU > 5% of one CPU => not viable | governor_cpu_pct=0.80 pulses_per_s=47.0 hog_util_pct=95.3 | governor_cpu_pct=0.69 pulses_per_s=46.9 hog_util_pct=95.8 | governor_cpu_pct=0.67 pulses_per_s=47.0 hog_util_pct=95.9 |
+| S10_window_50ms | INFO | INFO | INFO | governor CPU > 5% of one CPU => not viable | governor_cpu_pct=0.65 pulses_per_s=19.1 hog_util_pct=95.7 | governor_cpu_pct=0.58 pulses_per_s=19.3 hog_util_pct=96.2 | governor_cpu_pct=0.58 pulses_per_s=19.1 hog_util_pct=96.0 |
+| S10_window_100ms | INFO | INFO | INFO | governor CPU > 5% of one CPU => not viable | governor_cpu_pct=0.42 pulses_per_s=9.6 hog_util_pct=96.7 | governor_cpu_pct=0.34 pulses_per_s=9.6 hog_util_pct=97.0 | governor_cpu_pct=0.38 pulses_per_s=9.6 hog_util_pct=96.9 |
+| S10_window_200ms | INFO | INFO | INFO | governor CPU > 5% of one CPU => not viable | governor_cpu_pct=0.20 pulses_per_s=4.9 hog_util_pct=96.4 | governor_cpu_pct=0.22 pulses_per_s=4.9 hog_util_pct=96.5 | governor_cpu_pct=0.18 pulses_per_s=4.9 hog_util_pct=96.8 |

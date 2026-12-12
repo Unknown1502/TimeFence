@@ -1,0 +1,33 @@
+# run6: QEMU install attempt 3 (user-authorised). Inspection first.
+# started: 2026-12-08T14:13:20Z
+## 1. INSPECTION
+--- running inside WSL?
+microsoft
+WSL_DISTRO_NAME=kinwise-ubuntu
+--- repo
+/mnt/c/Users/prajw/OneDrive/Desktop/QNX GLOBAL/timefence
+.git docs scripts src 
+--- qemu-system-x86 installed?
+dpkg-query: package 'qemu-system-x86' is not installed and no information is available
+no qemu-system-x86_64 on PATH
+--- apt/dpkg running?
+none
+--- KVM
+KVM ACCESS: PASS
+--- dpkg --audit
+exit=0
+--- is there an interactive terminal on this shell? (needed to answer apt's [Y/n])
+fd0 is NOT a tty
+fd1 is NOT a tty
+fd2 is NOT a tty
+not a tty
+--- packages installed today
+(end)
+
+## 2. INSTALL: NOT ATTEMPTED (precise blocker)
+The assistant's shell has no controlling terminal (fd 0/1/2 are not ttys, `tty` says "not a tty"). apt-get's confirmation prompt
+`Do you want to continue? [Y/n]` can only be answered here by piping input or using -y/--assume-yes, which the user's rules forbid.
+The identical command already aborted at that prompt in run5 (section 3b, exit 1), so it was not re-run. No package-manager action was taken in run6.
+State: qemu-system-x86 NOT installed; dpkg --audit clean; no apt/dpkg process; KVM ACCESS: PASS.
+Result: BLOCKED (needs an interactive terminal operated by the user).
+# finished: 2026-12-08T14:13:37Z

@@ -1,0 +1,5 @@
+date_utc=2026-12-10T17:48:40Z
+host=Linux 6.6.87.2-microsoft-standard-WSL2 x86_64 GNU/Linux
+cc=cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+command=./build/tfmodel --suite all --runs 200 --seed 20261210
+source_sha256=72bbbee724f391533c63c4ccb86f17e88e5070ab64f1ccb82b986b91685f9708

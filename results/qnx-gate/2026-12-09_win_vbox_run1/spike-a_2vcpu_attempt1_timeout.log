@@ -1,0 +1,8 @@
+﻿spike=A tag=
+start_utc=2026-12-09T15:54:06.2526665Z end_utc=2026-12-09T15:57:06.3415917Z
+host_command=ssh.exe -F "C:\tf-qnx\keys\ssh_config" tf-qnx "cd /tmp/timefence && ./spike_hog --threads 1 --seconds 6 > hog-a.out 2>&1 & HP=$!; sleep 1; ./spike_governor $HP --follow-s 30; echo governor_exit=$?; wait $HP; echo hog_exit=$?; cat hog-a.out"
+ssh_exit=-1 host_timeout=True timeout_s=180
+----- STDOUT -----
+
+----- STDERR -----
+

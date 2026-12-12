@@ -1,0 +1,3 @@
+#!/bin/sh
+# HOST-TEST SHIM: scaled sleep (integer seconds in, seconds/FAKE_SLEEP_DIV out) so timeouts can be exercised quickly
+exec /bin/sleep "$(awk -v n="$1" -v d="${FAKE_SLEEP_DIV:-20}" 'BEGIN { printf "%.3f", n / d }')"

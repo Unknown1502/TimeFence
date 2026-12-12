@@ -1,0 +1,87 @@
+== apt-cache policy
+default-jre:
+  Candidate: 2:1.21-75+exp1
+libswt-gtk-4-java:
+  Candidate: 4.26.0-2build2
+
+== apt-get -s install (simulation only)
+NOTE: This is only a simulation!
+      apt-get needs root privileges for real execution.
+      Keep also in mind that locking is deactivated,
+      so don't depend on the relevance to the real current situation!
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  ca-certificates ca-certificates-java default-jre-headless fonts-dejavu-extra
+  java-common libatk-wrapper-java libatk-wrapper-java-jni libgif7 libice6
+  libsm6 libswt-gtk-4-jni libxaw7 libxcb-shape0 libxft2 libxkbfile1 libxmu6
+  libxt6t64 libxv1 libxxf86dga1 openjdk-21-jre openjdk-21-jre-headless
+  x11-utils
+Suggested packages:
+  libnss-mdns fonts-ipafont-gothic fonts-ipafont-mincho fonts-wqy-microhei
+  | fonts-wqy-zenhei fonts-indic mesa-utils
+Recommended packages:
+  luit
+The following NEW packages will be installed:
+  ca-certificates-java default-jre default-jre-headless fonts-dejavu-extra
+  java-common libatk-wrapper-java libatk-wrapper-java-jni libgif7 libice6
+  libsm6 libswt-gtk-4-java libswt-gtk-4-jni libxaw7 libxcb-shape0 libxft2
+  libxkbfile1 libxmu6 libxt6t64 libxv1 libxxf86dga1 openjdk-21-jre
+  openjdk-21-jre-headless x11-utils
+The following packages will be upgraded:
+  ca-certificates
+1 upgraded, 23 newly installed, 0 to remove and 125 not upgraded.
+Inst ca-certificates [20260601~24.04.1] (20261130ubuntu0.24.04.1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Inst ca-certificates-java (20240118ubuntu0.24.04.2 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Inst java-common (0.75+exp1 Ubuntu:24.04/noble [all])
+Inst openjdk-21-jre-headless (21.0.13.1+2-1~24.04.1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Inst default-jre-headless (2:1.21-75+exp1 Ubuntu:24.04/noble [amd64])
+Inst libgif7 (5.2.2-1ubuntu1.2 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Inst openjdk-21-jre (21.0.13.1+2-1~24.04.1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Inst default-jre (2:1.21-75+exp1 Ubuntu:24.04/noble [amd64])
+Inst fonts-dejavu-extra (2.37-8 Ubuntu:24.04/noble [all])
+Inst libice6 (2:1.0.10-1build3 Ubuntu:24.04/noble [amd64])
+Inst libsm6 (2:1.2.3-1build3 Ubuntu:24.04/noble [amd64])
+Inst libxt6t64 (1:1.2.1-1.2build1 Ubuntu:24.04/noble [amd64])
+Inst libxmu6 (2:1.1.3-3build2 Ubuntu:24.04/noble [amd64])
+Inst libxaw7 (2:1.0.14-1build2 Ubuntu:24.04/noble [amd64])
+Inst libxcb-shape0 (1.15-1ubuntu2 Ubuntu:24.04/noble [amd64])
+Inst libxft2 (2.3.6-1build1 Ubuntu:24.04/noble [amd64])
+Inst libxkbfile1 (1:1.1.0-1build4 Ubuntu:24.04/noble [amd64])
+Inst libxv1 (2:1.0.11-1.1build1 Ubuntu:24.04/noble [amd64])
+Inst libxxf86dga1 (2:1.1.5-1build1 Ubuntu:24.04/noble [amd64])
+Inst x11-utils (7.7+6build2 Ubuntu:24.04/noble [amd64])
+Inst libatk-wrapper-java (0.40.0-3build2 Ubuntu:24.04/noble [all])
+Inst libatk-wrapper-java-jni (0.40.0-3build2 Ubuntu:24.04/noble [amd64])
+Inst libswt-gtk-4-jni (4.26.0-2build2 Ubuntu:24.04/noble [amd64])
+Inst libswt-gtk-4-java (4.26.0-2build2 Ubuntu:24.04/noble [amd64])
+Conf ca-certificates (20261130ubuntu0.24.04.1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Conf ca-certificates-java (20240118ubuntu0.24.04.2 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Conf java-common (0.75+exp1 Ubuntu:24.04/noble [all])
+Conf openjdk-21-jre-headless (21.0.13.1+2-1~24.04.1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Conf default-jre-headless (2:1.21-75+exp1 Ubuntu:24.04/noble [amd64])
+Conf libgif7 (5.2.2-1ubuntu1.2 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Conf openjdk-21-jre (21.0.13.1+2-1~24.04.1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Conf default-jre (2:1.21-75+exp1 Ubuntu:24.04/noble [amd64])
+Conf fonts-dejavu-extra (2.37-8 Ubuntu:24.04/noble [all])
+Conf libice6 (2:1.0.10-1build3 Ubuntu:24.04/noble [amd64])
+Conf libsm6 (2:1.2.3-1build3 Ubuntu:24.04/noble [amd64])
+Conf libxt6t64 (1:1.2.1-1.2build1 Ubuntu:24.04/noble [amd64])
+Conf libxmu6 (2:1.1.3-3build2 Ubuntu:24.04/noble [amd64])
+Conf libxaw7 (2:1.0.14-1build2 Ubuntu:24.04/noble [amd64])
+Conf libxcb-shape0 (1.15-1ubuntu2 Ubuntu:24.04/noble [amd64])
+Conf libxft2 (2.3.6-1build1 Ubuntu:24.04/noble [amd64])
+Conf libxkbfile1 (1:1.1.0-1build4 Ubuntu:24.04/noble [amd64])
+Conf libxv1 (2:1.0.11-1.1build1 Ubuntu:24.04/noble [amd64])
+Conf libxxf86dga1 (2:1.1.5-1build1 Ubuntu:24.04/noble [amd64])
+Conf x11-utils (7.7+6build2 Ubuntu:24.04/noble [amd64])
+Conf libatk-wrapper-java (0.40.0-3build2 Ubuntu:24.04/noble [all])
+Conf libatk-wrapper-java-jni (0.40.0-3build2 Ubuntu:24.04/noble [amd64])
+Conf libswt-gtk-4-jni (4.26.0-2build2 Ubuntu:24.04/noble [amd64])
+Conf libswt-gtk-4-java (4.26.0-2build2 Ubuntu:24.04/noble [amd64])
+rc=0
+== lists age
+-rw-r--r-- 1 root root   126173 2026-12-07 04:48:44.000000000 +0000 archive.ubuntu.com_ubuntu_dists_noble-backports_InRelease
+-rw-r--r-- 1 root root   255999 2026-09-20 23:12:47.000000000 +0000 archive.ubuntu.com_ubuntu_dists_noble-backports_main_binary-amd64_Packages
+-rw-r--r-- 1 root root      902 2026-06-11 17:56:26.000000000 +0000 archive.ubuntu.com_ubuntu_dists_noble-backports_main_cnf_Commands-amd64

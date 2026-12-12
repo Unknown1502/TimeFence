@@ -1,0 +1,24 @@
+### p2a_mono_idle
+DRY RUN (nothing executed)
+mkdir -p "results/qnx-gate/TS_timer_probe2/p2a_mono_idle"
+timeout 180 ssh -F "C:/tf-qnx/keys/ssh_config" -o ConnectTimeout=15 -o BatchMode=yes tf-qnx "sh /tmp/tf-blocker/probe_remote.sh timer_probe2 p2a_mono_idle 120 /tmp/tf-blocker/out/p2a_mono_idle --probe mono --load idle"
+scp -F "C:/tf-qnx/keys/ssh_config" -o ConnectTimeout=15 -o BatchMode=yes "tf-qnx:/tmp/tf-blocker/out/p2a_mono_idle/*" "results/qnx-gate/TS_timer_probe2/p2a_mono_idle/"
+rc=0
+### p2a_mono_spin
+DRY RUN (nothing executed)
+mkdir -p "results/qnx-gate/TS_timer_probe2/p2a_mono_spin"
+timeout 180 ssh -F "C:/tf-qnx/keys/ssh_config" -o ConnectTimeout=15 -o BatchMode=yes tf-qnx "sh /tmp/tf-blocker/probe_remote.sh timer_probe2 p2a_mono_spin 120 /tmp/tf-blocker/out/p2a_mono_spin --probe mono --load spin"
+scp -F "C:/tf-qnx/keys/ssh_config" -o ConnectTimeout=15 -o BatchMode=yes "tf-qnx:/tmp/tf-blocker/out/p2a_mono_spin/*" "results/qnx-gate/TS_timer_probe2/p2a_mono_spin/"
+rc=0
+### p1_cpu_xproc_spin
+DRY RUN (nothing executed)
+mkdir -p "results/qnx-gate/TS_timer_probe2/p1_cpu_xproc_spin"
+timeout 180 ssh -F "C:/tf-qnx/keys/ssh_config" -o ConnectTimeout=15 -o BatchMode=yes tf-qnx "sh /tmp/tf-blocker/probe_remote.sh timer_probe2 p1_cpu_xproc_spin 120 /tmp/tf-blocker/out/p1_cpu_xproc_spin --probe cpu-xproc --load spin"
+scp -F "C:/tf-qnx/keys/ssh_config" -o ConnectTimeout=15 -o BatchMode=yes "tf-qnx:/tmp/tf-blocker/out/p1_cpu_xproc_spin/*" "results/qnx-gate/TS_timer_probe2/p1_cpu_xproc_spin/"
+rc=0
+### p2a_mono_spin_exits
+DRY RUN (nothing executed)
+mkdir -p "results/qnx-gate/TS_timer_probe2/p2a_mono_spin_exits"
+timeout 180 ssh -F "C:/tf-qnx/keys/ssh_config" -o ConnectTimeout=15 -o BatchMode=yes tf-qnx "sh /tmp/tf-blocker/probe_remote.sh timer_probe2 p2a_mono_spin_exits 120 /tmp/tf-blocker/out/p2a_mono_spin_exits --probe mono --load spin --exits"
+scp -F "C:/tf-qnx/keys/ssh_config" -o ConnectTimeout=15 -o BatchMode=yes "tf-qnx:/tmp/tf-blocker/out/p2a_mono_spin_exits/*" "results/qnx-gate/TS_timer_probe2/p2a_mono_spin_exits/"
+rc=0

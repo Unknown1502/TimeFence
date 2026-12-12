@@ -1,0 +1,3 @@
+ADVISORY total=18 (not gating; classification in the script header comment)
+RESULT static_check_core PASS (rc=0)
+rc=0

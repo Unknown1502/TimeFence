@@ -1,0 +1,28 @@
+# run3 after tools/environment_check.py hardening (tempfile, mkqnximage, env-script probes). Read-only.
+# date: 2026-12-08T09:46:50Z
+# host: Linux 6.6.87.2-microsoft-standard-WSL2 x86_64 GNU/Linux
+host   platform                INFO     Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39
+host   WSL                     INFO     yes
+host   distro                  INFO     Ubuntu 24.04.5 LTS
+host   cpus                    INFO     8
+tools  gcc                     PASS     /usr/bin/gcc :: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+tools  make                    PASS     /usr/bin/make :: GNU Make 4.3
+tools  cmake                   MISSING  
+tools  python3                 PASS     /usr/bin/python3 :: Python 3.12.3
+tools  git                     PASS     /usr/bin/git :: git version 2.43.0
+tools  ssh                     PASS     /usr/bin/ssh :: OpenSSH_9.6p1 Ubuntu-3ubuntu13.20, OpenSSL 3.0.13 30 Jan 2024
+tools  scp                     PASS     /usr/bin/scp
+tools  qemu-system-x86_64      MISSING  
+tools  qemu-img                MISSING  
+virt   /dev/kvm                PASS     read/write OK
+qnx    QNX_HOST                INFO     <unset>
+qnx    QNX_TARGET              INFO     <unset>
+qnx    qcc                     MISSING  not on PATH and not under $QNX_HOST/usr/bin
+qemu   mkqnximage              MISSING  not on PATH (source the SDP environment script)
+qnx    ~/qnx800/qnxsdp-env.sh  MISSING  /home/kinwise/qnx800/qnxsdp-env.sh
+qnx    SDP install dirs        INFO     none of: /home/kinwise/qnx800, /opt/qnx800, /home/kinwise/qnxprojects
+qemu   image                   SKIP     no --image given
+qemu   guest boot              NOT TESTED this probe never starts a guest
+
+RESULT: HOST-ONLY (no working qcc)
+exit=2

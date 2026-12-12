@@ -1,0 +1,48 @@
+== date
+2026-12-09T08:01:43Z
+== distro
+WSL_DISTRO_NAME=kinwise-ubuntu
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+VERSION_ID="24.04"
+Linux DESKTOP-MVHE5V6 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+== user
+uid=1000(kinwise) gid=1000(kinwise) groups=1000(kinwise),27(sudo),993(kvm)
+HOME=/home/kinwise
+== qemu
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
+== kvm
+crw-rw---- 1 root kvm 10, 232 Dec  9 08:01 /dev/kvm
+kvm rw OK
+== existing qnx
+ls: cannot access '/home/kinwise/qnx*': No such file or directory
+ls: cannot access '/home/kinwise/.qnx': No such file or directory
+ls: cannot access '/opt/qnx*': No such file or directory
+== java
+java: absent
+/mnt/c/Users/prajw/AppData/Local/Temp/claude/s/648323374630/scratchpad/preinstall.sh: line 8: java: command not found
+== pkgs
+dpkg-query: no packages found matching default-jre
+dpkg-query: no packages found matching libswt-gtk-4-java
+dpkg-query: no packages found matching openjdk-21-jre
+== disk
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   12G  945G   2% /
+/dev/sdd       1007G   12G  945G   2% /
+== mem
+               total        used        free      shared  buff/cache   available
+Mem:            7942         430        7236           3         425        7511
+== apt/dpkg running
+your 131072x1 screen size is bogus. expect trouble
+none
+== display
+DISPLAY=:0 WAYLAND_DISPLAY=wayland-0
+PulseAudioRDPSink
+PulseAudioRDPSource
+PulseServer
+== tty
+not a tty
+sudo nopasswd OK
+== wsl version
+Linux version 6.6.87.2-microsoft-standard-WSL2 (root@439a258ad544) (gcc (GCC) 11.2.0, GNU ld (GNU Binutils) 2.37) #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025
+== downloads dir
+ls: cannot access '/home/kinwise/Downloads': No such file or directory

@@ -1,0 +1,23 @@
+Deterministic MODEL: the real, unmodified governor core + a simulated 1-CPU scheduler + a timer-delivery model.
+Model outputs, not measurements. Medians over 8 grid phases; [worst phase] in brackets. See the header and the analysis.
+
+control, no governor: S1 victim miss = 905 permille   (target control runs: 905 908 905)
+
+timer model                                          | S1 25%/10ms (limit<=10) | S2 hard 25%/100ms (limit p99<=2000us) | S1 25%/100ms (info) | S3 util% 20%/100ms
+                                                     | adaptive      hard      | p50 / p99 / max us [worst p99]        | adaptive    hard    | adaptive  hard
+M0 ideal: exact timers                               |    0 [   0]    0 [   0] |      0 /      0 /      0 [    0]        |  273         273    | 100.0    20.0
+M1 declared 1 ms tick, all timers                    |    0 [   0]    0 [   0] |      0 /      0 /      0 [ 1000]        |  216         216    | 100.0    20.0
+M2 CPU timers on a 2 ms grid                         |    0 [   0]    0 [   0] |   1370 /   1370 /   1750 [ 1870]        |  216         216    | 100.0    20.5
+M3 CPU timers on a 5 ms grid                         |    0 [   1]    0 [  83] |   3000 /   3000 /   3750 [ 4500]        |  252         252    | 100.0    22.3
+M4 H1a: ALL timers on a 10.38 ms grid                |  481 [ 917]  481 [ 917] |   6140 /   6140 /   6140 [ 6140]        |  416         416    | 100.0    20.2
+M5 H1b: 10.38 ms grid while CPU busy, 1 ms idle wake |  469 [ 905]  235 [ 905] |   5150 /  10210 /  10270 [10280]        |  403         288    | 100.0    25.0
+M6 exact governor timers, but the victim's own wake-ups on the busy grid |  107 [ 110]    0 [   1] |      0 /      0 /      0 [    0]        |  345         273    | 100.0    19.8
+
+S1 25%/10 ms per grid phase (phase = k/8 of the grid). The 10 ms victim period and window ALIAS with the
+10.38 ms grid, so the result depends on phase (0 = victim protected, ~900 = victim never gets its slot):
+  M4 H1a: ALL timers on a 10.38 ms grid                adaptive:  913  479  481  483  917  482  480  479   hard:  913  479  481  483  917  482  480  479
+  M5 H1b: 10.38 ms grid while CPU busy, 1 ms idle wake adaptive:  904  469  469  469  905  469  469  469   hard:  902  234  235  235  905  235  234  233
+  M6 exact governor timers, but the victim's own wake-ups on the busy grid adaptive:  107  110  109  107  109  107  108  107   hard:    0    1    1    0    0    0    0    0
+
+Target, three runs (frozen evidence): S1 10ms adaptive 884/902/904, hard 895/881/897 | S2 p50 5.29-5.59 ms, p99 9.56-10.26 ms, max 9.8-16.2 ms |
+  S1 100ms (info) adaptive 404-409, hard 271-273 | S3 util adaptive 96.4-96.9 %, hard 24.4-25.1 %

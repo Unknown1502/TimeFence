@@ -1,0 +1,32 @@
+TimeFence - QNX SDP 8.0.6 real install, GUI pre-flight (2026-12-09, ~11:15-11:25Z)
+Host: WSL2 kinwise-ubuntu, QSC 2.0.4 GUI under WSLg. No account / licence / cookie values recorded.
+
+State before this attempt
+- Stale Install dialog (hand-toggled selection, clipped) cancelled with Escape; no install started.
+- p2 profileRegistry is now EMPTY (the earlier phantom profile com.qnx.qnx800_1 was dropped when the
+  stale dialog was cancelled; a fresh com.qnx.qnx800_1 is re-created each time the wizard computes a plan).
+- ~/qnx800 exists and is EMPTY (0 entries). Free disk on / : 944 GB.
+- Two mis-aimed clicks opened "Install a patchset" and "Import Offline Package" wizards; both closed
+  without selecting any file (nothing imported). Cause: the UI helper was DPI-virtualised (125%), so
+  captures covered only the top-left 80% of each window. Helper fixed with SetProcessDPIAware; captures
+  and clicks are now in real pixels and the full dialogs (incl. buttons) are visible.
+
+New Installation Wizard (Add Installation)
+- Item chosen: "QNX Software Development Platform 8.0" -> com.qnx.qnx800 8.0.0.00141T202311271501L, Stable (8.0 Build 141).
+  (Other 8.0-group entries, e.g. Safety / FVSP, are INACCESSIBLE and were not selected.)
+- Installation Properties: folder /home/kinwise/qnx800, name qnx800, Update Policy = Conservative,
+  Install debug symbols = ON, Allow experimental packages = OFF,
+  Target Architectures: x86 OFF, x86_64 ON, aarch64le OFF (was ON; unchecked), armle-v7 OFF,
+  Empty installation = OFF. Variant: Development Seat (from licence selection).
+
+Install dialog (plan)
+- Dependency resolution operation status: Success. Errors column empty.
+- Phantom Install checkbox: UNCHECKED (both on the plan page and on the Review Packages page).
+- Package Summary: "Plan: Packages to be installed 231, removed 0, updated 0"; Installation: /home/kinwise/qnx800 - qnx800.
+- File Summary: all files status ADDED (real file installation).
+- Review Packages page: Installed Size: 6.5 GB; location /home/kinwise/qnx800.
+- Review Licenses page: DEVELOPMENT LICENSE AGREEMENT; radio defaults to "I do not accept"; Finish disabled.
+
+STOPPED HERE. The licence agreement is a legal acceptance the user said they perform personally.
+Install NOT started. SDP NOT installed. Gate remains BLOCKED.
+Next (user): select "I accept the terms of the license agreement" and click Finish in the open Install dialog.

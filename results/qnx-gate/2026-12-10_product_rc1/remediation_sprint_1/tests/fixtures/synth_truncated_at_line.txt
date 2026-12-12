@@ -1,0 +1,11 @@
+     pid Arguments
+       1 procnto-smp-instr -mr -d 0777 -u 0777 
+   16387 slogger2 -U 21:21 
+   28676 pci-server --aspace-enable --config=/proc/boot/pci_server.cfg 
+   49157 devc-con -e 
+   57351 ksh ksh 
+   65544 ksh ksh 
+   73737 ksh ksh 
+   81930 ksh ksh 
+   86022 fsevmgr 
+   90123 devb-eide cam user=20:20 blk cache=64M,auto=partition,vnode=2000,ncache=2000,commit=low 

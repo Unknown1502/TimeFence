@@ -1,0 +1,22 @@
+﻿spike=C-nonroot tag=1vcpu-run1
+start_utc=2026-12-09T16:09:22.1751668Z end_utc=2026-12-09T16:09:37.5357292Z
+host_command=ssh.exe -F "C:\tf-qnx\keys\ssh_config" tf-qnx "cd /tmp/timefence; ./spike_hog --threads 2 --seconds 60 > hog-cn.out 2>&1 & HP=$!; sleep 1; su qnxuser -c '/tmp/timefence/spike_sched '$HP' --threads 2'; echo sched_nonroot_exit=$?; kill $HP; wait $HP; echo hog_exit=$?; cat hog-cn.out"
+ssh_exit=0 host_timeout=False timeout_s=240
+----- STDOUT -----
+ENV,spike,spike_sched
+ENV,uname,QNX 8.0.0 2026/10/30-09:10:05EDT x86pc
+ENV,clock_res_ns,1000000
+ENV,ncpu_online,1
+ENV,pid,1073179
+ENV,uid,1000
+ENV,euid,1000
+open(/proc/1052696/ctl) failed errno=1 (Operation not permitted)
+open(/proc/1052696/as) failed errno=1 (Operation not permitted)
+RESULT C1 FAIL cannot open /proc/1052696/{ctl,as}
+sched_nonroot_exit=1
+hog_exit=143
+spike_hog pid=1052696 threads=2 seconds=60 prio=-1
+
+----- STDERR -----
+Terminated 
+

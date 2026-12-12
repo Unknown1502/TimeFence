@@ -1,0 +1,210 @@
+tfmodel HOST SIMULATION (not QNX measurements). seed=20261210 runs=200 dt=10us
+
+## CROSS-VALIDATION against tests/host/sim_enforcement.c (real, unmodified governor core), phases k/8, medians
+model                                      | S1 adaptive/hard permille: real-sim | model | S2 p50/p99 us: real-sim | model
+M0 ideal                                   | 0 / 0        |    0 / 0    |            0 / 0          | 10 / 10
+M4 all timers on 10.38 ms grid             | 481 / 481    |  481 / 481  |            6140 / 6140    | 6140 / 6140
+M5 busy grid, 1 ms idle wake               | 469 / 235    |  469 / 235  |            5150 / 10210   | 5160 / 10280
+M6 exact governor, victim on busy grid     | 107 / 0      |  107 / 0    |            0 / 0          | 10 / 10
+(real-sim values: the baseline table printed by build/host/sim_enforcement, reproduced in HOST_VALIDATION.md; model rows use a 1 ns governor cost like the real sim.)
+
+## HOST SIMULATION: S2 (hard, 25%/100 ms, hog alone, 10 s) vs delivery-delay model, architecture A (existing)
+scenario                                         nwin | overshoot ms:   mean    p50    p90    p95    p99     max | run-p99 ms:    p50    p95    max | pass% | undersh mean/p99 ms | early>tick% | gov% | missed
+delay 0 (ideal)                                 19800 |                 0.01   0.01   0.01   0.01   0.01    0.01 |              0.01   0.01   0.01 | 100.0 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+delay fixed 100 us                              19800 |                 0.11   0.11   0.11   0.11   0.11    0.11 |              0.11   0.11   0.11 | 100.0 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+delay fixed 500 us                              19800 |                 0.51   0.51   0.51   0.51   0.51    0.51 |              0.51   0.51   0.51 | 100.0 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+delay fixed 1 ms                                19800 |                 1.01   1.01   1.01   1.01   1.01    1.01 |              1.01   1.01   1.01 | 100.0 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+delay fixed 2 ms                                19600 |                 2.01   2.01   2.01   2.01   2.01    2.01 |              2.01   2.01   2.01 |   0.0 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+delay fixed 5 ms                                19000 |                 5.01   5.01   5.01   5.01   5.01    5.01 |              5.01   5.01   5.01 |   0.0 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+delay fixed 10 ms                               18000 |                10.01  10.01  10.01  10.01  10.01   10.01 |             10.01  10.01  10.01 |   0.0 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+delay uniform 0..10.4 ms (i.i.d.)               18914 |                 5.18   5.12   9.36   9.90  10.31   10.41 |             10.23  10.37  10.41 |   0.0 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+grid 10.38 ms, all timers                       19200 |                 6.13   6.14   6.16   6.16   6.17   10.25 |              6.17   6.17   6.17 |   0.0 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+grid 10.38 ms busy only, idle +1 ms             19800 |                 5.20   5.20   9.35   9.87  10.30   10.41 |             10.23  10.33  10.34 |   0.0 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+host stalls p=0.05 mean 5 ms                    19800 |                 0.23   0.01   0.01   0.01   7.24   33.02 |              4.75  11.88  20.76 |  17.0 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+tick quantisation 1 ms grid                     19800 |                 1.00   1.00   1.00   1.00   1.00    1.01 |              1.00   1.00   1.00 | 100.0 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+delay fixed 6 ms                                18800 |                 6.01   6.01   6.01   6.01   6.01    6.01 |              6.01   6.01   6.01 |   0.0 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+delay fixed 7 ms                                18600 |                 7.01   7.01   7.01   7.01   7.01    7.01 |              7.01   7.01   7.01 |   0.0 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+delay fixed 8 ms                                18400 |                 8.01   8.01   8.01   8.01   8.01    8.01 |              8.01   8.01   8.01 |   0.0 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+
+## HOST SIMULATION: S1 (25%/10 ms, victim 2 ms/10 ms prio 20, hog prio 30) vs governor-timer delay, victim wake-ups ideal
+scenario                                       | S1 miss permille:   p50   p90   max  mean | pass% (<=10) | hog util% | gov% | windows/run | wlen mean ms | drift end ms
+adaptive | delay 0 (ideal)                     |                       0     0     0     0 |  100.0       |    81.9   |  0.9 |      999    |     10.00    |      0.00
+adaptive | delay fixed 100 us                  |                       0     0     0     0 |  100.0       |    81.9   |  0.9 |      990    |     10.10    |     49.50
+adaptive | delay fixed 500 us                  |                       0     0     0     0 |  100.0       |    81.9   |  0.9 |      952    |     10.50    |    238.00
+adaptive | delay fixed 1 ms                    |                       0     0     0     0 |  100.0       |    81.9   |  0.9 |      909    |     11.00    |    455.00
+adaptive | delay fixed 2 ms                    |                       0     0     0     0 |  100.0       |    81.9   |  0.8 |      833    |     12.00    |    834.00
+adaptive | delay fixed 5 ms                    |                       0     0     0     0 |  100.0       |    81.9   |  0.6 |      666    |     15.00    |   1665.00
+adaptive | delay fixed 10 ms                   |                     230   230   230   230 |    0.0       |    81.9   |  0.4 |      444    |     22.50    |   2777.00
+adaptive | delay uniform 0..10.4 ms (i.i.d.)   |                     184   200   214   183 |    0.0       |    81.9   |  0.6 |      651    |     15.36    |   1738.52
+adaptive | grid 10.38 ms, all timers           |                     190   192   193   190 |    0.0       |    81.9   |  0.5 |      481    |     20.75    |   2590.94
+adaptive | grid 10.38 ms busy only, idle +1 ms |                     190   192   193   190 |    0.0       |    81.9   |  0.5 |      481    |     20.75    |   2590.94
+adaptive | host stalls p=0.05 mean 5 ms        |                       8    14    16     9 |   62.0       |    81.9   |  0.9 |      977    |     10.23    |    108.30
+adaptive | tick quantisation 1 ms grid         |                       0     0     0     0 |  100.0       |    81.9   |  0.9 |      999    |     10.00    |      0.53
+adaptive | delay fixed 6 ms                    |                     114   114   114   114 |    0.0       |    81.9   |  0.6 |      624    |     16.00    |   1872.00
+adaptive | delay fixed 7 ms                    |                     160   160   160   160 |    0.0       |    81.9   |  0.6 |      588    |     17.00    |   2058.00
+adaptive | delay fixed 8 ms                    |                     218   218   218   218 |    0.0       |    81.9   |  0.5 |      540    |     18.51    |   2297.75
+hard | delay 0 (ideal)                         |                       0     0     0     0 |  100.0       |    25.1   |  0.2 |      999    |     10.00    |      0.00
+hard | delay fixed 100 us                      |                       0     0     0     0 |  100.0       |    25.8   |  0.2 |      990    |     10.10    |     49.50
+hard | delay fixed 500 us                      |                       0     0     0     0 |  100.0       |    28.7   |  0.2 |      952    |     10.50    |    238.00
+hard | delay fixed 1 ms                        |                       0     0     0     0 |  100.0       |    31.9   |  0.1 |      909    |     11.00    |    455.00
+hard | delay fixed 2 ms                        |                       0     0     0     0 |  100.0       |    37.6   |  0.1 |      833    |     12.00    |    834.00
+hard | delay fixed 5 ms                        |                       0     0     0     0 |  100.0       |    50.1   |  0.1 |      666    |     15.00    |   1665.00
+hard | delay fixed 10 ms                       |                     264   264   264   264 |    0.0       |    55.6   |  0.1 |      444    |     22.51    |   2777.21
+hard | delay uniform 0..10.4 ms (i.i.d.)       |                     183   197   211   182 |    0.0       |    50.0   |  0.1 |      651    |     15.36    |   1738.08
+hard | grid 10.38 ms, all timers               |                     190   192   193   191 |    0.0       |    50.0   |  0.1 |      481    |     20.75    |   2590.94
+hard | grid 10.38 ms busy only, idle +1 ms     |                     190   192   193   191 |    0.0       |    50.9   |  0.1 |      521    |     19.19    |   2803.51
+hard | host stalls p=0.05 mean 5 ms            |                       8    14    16     9 |   64.0       |    26.4   |  0.2 |      977    |     10.23    |    107.74
+hard | tick quantisation 1 ms grid             |                       0     0     0     0 |  100.0       |    30.0   |  0.2 |      999    |     10.00    |      0.53
+hard | delay fixed 6 ms                        |                     114   114   114   114 |    0.0       |    53.2   |  0.1 |      624    |     16.00    |   1872.00
+hard | delay fixed 7 ms                        |                     160   160   160   160 |    0.0       |    56.0   |  0.1 |      588    |     17.00    |   2058.00
+hard | delay fixed 8 ms                        |                     219   219   219   219 |    0.0       |    56.8   |  0.1 |      540    |     18.51    |   2297.69
+
+## HOST SIMULATION: architectures, S2 (hard 25%/100 ms). Delay model = G1 unless stated.
+scenario                                         nwin | overshoot ms:   mean    p50    p90    p95    p99     max | run-p99 ms:    p50    p95    max | pass% | undersh mean/p99 ms | early>tick% | gov% | missed
+A  existing, ideal timers (control)             19800 |                 0.01   0.01   0.01   0.01   0.01    0.01 |              0.01   0.01   0.01 | 100.0 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+A  existing, G1                                 19800 |                 5.20   5.20   9.35   9.87  10.30   10.41 |             10.23  10.33  10.34 |   0.0 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+A' absolute windows, G1                         19800 |                 5.21   5.20   9.36   9.88  10.29   10.41 |             10.24  10.30  10.31 |   0.0 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+B  hires timers (no quantisation left), G1      19800 |                 5.20   5.20   9.35   9.87  10.30   10.41 |             10.23  10.33  10.34 |   0.0 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+C  poll 1 ms, wake on delayed timer, G1         19600 |                 4.25   4.29   8.30   8.55   8.75    9.33 |              8.72   8.76   8.78 |   0.0 |   0.03 /   0.54      |    0.0      |  0.3 | 0
+C  poll 1 ms + lookahead 1 ms, G1               19600 |                 3.55   3.88   7.88   8.14   8.34    8.41 |              8.31   8.35   8.36 |   0.0 |   0.18 /   1.94      |    8.2      |  0.3 | 0
+C  spin poller on 2nd CPU 100 us (1 core)       19800 |                 0.00   0.00   0.00   0.00   0.00    0.00 |              0.00   0.00   0.00 | 100.0 |   0.91 /   0.99      |    0.0      |  8.0 | 0
+D1 guard G=2 ms, G1                             19800 |                 3.40   3.21   7.36   7.87   8.29    8.41 |              8.24   8.32   8.35 |   0.0 |   0.19 /   1.88      |    9.5      |  0.0 | 0
+D1 guard G=5 ms, G1                             19800 |                 1.41   0.21   4.36   4.89   5.29    5.41 |              5.23   5.33   5.35 |   0.0 |   1.19 /   4.88      |   38.4      |  0.0 | 0
+D1 guard G=8 ms, G1                             19800 |                 0.28   0.00   1.36   1.88   2.29    2.41 |              2.23   2.32   2.35 |   0.0 |   3.07 /   7.88      |   67.4      |  0.0 | 0
+D1 guard G=10.4 ms, G1                          19800 |                 0.00   0.00   0.00   0.00   0.00    0.01 |              0.00   0.00   0.00 | 100.0 |   5.20 /  10.28      |   90.5      |  0.0 | 0
+D1 auto guard q=0.99 (cap 11 ms), G1            19800 |                 0.11   0.00   0.00   0.13   3.66   10.25 |              2.51   3.45   3.78 |  30.0 |   4.66 /  10.04      |   84.4      |  0.0 | 0
+D2 phase-locked, margin 1.5 ms, sigma 50 us, G1  19800 |                 1.54   1.51   1.57   1.59   1.62   10.25 |              1.52   1.60   1.63 | 100.0 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+D2 phase-locked, margin 1.5 ms, sigma 500 us, G1  19800 |                 1.56   1.55   2.18   2.32   2.58   10.25 |              1.56   2.32   2.60 |  84.0 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+D2 phase-locked, margin 1.5 ms, sigma 2 ms, G1  19800 |                 3.78   2.69   9.53  10.04  10.38   10.42 |              2.70  10.06  10.42 |  36.0 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+D2 phase-locked, margin 0.5 ms, sigma 50 us, G0  19800 |                 0.55   0.51   0.57   0.59   0.62   10.25 |              0.52   0.60   0.63 | 100.0 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+D2 phase-locked, margin 1.5 ms, sigma 50 us, G0  19800 |                 1.54   1.51   1.57   1.59   1.62   10.25 |              1.52   1.60   1.63 | 100.0 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+D2 phase-locked on a NON-grid platform (uniform)  18917 |                 5.18   5.16   9.35   9.86  10.29   10.39 |             10.19  10.35  10.37 |   0.0 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+
+## HOST SIMULATION: architectures, S1 (25%/10 ms), delay model G1 on governor timers; victim wake-ups on the same busy grid (M6-like) and ideal
+scenario                                       | S1 miss permille:   p50   p90   max  mean | pass% (<=10) | hog util% | gov% | windows/run | wlen mean ms | drift end ms
+A  existing adaptive | victim on busy grid     |                     469   469   469   469 |    0.0       |    81.9   |  0.5 |      481    |     20.75    |   2590.94
+A  existing hard | victim on busy grid         |                     234   236   237   234 |    0.0       |    50.9   |  0.1 |      521    |     19.19    |   2797.57
+A' absolute windows adaptive | victim on busy grid |                     469   469   469   469 |    0.0       |    81.9   |  0.5 |      481    |     20.74    |   2590.00
+A' absolute windows hard | victim on busy grid |                     234   236   237   234 |    0.0       |    53.8   |  0.1 |      529    |     18.89    |   2800.00
+D1 guard G=1.5 ms adaptive | victim on busy grid |                     469   469   469   469 |    0.0       |    81.9   |  0.5 |      481    |     20.75    |   2590.33
+D1 guard G=1.5 ms hard | victim on busy grid   |                     234   236   237   234 |    0.0       |    50.3   |  0.1 |      522    |     19.16    |   2801.62
+D1 guard G=8 ms (sized for S2) hard | victim on busy grid |                     234   236   237   234 |    0.0       |    50.3   |  0.1 |      522    |     19.16    |   2801.62
+D2 phase-locked m=1.5 ms s=50 us hard | victim on busy grid |                       2     3     4     2 |  100.0       |    25.0   |  0.1 |      613    |     16.30    |   2184.33
+A  existing adaptive | victim ideal wake       |                     190   192   193   190 |    0.0       |    81.9   |  0.5 |      481    |     20.75    |   2590.94
+A  existing hard | victim ideal wake           |                     190   192   193   191 |    0.0       |    50.9   |  0.1 |      521    |     19.19    |   2803.51
+A' absolute windows adaptive | victim ideal wake |                     190   192   193   190 |    0.0       |    81.9   |  0.5 |      481    |     20.74    |   2590.00
+A' absolute windows hard | victim ideal wake   |                     190   192   193   191 |    0.0       |    53.8   |  0.1 |      527    |     18.95    |   2830.00
+D1 guard G=1.5 ms adaptive | victim ideal wake |                     190   192   193   190 |    0.0       |    81.9   |  0.5 |      481    |     20.75    |   2590.33
+D1 guard G=1.5 ms hard | victim ideal wake     |                     190   192   193   190 |    0.0       |    50.3   |  0.1 |      522    |     19.16    |   2806.65
+D1 guard G=8 ms (sized for S2) hard | victim ideal wake |                     190   192   193   190 |    0.0       |    50.3   |  0.1 |      522    |     19.16    |   2806.65
+D2 phase-locked m=1.5 ms s=50 us hard | victim ideal wake |                       0     1     1     0 |  100.0       |    25.5   |  0.1 |      625    |     15.99    |   2109.63
+
+## HOST SIMULATION: window drift. A = window_start = handling time (acct.c:374); A' = nominal absolute boundaries
+scenario                                       | windows/run | wlen mean ms | wlen max ms | drift p50 ms | drift max ms | roll lag p50/p99 ms | hog util% | S2 p99 ms | missed
+S2 hard 100ms A  | delay 0 (ideal)             |       99    |    100.00    |   100.00    |      0.00    |      0.00    |   0.00 /   0.00     |  25.01   |    0.01   | 0
+S2 hard 100ms A' | delay 0 (ideal)             |       99    |    100.00    |   100.00    |      0.00    |      0.00    |   0.00 /   0.00     |  25.01   |    0.01   | 0
+S2 hard 100ms A  | delay fixed 1 ms            |       99    |    101.00    |   101.00    |     50.00    |     99.00    |   1.00 /   1.00     |  25.76   |    1.01   | 0
+S2 hard 100ms A' | delay fixed 1 ms            |       99    |    100.00    |   100.00    |      0.00    |      0.00    |   1.00 /   1.00     |  26.01   |    1.01   | 0
+S2 hard 100ms A  | delay fixed 5 ms            |       95    |    105.00    |   105.00    |    240.00    |    475.00    |   5.00 /   5.00     |  28.76   |    5.01   | 0
+S2 hard 100ms A' | delay fixed 5 ms            |       99    |    100.00    |   100.00    |      0.00    |      0.00    |   5.00 /   5.00     |  30.01   |    5.01   | 0
+S2 hard 100ms A  | delay uniform 0..10.4 ms (i.i.d.) |       95    |    105.21    |   110.40    |    250.46    |    570.80    |   5.23 /  10.29     |  28.80   |   10.32   | 0
+S2 hard 100ms A' | delay uniform 0..10.4 ms (i.i.d.) |       99    |    100.00    |   100.00    |      0.00    |      0.00    |   5.23 /  10.29     |  30.20   |   10.32   | 0
+S2 hard 100ms A  | grid 10.38 ms busy only, idle +1 ms |       99    |    101.00    |   101.00    |     50.00    |     99.00    |   1.00 /   1.00     |  29.90   |   10.28   | 0
+S2 hard 100ms A' | grid 10.38 ms busy only, idle +1 ms |       99    |    100.00    |   100.00    |      0.00    |      0.00    |   1.00 /   1.00     |  30.20   |   10.28   | 0
+S2 hard 100ms A  | host stalls p=0.05 mean 5 ms |       99    |    100.23    |   130.04    |      9.26    |     65.60    |   0.00 /   7.91     |  25.21   |    6.28   | 0
+S2 hard 100ms A' | host stalls p=0.05 mean 5 ms |       99    |    100.00    |   100.00    |      0.00    |      0.00    |   0.00 /   7.91     |  25.21   |    6.28   | 0
+S2 hard 100ms A  | tick quantisation 1 ms grid |       99    |    100.01    |   100.99    |      0.54    |      0.99    |   0.00 /   0.02     |  26.00   |    1.00   | 0
+S2 hard 100ms A' | tick quantisation 1 ms grid |       99    |    100.00    |   100.00    |      0.00    |      0.00    |   0.54 /   0.99     |  26.00   |    1.00   | 0
+S1 hard 10ms A  | delay 0 (ideal)              |      999    |     10.00    |    10.00    |      0.00    |      0.00    |   0.00 /   0.00     |  25.10   |    0.01   | 0
+S1 hard 10ms A' | delay 0 (ideal)              |      999    |     10.00    |    10.00    |      0.00    |      0.00    |   0.00 /   0.00     |  25.10   |    0.01   | 0
+S1 hard 10ms A  | delay fixed 1 ms             |      909    |     11.00    |    11.00    |    455.00    |    909.00    |   1.00 /   1.00     |  31.92   |    1.01   | 0
+S1 hard 10ms A' | delay fixed 1 ms             |      999    |     10.00    |    10.00    |      0.00    |      0.00    |   1.00 /   1.00     |  35.10   |    1.01   | 0
+S1 hard 10ms A  | delay fixed 5 ms             |      666    |     15.00    |    15.00    |   1665.00    |   3330.00    |   5.00 /   5.00     |  50.09   |    5.01   | 0
+S1 hard 10ms A' | delay fixed 5 ms             |      999    |     10.00    |    10.00    |      0.00    |      0.00    |   5.00 /   7.50     |  74.97   |    5.01   | 24950
+S1 hard 10ms A  | delay uniform 0..10.4 ms (i.i.d.) |      651    |     15.36    |    23.29    |   1738.08    |   3627.02    |   5.34 /  11.67     |  50.03   |   10.28   | 1288
+S1 hard 10ms A' | delay uniform 0..10.4 ms (i.i.d.) |      874    |     11.43    |    20.00    |    610.00    |   1410.00    |   5.43 /  15.30     |  59.84   |   10.10   | 11203
+S1 hard 10ms A  | grid 10.38 ms busy only, idle +1 ms |      521    |     19.19    |    22.85    |   2803.51    |   4791.75    |  10.76 /  10.79     |  50.86   |    9.81   | 0
+S1 hard 10ms A' | grid 10.38 ms busy only, idle +1 ms |      527    |     18.95    |    30.00    |   2830.00    |   4720.00    |  14.71 /  20.64     |  53.81   |    7.91   | 0
+S1 hard 10ms A  | host stalls p=0.05 mean 5 ms |      977    |     10.23    |    50.02    |    107.74    |    349.03    |   0.00 /   7.46     |  26.43   |    7.49   | 543
+S1 hard 10ms A' | host stalls p=0.05 mean 5 ms |      992    |     10.08    |    40.00    |     30.00    |    170.00    |   0.00 /   7.70     |  26.71   |    7.49   | 527
+S1 hard 10ms A  | tick quantisation 1 ms grid  |      999    |     10.00    |    10.98    |      0.53    |      0.98    |   0.00 /   0.00     |  30.00   |    0.50   | 0
+S1 hard 10ms A' | tick quantisation 1 ms grid  |      999    |     10.00    |    10.00    |      0.00    |      0.00    |   0.53 /   0.98     |  30.00   |    0.50   | 0
+
+## HOST SIMULATION: governor dispatch starvation (higher-priority thread delays the governor), S2 hard, ideal timer delivery
+scenario                                         nwin | overshoot ms:   mean    p50    p90    p95    p99     max | run-p99 ms:    p50    p95    max | pass% | undersh mean/p99 ms | early>tick% | gov% | missed
+ideal delivery, no starvation                   19800 |                 0.01   0.01   0.01   0.01   0.01    0.01 |              0.01   0.01   0.01 | 100.0 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+ideal delivery, p=0.10 delay U[0,0.5 ms]        19800 |                 0.03   0.01   0.01   0.25   0.46    0.51 |              0.42   0.49   0.51 | 100.0 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+ideal delivery, p=0.10 delay U[0,2 ms]          19800 |                 0.10   0.01   0.01   0.96   1.80    2.01 |              1.62   1.93   2.00 | 100.0 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+ideal delivery, p=0.50 delay U[0,2 ms]          19800 |                 0.51   0.01   1.61   1.82   1.98    2.01 |              1.95   2.00   2.01 |  96.5 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+ideal delivery, p=1.00 delay U[0,5 ms]          19400 |                 2.52   2.54   4.51   4.76   4.96    5.01 |              4.93   4.99   5.01 |   0.0 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+grid G1, no starvation                          19800 |                 5.20   5.20   9.35   9.87  10.30   10.41 |             10.23  10.33  10.34 |   0.0 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+grid G1, p=0.10 delay U[0,2 ms]                 19600 |                 5.29   5.28   9.45   9.96  10.39   12.21 |             10.34  11.05  11.93 |   0.0 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+
+## HOST SIMULATION: S1 x S2 joint view. Same configuration, same delay model G1 (grid, busy only, idle +1 ms)
+configuration                                | S1 hard miss p50/max | S1 adaptive miss p50/max | S2 p99 ms (median run) | S2 pass% | S1 pass% hard/adaptive | hog under-use at S2 (mean ms)
+A existing                                   |   190 / 193          |   190 / 193              |    10.23               |   0.0    |   0.0 / 0.0            |   0.00
+A' absolute windows                          |   190 / 193          |   190 / 193              |    10.24               |   0.0    |   0.0 / 0.0            |   0.00
+D1 guard 2 ms                                |   190 / 193          |   190 / 193              |     8.24               |   0.0    |   0.0 / 0.0            |   0.19
+D1 guard 8 ms                                |   190 / 193          |   190 / 193              |     2.23               |   0.0    |   0.0 / 0.0            |   3.07
+D2 phase-locked m=1.5 s=50 us                |     0 / 1            |   190 / 193              |     1.52               | 100.0    | 100.0 / 0.0            |   0.00
+
+## HOST SIMULATION: latency budget stages, S2 hard 25%/100 ms, architecture A, delay models G1 and ideal
+model                              | stage 2->4 timer delivery (ms): mean p50 p99 max | stage 4->6 dispatch (ms): mean p99 max | stage 6->9 governor+effect (us): | end-to-end budget exhaustion -> stop (ms): mean p50 p99 max
+ideal                              |    0.000    0.000    0.000    0.000                    |    0.000    0.000    0.000                |      8 (L=8 us + dt)      |    0.008    0.008    0.008    0.008
+G1 grid busy-only                  |    5.189    5.183   10.282   10.399                    |    0.000    0.000    0.000                |      8 (L=8 us + dt)      |    5.197    5.191   10.290   10.407
+starve p=.1 U[0,2ms], ideal        |    0.000    0.000    0.000    0.000                    |    0.094    1.782    2.000                |      8 (L=8 us + dt)      |    0.102    0.008    1.790    2.008
+
+## HOST SIMULATION: re-arm semantics. rearm=grid (default, as sim_enforcement.c) vs rearm=immediate (past absolute deadline fires at once)
+scenario                                       | S1 miss permille:   p50   p90   max  mean | pass% (<=10) | hog util% | gov% | windows/run | wlen mean ms | drift end ms
+adaptive | victim busy grid | rearm=grid       |                     469   469   469   469 |    0.0       |    81.9   |  0.5 |      481    |     20.75    |   2590.94
+adaptive | victim busy grid | rearm=immediate  |                     904   905   905   904 |    0.0       |    99.5   |  0.9 |      962    |     10.39    |    188.06
+hard | victim busy grid | rearm=grid           |                     234   236   237   234 |    0.0       |    50.9   |  0.1 |      521    |     19.19    |   2797.57
+hard | victim busy grid | rearm=immediate      |                     902   905   905   903 |    0.0       |    99.8   |  0.2 |      962    |     10.39    |    188.02
+adaptive | victim ideal wake | rearm=grid      |                     190   192   193   190 |    0.0       |    81.9   |  0.5 |      481    |     20.75    |   2590.94
+adaptive | victim ideal wake | rearm=immediate |                     903   905   905   904 |    0.0       |    99.5   |  0.9 |      962    |     10.39    |    188.06
+hard | victim ideal wake | rearm=grid          |                     190   192   193   191 |    0.0       |    50.9   |  0.1 |      521    |     19.19    |   2803.51
+hard | victim ideal wake | rearm=immediate     |                     903   905   905   904 |    0.0       |    99.8   |  0.2 |      962    |     10.39    |    188.02
+
+scenario                                         nwin | overshoot ms:   mean    p50    p90    p95    p99     max | run-p99 ms:    p50    p95    max | pass% | undersh mean/p99 ms | early>tick% | gov% | missed
+S2 hard G1 | rearm=grid                         19800 |                 5.20   5.20   9.35   9.87  10.30   10.41 |             10.23  10.33  10.34 |   0.0 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+S2 hard G1 | rearm=immediate                    19800 |                 5.20   5.20   9.35   9.87  10.30   10.41 |             10.23  10.33  10.34 |   0.0 |   0.00 /   0.00      |    0.0      |  0.0 | 0
+
+## HOST SIMULATION: mechanism selection against the frozen S1 logs (target: miss 881-904, ENFORCE ~33%, no-PULSE ~67%, consumed ~9.5 ms, share ~72%, interval p50 11.0 / p90 19.5 ms)
+scenario (S1 25%/10 ms, governor timers on grid G1)  | miss p50 | windows/run | ENFORCE % | no-PULSE % | consumed ms | cpu share % | interval ms p50/p90
+all-G1 | hard | rearm=grid | stale cancelled         |     234  |      521    |    100.0  |       0.0   |      9.76   |      50.8   | 20.76 / 20.78
+all-G1 | hard | rearm=imm | stale cancelled          |     902  |      962    |    100.0  |       0.0   |     10.37   |      99.8   | 10.38 / 10.40
+all-G1 | adapt | rearm=grid | stale cancelled        |     469  |      481    |    100.0  |       0.0   |     16.99   |      81.9   | 20.76 / 20.78
+all-G1 | adapt | rearm=imm | stale cancelled         |     904  |      962    |    100.0  |       0.0   |     10.34   |      99.5   | 10.38 / 10.40
+cpu-G1/mon-tick | hard | rearm=grid | stale cancelled |     593  |      999    |     72.1  |      27.9   |      7.30   |      73.0   | 10.00 / 10.00
+cpu-G1/mon-tick | hard | rearm=grid | stale delivered |     494  |      999    |     78.3  |       7.3   |      6.81   |      68.1   | 10.00 / 10.00
+cpu-G1/mon-tick | hard | rearm=imm | stale cancelled |     593  |      999    |     72.1  |      27.9   |      7.31   |      73.0   | 10.00 / 10.00
+cpu-G1/mon-tick | hard | rearm=imm | stale delivered |     494  |      999    |     78.3  |       7.3   |      6.81   |      68.1   | 10.00 / 10.00
+cpu-G1/mon-tick | adapt | rearm=grid | stale cancelled |     568  |      999    |     72.1  |      27.9   |      8.19   |      81.9   | 10.00 / 10.00
+cpu-G1/mon-tick | adapt | rearm=grid | stale delivered |     460  |      999    |     78.4  |       7.2   |      8.19   |      81.9   | 10.00 / 10.00
+cpu-G1/mon-tick | adapt | rearm=imm | stale cancelled |     569  |      999    |     72.1  |      27.9   |      8.19   |      81.9   | 10.00 / 10.00
+cpu-G1/mon-tick | adapt | rearm=imm | stale delivered |     461  |      999    |     78.4  |       7.2   |      8.19   |      81.9   | 10.00 / 10.00
+cpu-U10.4/mon-tick | hard | rearm=grid | stale cancelled |     647  |      999    |     71.9  |      28.1   |      7.30   |      73.0   | 10.00 / 10.00
+cpu-U10.4/mon-tick | hard | rearm=grid | stale delivered |     492  |      999    |     75.2  |      21.0   |      6.70   |      67.0   | 10.00 / 10.00
+cpu-U10.4/mon-tick | hard | rearm=imm | stale cancelled |     647  |      999    |     71.9  |      28.1   |      7.30   |      73.0   | 10.00 / 10.00
+cpu-U10.4/mon-tick | hard | rearm=imm | stale delivered |     492  |      999    |     75.2  |      21.0   |      6.70   |      67.0   | 10.00 / 10.00
+cpu-U10.4/mon-tick | adapt | rearm=grid | stale cancelled |     606  |      999    |     71.8  |      28.2   |      8.19   |      81.9   | 10.00 / 10.00
+cpu-U10.4/mon-tick | adapt | rearm=grid | stale delivered |     409  |      999    |     75.2  |      21.1   |      8.19   |      81.9   | 10.00 / 10.00
+cpu-U10.4/mon-tick | adapt | rearm=imm | stale cancelled |     606  |      999    |     71.8  |      28.2   |      8.19   |      81.9   | 10.00 / 10.00
+cpu-U10.4/mon-tick | adapt | rearm=imm | stale delivered |     409  |      999    |     75.2  |      21.1   |      8.19   |      81.9   | 10.00 / 10.00
+cpu-G1/mon-RELGRID | hard | rearm=grid | stale cancelled |     924  |      957    |      0.7  |      99.3   |     10.38   |      99.3   | 10.38 / 10.38
+cpu-G1/mon-RELGRID | hard | rearm=grid | stale delivered |     633  |      631    |     52.6  |      34.6   |     10.37   |      65.5   | 20.74 / 20.77
+cpu-G1/mon-RELGRID | hard | rearm=imm | stale cancelled |     925  |      962    |     42.3  |      57.7   |     10.37   |      99.9   | 10.38 / 10.38
+cpu-G1/mon-RELGRID | hard | rearm=imm | stale delivered |     925  |      962    |     70.4  |      24.9   |     10.37   |      99.9   | 10.38 / 10.39
+cpu-G1/mon-RELGRID | adapt | rearm=grid | stale cancelled |     924  |      957    |      0.7  |      99.3   |     10.39   |      99.4   | 10.38 / 10.38
+cpu-G1/mon-RELGRID | adapt | rearm=grid | stale delivered |     588  |      590    |     63.3  |      36.7   |     13.87   |      81.9   | 20.75 / 20.77
+cpu-G1/mon-RELGRID | adapt | rearm=imm | stale cancelled |     925  |      962    |     87.0  |      13.0   |     10.34   |      99.6   | 10.38 / 10.40
+cpu-G1/mon-RELGRID | adapt | rearm=imm | stale delivered |     925  |      962    |     99.9  |       0.1   |     10.33   |      99.5   | 10.38 / 10.40
+cpu-G1/mon-RELGRID+idle | hard | rearm=grid | stale cancelled |     902  |      957    |      0.7  |      99.3   |     10.37   |      99.3   | 10.38 / 10.38
+cpu-G1/mon-RELGRID+idle | hard | rearm=grid | stale delivered |     506  |      657    |     56.8  |      31.7   |      9.91   |      65.2   | 11.00 / 20.76
+cpu-G1/mon-RELGRID+idle | hard | rearm=imm | stale cancelled |     902  |      962    |     39.5  |      60.5   |     10.37   |      99.9   | 10.38 / 10.38
+cpu-G1/mon-RELGRID+idle | hard | rearm=imm | stale delivered |     902  |      962    |     70.4  |      24.9   |     10.37   |      99.8   | 10.38 / 10.39
+cpu-G1/mon-RELGRID+idle | adapt | rearm=grid | stale cancelled |     903  |      957    |      0.7  |      99.3   |     10.39   |      99.4   | 10.38 / 10.38
+cpu-G1/mon-RELGRID+idle | adapt | rearm=grid | stale delivered |     567  |      590    |     63.3  |      36.7   |     13.87   |      81.9   | 20.75 / 20.77
+cpu-G1/mon-RELGRID+idle | adapt | rearm=imm | stale cancelled |     904  |      962    |     87.0  |      13.0   |     10.34   |      99.6   | 10.38 / 10.40
+cpu-G1/mon-RELGRID+idle | adapt | rearm=imm | stale delivered |     904  |      962    |     99.9  |       0.1   |     10.34   |      99.5   | 10.38 / 10.40
+

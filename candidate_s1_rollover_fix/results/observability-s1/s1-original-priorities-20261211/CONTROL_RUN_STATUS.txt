@@ -1,0 +1,15 @@
+Run: s1-original-priorities-20261211
+Requested S1 settings: victim priority 20; hog priority 30; 25% budget / 10 ms window; victim period 10 ms, work 2 ms.
+Candidate guest directory: /tmp/timefence-candidate-observe-s1-original-priorities-20261211
+
+The initial direct-priority attempts timed out and were recovered using the authorized VM poweroff/reboot path; those attempts produced no valid run artifacts. The watchdog command quoting was corrected in product_suite_candidate.sh and the deployed harness SHA256 verified as 90470385b40661eaa5401678d5a54f6aafe245ce978e0faba0603cd0e4cd4974. The completed bounded trials ran sequentially under `on -p 55 sh` supervisory execution, with the workload priorities kept at 20/30. Each trial used SECS=5, file-backed logs, and `sync` before completion.
+
+Bounded results (diagnostic, not full acceptance qualification):
+- No-governor control: 500 jobs, 405 misses (810 permille), p99 response 4,979,259,594 ns, max response 5,011,139,362 ns.
+- Adaptive S1: 500 jobs, 50 misses (100 permille), p99 response 14,926,961 ns; FAIL <=10 permille.
+- Hard S1: 500 jobs, 15 misses (30 permille), p99 response 12,836,275 ns; FAIL <=10 permille.
+- S2 hard: 50 windows, p50 36,092 ns, p95 6,708,309 ns, p99/max 10,885,133 ns; FAIL <=2 ms.
+
+Raw run folders: bounded-retry-20261211/suite_bounded_control_prio55/, suite_bounded_adaptive_5s/, suite_bounded_hard_5s/, and suite_bounded_s2_5s/. Host and guest SHA256 values match for all 28 collected files in bounded-retry-20261211/SHA256SUMS.txt.
+
+Final guest state: VMState=running; TCP 127.0.0.1:2222=True; SSH responsive; no timefenced, tf_hog, or tf_periodic process in pidin ar. Backend remains NEM/WHP with GIP interval 10,741,500 ns; no VM or Windows settings changed. The priority-55 supervisory shell and short duration limit these runs to diagnostics; no S1/S2 acceptance criterion passed.

@@ -1,0 +1,10 @@
+
+C:\Users\prajw\OneDrive\Desktop\QNX GLOBAL\timefence>cd /d C:\tf-qnx\vbox 
+
+C:\tf-qnx\vbox>echo COMMAND: mkqnximage --wipe --noprompt  (removes only the default-named VM 'noname' that this directory created, plus C:\tf-qnx\vbox local/output) 
+COMMAND: mkqnximage --wipe --noprompt  (removes only the default-named VM 'noname' that this directory created, plus C:\tf-qnx\vbox local/output)
+
+C:\tf-qnx\vbox>call mkqnximage --wipe --noprompt 
+
+C:\tf-qnx\vbox>echo WIPE_EXIT_CODE: 0 
+WIPE_EXIT_CODE: 0

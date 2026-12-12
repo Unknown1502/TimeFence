@@ -1,0 +1,27 @@
+== core: draft src/core/governor.c
+rc=0
+== existing test: tests/host/test_governor.c compiled against the DRAFT governor.h
+tests/host/test_governor.c: In function ‘plat_for’:
+tests/host/test_governor.c:185:5: error: missing initializer for field ‘arm_prev_ns’ of ‘tf_platform_t’ [-Werror=missing-field-initializers]
+  185 |     tf_platform_t p = { f, f_now, f_read, f_list, f_get, f_set, f_arm, f_rel, f_stop, f_cont };
+      |     ^~~~~~~~~~~~~
+In file included from tests/host/test_governor.c:8:
+/mnt/c/Users/prajw/AppData/Local/Temp/claude/s/934952002568/scratchpad/f1/b/include/timefence/governor.h:53:11: note: ‘arm_prev_ns’ declared here
+   53 |     int (*arm_prev_ns)(void *ctx, int32_t pid, tf_ns_t *out);
+      |           ^~~~~~~~~~~
+cc1: all warnings being treated as errors
+rc=1
+== existing test: tests/host/sim_enforcement.c compiled against the DRAFT governor.h
+tests/host/sim_enforcement.c: In function ‘plat_for’:
+tests/host/sim_enforcement.c:187:5: error: missing initializer for field ‘arm_prev_ns’ of ‘tf_platform_t’ [-Werror=missing-field-initializers]
+  187 |     tf_platform_t p = { s, s_now, s_read, s_list, s_get, s_set, s_arm, s_rel, s_stop, s_cont };
+      |     ^~~~~~~~~~~~~
+In file included from tests/host/sim_enforcement.c:28:
+/mnt/c/Users/prajw/AppData/Local/Temp/claude/s/934952002568/scratchpad/f1/b/include/timefence/governor.h:53:11: note: ‘arm_prev_ns’ declared here
+   53 |     int (*arm_prev_ns)(void *ctx, int32_t pid, tf_ns_t *out);
+      |           ^~~~~~~~~~~
+cc1: all warnings being treated as errors
+rc=1
+== control: same tests against the UNMODIFIED headers
+tests/host/test_governor.c rc=0
+tests/host/sim_enforcement.c rc=0

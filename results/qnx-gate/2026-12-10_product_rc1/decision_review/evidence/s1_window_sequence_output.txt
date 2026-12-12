@@ -1,0 +1,48 @@
+### run1 s1_adaptive
+windows=757 with_pulse=252 (33.3%)
+transitions prev->this (1=pulse,0=none): 00=296 01=208 10=208 11=44
+P(pulse | prev window had pulse)=0.175   P(pulse | prev window had none)=0.413
+pulse delay from previous roll (ms): p10=8.51 p50=9.26 p90=10.14 max=10.75
+CPU-time lateness at pulse a-b (ms): p10=5.85 p50=6.32 p90=6.71 max=7.68
+window length (ms): p10=10.50 p50=11.00 p90=19.59 max=30.56
+no-pulse runs=209 mean_len=2.42 max_len=5
+### run1 s1_hard
+windows=765 with_pulse=255 (33.3%)
+transitions prev->this (1=pulse,0=none): 00=304 01=205 10=206 11=49
+P(pulse | prev window had pulse)=0.192   P(pulse | prev window had none)=0.403
+pulse delay from previous roll (ms): p10=6.79 p50=9.16 p90=10.05 max=10.72
+CPU-time lateness at pulse a-b (ms): p10=4.12 p50=6.27 p90=6.72 max=7.48
+window length (ms): p10=10.54 p50=10.99 p90=19.51 max=64.15
+no-pulse runs=206 mean_len=2.48 max_len=9
+### run2 s1_adaptive
+windows=762 with_pulse=235 (30.8%)
+transitions prev->this (1=pulse,0=none): 00=322 01=204 10=205 11=30
+P(pulse | prev window had pulse)=0.128   P(pulse | prev window had none)=0.388
+pulse delay from previous roll (ms): p10=8.55 p50=9.33 p90=9.98 max=10.70
+CPU-time lateness at pulse a-b (ms): p10=5.81 p50=6.33 p90=6.70 max=7.58
+window length (ms): p10=10.47 p50=11.00 p90=19.59 max=30.63
+no-pulse runs=205 mean_len=2.57 max_len=7
+### run2 s1_hard
+windows=768 with_pulse=232 (30.2%)
+transitions prev->this (1=pulse,0=none): 00=345 01=190 10=191 11=41
+P(pulse | prev window had pulse)=0.177   P(pulse | prev window had none)=0.355
+pulse delay from previous roll (ms): p10=8.02 p50=9.19 p90=10.03 max=10.64
+CPU-time lateness at pulse a-b (ms): p10=5.33 p50=6.22 p90=6.72 max=7.74
+window length (ms): p10=10.54 p50=11.00 p90=19.55 max=32.12
+no-pulse runs=191 mean_len=2.81 max_len=9
+### run3 s1_adaptive
+windows=762 with_pulse=244 (32.0%)
+transitions prev->this (1=pulse,0=none): 00=307 01=210 10=210 11=34
+P(pulse | prev window had pulse)=0.139   P(pulse | prev window had none)=0.406
+pulse delay from previous roll (ms): p10=8.59 p50=9.31 p90=10.06 max=10.47
+CPU-time lateness at pulse a-b (ms): p10=5.88 p50=6.33 p90=6.73 max=7.78
+window length (ms): p10=10.43 p50=11.00 p90=19.55 max=30.92
+no-pulse runs=211 mean_len=2.45 max_len=6
+### run3 s1_hard
+windows=771 with_pulse=264 (34.2%)
+transitions prev->this (1=pulse,0=none): 00=302 01=205 10=205 11=58
+P(pulse | prev window had pulse)=0.221   P(pulse | prev window had none)=0.404
+pulse delay from previous roll (ms): p10=6.29 p50=9.15 p90=10.06 max=10.75
+CPU-time lateness at pulse a-b (ms): p10=3.63 p50=6.24 p90=6.79 max=7.75
+window length (ms): p10=10.50 p50=10.99 p90=19.51 max=30.02
+no-pulse runs=205 mean_len=2.47 max_len=7

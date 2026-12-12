@@ -1,0 +1,32 @@
+STEP 1: calibrate P on S1 (10 ms window) PULSE+WINDOW timestamps only
+  run1: best period 10.375 ms (R=0.346, N=2030)
+  run2: best period 10.400 ms (R=0.406, N=1998)
+  run3: best period 10.370 ms (R=0.494, N=2042)
+  calibrated P = 10.382 ms (mean of three runs)
+
+STEP 2: predicted vs observed lateness of the monotonic window-deadline timer (CPU BUSY: adaptive scenarios)
+  scenario            W(ms)  predicted ceil(W/P)*P-W (ms)  observed p50 per run (ms)
+  s10_20ms              20      0.76                     0.81 0.74 0.78
+  s10_50ms              50      1.91                     2.05 1.91 1.86
+  s1_adaptive_100ms    100      3.82                     3.73 3.81 3.81
+  s3_adaptive          100      3.82                     3.73 4.13 3.72
+  s10_100ms            100      3.82                     4.01 3.91 3.61
+  s10_200ms            200      7.63                     7.84 7.54 7.54
+  (S10 windows are 20/50/100/200 ms; none of them was used to estimate P in step 1.)
+
+STEP 2b: the same timer while the CPU is IDLE for most of the window (hard mode: hog SIGSTOPped after its budget)
+  s2_hard        window-timer lateness p50/p99 per run (ms): 1.04/2.15  1.19/2.40  1.17/2.42
+  s3_hard        window-timer lateness p50/p99 per run (ms): 1.18/2.67  1.14/2.71  1.22/2.47
+  s1_hard_100ms  window-timer lateness p50/p99 per run (ms): 1.08/2.60  1.08/2.94  1.10/2.71
+  => with an idle CPU the same timer is late by about 1 ms, not by the 3.7-8 ms the busy-CPU grid predicts.
+
+STEP 3: S2 (hard 25%/100ms) overshoot = budget-pulse lateness. If delivery is on a grid of period P and the phase is
+        random, lateness ~ uniform [0,P): p50 = P/2, p99 = 0.99 P.
+  predicted p50 5.19 ms, p99 10.28 ms
+  run1 observed (n=99): p50 5.59 p90 9.05 p99 10.26 max 11.42 ms
+  run2 observed (n=99): p50 5.44 p90 8.98 p99 9.66 max 9.79 ms
+  run3 observed (n=99): p50 5.29 p90 8.74 p99 9.56 max 16.22 ms
+
+STEP 4: independent confirmation from tickprobe.log (a TimeFence-free program, results/qnx-gate/2026-12-10_product_rc1/tickprobe.c):
+  CPU-timer total delay at fire = budget + overshoot p50: 2.5->9.97, 5->10.09, 10->19.51, 25->30.13, 50->59.35 ms
+  next multiples of P=10.38 ms: 10.38, 10.38, 20.76, 31.14, 62.28 (a fire between those points is a miss of the model; see the analysis for the discussion)

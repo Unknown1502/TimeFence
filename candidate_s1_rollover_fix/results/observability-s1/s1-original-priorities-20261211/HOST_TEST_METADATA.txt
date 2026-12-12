@@ -1,0 +1,7 @@
+Host compiler: Clang 19.1.5, x86_64-pc-windows-msvc
+Host flags: -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Werror -Wconversion -Wshadow -Wstrict-prototypes -Wmissing-prototypes -Wno-missing-prototypes
+ASan/UBSan not run on Windows: installed Clang distribution lacks clang_rt.asan.lib.
+QNX target build/regression separately uses qcc -Vgcc_ntox86_64 -std=gnu11 -Wall -Wextra -Werror -O2 -g.
+Host unit result: 
+test_governor: 2975 checks, 0 failures
+Host mutation result: PASS; both targeted mutations killed.

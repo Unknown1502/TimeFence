@@ -1,0 +1,8 @@
+label=idle_rep1
+start_utc=2026-12-10T09:16:55Z
+QNX timefence-qnx 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+CPU:X86_64 Release:8.0.0  FreeMem:860MB/1023MB BootTime:Dec 09 17:28:17 UTC 2026
+Processes: 25, Threads: 104
+Processor1: 524974 Intel 686 F6M140S1 2416MHz FPU 
+processor_lines=1
+uid=0(root) gid=0(root) groups=0(root)
